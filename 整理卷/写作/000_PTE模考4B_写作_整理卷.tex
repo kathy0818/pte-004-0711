@@ -1,0 +1,464 @@
+% PTE Core 模考 4B —— 写作 错题与详解·整理卷  版本 000（自包含）
+% 编译: xelatex 本文件.tex   （需 Noto CJK + TeX Gyre Heros 字体）
+% 本版本无外部图片，单文件即可复现。
+\documentclass[11pt]{article}
+
+% --------- 样式（原 ptestyle.sty，已内联）---------
+% ============================================================
+%  ptestyle.sty  —  PTE 模考错题整理卷 共享样式
+%  编译引擎: XeLaTeX  (中英混排, 需要 Noto CJK 字体)
+% ============================================================
+
+\usepackage[a4paper,margin=2cm,headsep=4mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}        % \sout 删除线
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{pifont}                % \ding{51}=✓ \ding{55}=✗（阅读对错标注）
+\usepackage{needspace}
+\usepackage{tikz}
+
+% ---------- 字体 ----------
+\setmainfont{TeX Gyre Heros}            % 拉丁: Helvetica 风格(纤细清晰)
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\newfontfamily\cjkserif{Noto Serif CJK SC}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------- 配色 ----------
+\definecolor{cWrong}{HTML}{D32F2F}     % 红  = 修改 / 错误
+\definecolor{cFix}{HTML}{1B7F3B}       % 绿  = 正确建议
+\definecolor{cDelete}{HTML}{1565C0}    % 蓝  = 删除
+\definecolor{cInsert}{HTML}{7B1FA2}    % 紫  = 插入
+\definecolor{cPartial}{HTML}{E07B00}   % 橙  = 部分得分
+\definecolor{cNote}{HTML}{0277BD}      % 蓝  = 注解
+\definecolor{cAccent}{HTML}{16A085}    % 主题青绿(平台主色)
+\definecolor{cWrongBg}{HTML}{FBE0E0}
+\definecolor{cDelBg}{HTML}{DCE8FB}
+\definecolor{cInsBg}{HTML}{EEE0F5}
+\definecolor{cHead}{HTML}{20303A}
+\definecolor{cGrayBox}{HTML}{F4F6F7}
+\definecolor{cModelBg}{HTML}{EAF7EF}
+\definecolor{cYouBg}{HTML}{FFF7F5}
+\definecolor{cNoteBg}{HTML}{EAF3FA}
+\definecolor{cRule}{HTML}{D7DEE2}
+
+% ---------- 行内批改宏 (复刻平台标注) ----------
+% \fix{原词}{正确}  红色删除线 + 绿色上标改正  (修改/拼写/空格)
+\newcommand{\fix}[2]{%
+  \colorbox{cWrongBg}{\textcolor{cWrong}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cFix}{\footnotesize #2}}}
+% \del{原词}  蓝色删除线  (应删除)
+\newcommand{\del}[1]{%
+  \colorbox{cDelBg}{\textcolor{cDelete}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cDelete}{\footnotesize 删}}}
+% \ins{词}  紫色下划线  (应插入)
+\newcommand{\ins}[1]{%
+  \textsuperscript{\textcolor{cInsert}{\footnotesize $\wedge$}}%
+  \colorbox{cInsBg}{\textcolor{cInsert}{#1}}}
+% \miss{词}  灰色删除线  (口语漏读 / 未作答)
+\newcommand{\miss}[1]{\textcolor{gray}{\sout{#1}}}
+% \add{原词}{改正}  橙色波浪线 + "补"标签  (平台漏标、本卷补标的错误)
+\definecolor{cAdd}{HTML}{E65100}
+\newcommand{\add}[2]{%
+  \textcolor{cAdd}{\uwave{#1}}%
+  \,\textsuperscript{\textcolor{cAdd}{\footnotesize 补：#2}}}
+% 高亮(口语发音): 好/中/差
+\newcommand{\spk}[2]{\textcolor{#1}{#2}}
+
+% ---------- 评分单元格着色 ----------
+\newcommand{\sfull}[1]{\textcolor{cFix}{\bfseries #1}}     % 满分
+\newcommand{\spart}[1]{\textcolor{cPartial}{\bfseries #1}} % 部分
+\newcommand{\szero}[1]{\textcolor{cWrong}{\bfseries #1}}   % 零/低分
+
+% ---------- 分数小标签 ----------
+\newtcbox{\chip}[1][cAccent]{on line, boxsep=2pt, left=4pt, right=4pt, top=1pt,
+  bottom=1pt, arc=3pt, colback=#1, colframe=#1, coltext=white, nobeforeafter,
+  fontupper=\bfseries\footnotesize}
+
+% ---------- 题块小标题 ----------
+\newcommand{\ptesub}[1]{%
+  \par\needspace{2\baselineskip}\smallskip
+  {\color{cAccent}\rule[-0.2ex]{3pt}{1.05em}}\hspace{6pt}%
+  {\bfseries\color{cHead}#1}\par\nopagebreak\smallskip}
+
+% ---------- 题块外框 ----------
+% \begin{qblock}{标号·题型}{右上信息(得分/用时)} ... \end{qblock}
+\newtcolorbox{qblock}[2]{
+  breakable, enhanced, arc=2.5pt,
+  colback=white, colframe=cRule, boxrule=0.6pt,
+  left=11pt, right=11pt, top=8pt, bottom=10pt,
+  toptitle=3pt, bottomtitle=3pt, lefttitle=11pt, righttitle=11pt,
+  colbacktitle=cHead, coltitle=white, fonttitle=\bfseries,
+  title={#1\hfill\normalfont\bfseries\small #2}}
+
+% ---------- 文本块: 题干 / 范文 / 你的作答 / 建议 ----------
+\newtcolorbox{promptbox}{enhanced, breakable, colback=cGrayBox, colframe=cGrayBox,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{modelbox}{enhanced, breakable, colback=cModelBg, colframe=cModelBg,
+  borderline west={3pt}{0pt}{cFix}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{youbox}{enhanced, breakable, colback=cYouBg, colframe=cYouBg,
+  borderline west={3pt}{0pt}{cWrong}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{notebox}{enhanced, breakable, colback=cNoteBg, colframe=cNoteBg,
+  borderline west={3pt}{0pt}{cNote}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+
+% ---------- 评分表 ----------
+% 用法见正文; 这里给表头宏
+\newcommand{\scorehead}{%
+  \rowcolors{2}{cGrayBox}{white}
+  \arrayrulecolor{cRule}}
+
+% ---------- 章节大标题 ----------
+\newcommand{\ptesection}[3]{% #1=中文名 #2=英文名 #3=该项分数
+  \addcontentsline{toc}{section}{#1}%
+  \needspace{6\baselineskip}
+  \begin{tcolorbox}[enhanced, colback=cAccent, colframe=cAccent, sharp corners,
+     left=14pt, right=14pt, top=10pt, bottom=10pt, boxrule=0pt]
+    {\fontsize{20}{24}\selectfont\bfseries\color{white} #1\ \ }%
+    {\large\color{white!85} #2}\hfill
+    {\large\color{white}本项得分\ \ }{\fontsize{22}{24}\selectfont\bfseries\color{white} #3}%
+    \ {\color{white!85}/ 90}
+  \end{tcolorbox}}
+
+% ---------- 题型小节分隔 (口语 RA/RS/DI/RTS/ASQ 等) ----------
+\newcommand{\ptetask}[2]{%
+  \addcontentsline{toc}{subsection}{#1\ #2}%
+  \needspace{4\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced, colback=cHead, colframe=cHead, sharp corners,
+     left=12pt, right=12pt, top=5pt, bottom=5pt, boxrule=0pt]
+    {\large\bfseries\color{white} #1}\ \ {\color{white!80} #2}
+  \end{tcolorbox}\smallskip}
+
+% ---------- 口语 AI 语音识别着色 (复刻平台: 优/良/差 + 停顿) ----------
+\definecolor{cSpkGood}{HTML}{2E9E5B}   % 优 绿
+\definecolor{cSpkOk}{HTML}{C77F00}     % 良 黄/琥珀
+\definecolor{cSpkBad}{HTML}{E0352B}    % 差 红
+\newcommand{\sg}[1]{\textcolor{cSpkGood}{#1}}   % 优
+\newcommand{\sy}[1]{\textcolor{cSpkOk}{#1}}     % 良
+\newcommand{\sr}[1]{\textcolor{cSpkBad}{#1}}    % 差
+\newcommand{\smiss}[1]{\textcolor{cSpkBad}{\sout{#1}}}  % 漏读 (红删除线)
+\newcommand{\pse}{{\color{gray}\,/\,}}          % 停顿
+\newcommand{\asrlegend}{{\footnotesize\color{gray}AI 语音识别\quad
+  {\color{cSpkGood}\textbullet}\,优\ \ {\color{cSpkOk}\textbullet}\,良\ \
+  {\color{cSpkBad}\textbullet}\,差\ \ {\color{gray}/}\,停顿\ \
+  {\color{cSpkBad}\sout{词}}\,漏读}}
+\newtcolorbox{asrbox}{enhanced, breakable, colback=white, colframe=cRule,
+  boxrule=0.6pt, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+% ---------- 中文翻译行 ----------
+\newcommand{\zh}[1]{{\footnotesize\textcolor{cNote}{\textbf{译}}\ \textcolor{gray}{#1}}}
+
+% ---------- 阅读填空 / 选择 对错标注 ----------
+\newcommand{\rok}[1]{{\color{cFix}\ding{51}\,#1}}                 % 选对(绿勾 + 词)
+\newcommand{\rno}[2]{{\color{cWrong}\ding{55}\,\sout{#1}}\,{\footnotesize\color{cFix}(答案:\,#2)}}  % 选错: 你的(红删) + (答案:正确)
+\newcommand{\rblank}[1]{{\color{cFix}\underline{\,#1\,}}}         % 直接给空的正确答案(无你的作答时)
+
+% ---------- 听力专用 ----------
+\newcommand{\hiw}[2]{{\color{cWrong}\uline{#1}}\,{\footnotesize\color{cFix}(听:#2)}} % HIW: 屏幕错词(红下划线)+ 实际读音
+\newcommand{\lhit}[1]{{\color{cFix}#1}}                           % WFD: 命中的词(绿)
+\newcommand{\lmiss}[1]{{\color{cWrong}\sout{#1}}}                 % WFD: 多余/错误的词(红删, 1B 配色)
+% ---- WFD 逐词批改 · 本套 2B 平台配色（与 1B 相反）：绿=命中 / 红括号=漏写 / 灰删除线=多写或听错 ----
+% 说明: 2B 平台把"漏写"标红(加括号)、"多写/听错"标灰删除线; 本卷忠于原图按此复刻。
+\newcommand{\womit}[1]{{\color{cWrong}(#1)}}                      % WFD: 漏写(正确答案有、你没写)——红色括号
+\newcommand{\wbad}[1]{{\color{gray}\sout{#1}}}                    % WFD: 多写/听错(你写了但错)——灰删除线
+\newcommand{\wfdlegend}{{\footnotesize\color{gray}WFD 配色：\
+  {\color{cFix}命中}\ \ {\color{cWrong}(漏写)}\ \ {\color{gray}\sout{多写/听错}}}}
+
+% ---------- 颜色图例 ----------
+\newcommand{\ptelegend}{%
+  \begin{tcolorbox}[enhanced, colback=cGrayBox, colframe=cRule, boxrule=0.5pt,
+    arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  {\bfseries\color{cHead}颜色说明\quad}
+  \fix{改}{正}~修改/拼写\quad
+  \del{删}~应删除\quad
+  \ins{插}~应插入\quad
+  \add{补}{改正}~平台漏标(本卷补标)\quad
+  {\color{cFix}\rule{1em}{0.6em}}~范文/正确\quad
+  {\color{cNote}\rule{1em}{0.6em}}~AI 建议
+  \end{tcolorbox}}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{cHead}\bfseries PTE Core 模考 4B}
+\fancyhead[R]{\footnotesize\color{gray} 错题与详解整理卷}
+\fancyfoot[C]{\footnotesize\color{gray}\thepage}
+
+\begin{document}
+
+% --------- 封面（原 cover.tex）---------
+% ---------- 封面 / 成绩总览 ----------
+\definecolor{mListen}{HTML}{1F3A5F}
+\definecolor{mRead}{HTML}{C2D70B}
+\definecolor{mSpeak}{HTML}{4D4D4D}
+\definecolor{mWrite}{HTML}{A01B7D}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.4cm}
+
+{\fontsize{30}{36}\selectfont\bfseries\color{cHead} PTE Core 模考 4B}\\[4mm]
+{\fontsize{17}{20}\selectfont\color{cAccent}\bfseries 错题与详解 · 整理卷}\\[3mm]
+{\color{gray} APEUni / 猩际 PTE 模考　·　提交时间 2026-07-11 20:54}\\[1.2cm]
+
+% ---- 总分 ----
+\begin{tcolorbox}[width=0.62\textwidth, halign=center, enhanced,
+  colback=cAccent, colframe=cAccent, arc=6pt, boxrule=0pt, top=10pt, bottom=10pt]
+  {\color{white}\large 总分 Overall}\\[2pt]
+  {\fontsize{46}{50}\selectfont\bfseries\color{white} 55}
+\end{tcolorbox}
+
+\vspace{1.0cm}
+
+% ---- 四项分数条形图 ----
+\begin{tcolorbox}[width=0.84\textwidth, enhanced, colback=white, colframe=cRule,
+  boxrule=0.8pt, arc=4pt, left=18pt, right=18pt, top=14pt, bottom=14pt]
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.7}
+\sffamily
+\begin{tabular}{@{}r@{\hskip 8pt}l@{\hskip 10pt}l@{}}
+ \bfseries Listening 听力 & {\color{mListen}\rule{6.11cm}{0.42cm}} & {\bfseries\large 55}\\
+ \bfseries Reading 阅读   & {\color{mRead}\rule{5.33cm}{0.42cm}}   & {\bfseries\large 48}\\
+ \bfseries Speaking 口语  & {\color{mSpeak}\rule{4.89cm}{0.42cm}}  & {\bfseries\large 44}\\
+ \bfseries Writing 写作   & {\color{mWrite}\rule{8.11cm}{0.42cm}}  & {\bfseries\large 73}\\
+\end{tabular}\\[2mm]
+{\footnotesize\color{gray} 满分 90　|　刻度: 条长 = 得分 / 90}
+\end{tcolorbox}
+
+\vfill
+\begin{flushleft}\small\color{gray}
+\textbf{说明:}本卷由本次模考的题目与"详解"截图逐题誊写、重新排版而成,完整保留每道题的
+\emph{题干 / 原文、范文、你的作答、逐项评分、彩色批改与 AI 中文建议}。\\
+所有错误按平台标注用颜色标出(见下方图例)。原始"详解"PDF 不可复制、仅截图,本卷内容均为人工对照誊录,若与原图有出入以原图为准。
+\end{flushleft}
+\vspace{4mm}
+\ptelegend
+\end{titlepage}
+
+% --------- 写作正文（原 sec_writing_body.tex）---------
+% ===================== 写作 Writing =====================
+\ptesection{写作}{Writing · Summarize Written Text + Write Email}{73}
+
+\vspace{1mm}
+{\small\color{gray} 本部分含 \textbf{SWT 概括写作} 2 题（满分各 8）与 \textbf{WE 邮件写作} 2 题（满分各 15）。
+SWT 仅展示“你的作答 + 批改”；WE 另含平台“范文”。下方每题保留逐项评分与 AI 中文建议，并为原文 / 题干 / 范文附\textbf{中文翻译}。SWT 两题均满分、无批改；WE 两题失分点集中在语法（缺空格/动词形式）与词汇。本套写作总分 \textbf{73 / 90}。}
+\vspace{2mm}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+% ---------------- Q1 ----------------
+\begin{qblock}{Q1\quad SWT \#66\ \ Melanin}{8 / 8\quad·\quad 用时 04:53}
+
+\ptesub{原文 Source Text}
+\begin{promptbox}
+When you notice someone's eye color, you're looking at a part of the eye called the iris, a ring around the pupil filled with melanin. Melanin is a pigment that gives color to our hair, eyes and skin. Depending on the amount of melanin in the iris, it can be shades of gray, green, hazel, amber, brown or even red, and everyone's eye color is unique.
+
+Eye color isn't just for aesthetics. Like most of your biology, eye color has a purpose. Thousands of years ago, the first humans had something in common, they all had brown eyes. Just like melanin in skin cells protect against the sun's damaging UV rays, melanin in our eyes keeps harmful rays from causing long-term damage like cataracts or rare types of eye cancer.
+
+As humans migrated and settled in climates with less harsh sun exposure, they required less melanin and human genetics adapted. Though the most common eye color is still brown across the world, it explains why people with European ancestors tend to have lighter hair, skin and eye colors.
+\end{promptbox}
+\zh{当你注意到某人的眼睛颜色时，你看到的其实是眼睛中一个叫做虹膜的部分——它是围绕瞳孔、充满黑色素的环状组织。黑色素是一种为我们的头发、眼睛和皮肤赋予颜色的色素。根据虹膜中黑色素含量的不同，眼睛可以呈现灰色、绿色、淡褐色、琥珀色、棕色，甚至红色，而且每个人的眼睛颜色都是独一无二的。眼睛颜色不仅仅是为了美观。和你身体的大多数构造一样，眼睛颜色也有其用途。数千年前，最早的人类有一个共同点：他们全都是棕色眼睛。正如皮肤细胞中的黑色素能抵御阳光中具有伤害性的紫外线一样，我们眼睛中的黑色素也能阻止有害射线造成白内障或罕见类型的眼癌等长期损害。随着人类迁徙并定居到阳光照射较为温和的气候地区，他们所需的黑色素减少，人类基因也随之发生了适应性变化。尽管在全世界范围内最常见的眼睛颜色仍然是棕色，但这解释了为什么拥有欧洲血统的人往往有较浅的发色、肤色和眼睛颜色。}
+
+\ptesub{你的作答 Your Response}
+\begin{youbox}
+Melanin is a pigment that gives color to our hair, eyes and skin. Eye color isn't just for aesthetics. Eye color has a purpose. As humans migrated and settled in climates with less harsh sun exposure, they required less melanin and human genetics adapted.
+\end{youbox}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容        & \sfull{2 / 2} & 内容很棒\\
+Form 格式          & \sfull{2 / 2} & Form 很棒，这是必拿分数\\
+Grammar 语法       & \sfull{2 / 2} & 很棒，AI小猩几乎检查不出什么语法问题\\
+Vocabulary 词汇    & \sfull{2 / 2} & 很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 8 / 8}\quad{\footnotesize\color{gray}（满分，无批改）}
+
+\end{qblock}
+
+% ---------------- Q2 ----------------
+\begin{qblock}{Q2\quad SWT \#55\ \ Bridges in Digital Age}{8 / 8\quad·\quad 用时 06:33}
+
+\ptesub{原文 Source Text}
+\begin{promptbox}
+In an era dominated by technology and screens, the significance of genuine human connections cannot be overstated. As our lives become increasingly intertwined with digital platforms, it's essential to recognize and nurture the human relationships that form the foundation of our society.
+
+Despite the convenience and connectivity provided by social media and digital communication tools, there's a growing concern that these virtual interactions often lack depth and authenticity. A simple ``like'' or ``comment'' on a social media post cannot replace the warmth of a smile, the comfort of a hug, or the understanding in a friend's eyes during a face-to-face conversation.
+
+Human connections are not just about the exchange of information; they are about empathy, shared experiences, and emotional support. They are about listening, understanding, and offering a helping hand when needed. These connections create a sense of belonging and contribute to our overall well-being.
+\end{promptbox}
+\zh{在一个被技术与屏幕主导的时代，真挚的人际联系其重要性怎么强调都不为过。随着我们的生活日益与数字平台交织在一起，认识并培育那些构成社会根基的人际关系就变得至关重要。尽管社交媒体和数字通讯工具带来了便利与连接，但人们越来越担心，这些虚拟互动往往缺乏深度与真实性。社交媒体帖子下一个简单的"点赞"或"评论"，无法取代一个微笑的温暖、一个拥抱的慰藉，或是面对面交谈时朋友眼中的理解。人际联系不仅仅关乎信息的交流；它们更关乎同理心、共同的经历与情感上的支持。它们意味着倾听、理解，并在需要时伸出援手。这些联系营造出一种归属感，并有助于我们整体的幸福安康。}
+
+\ptesub{你的作答 Your Response}
+\begin{youbox}
+In an era dominated by technology and screens, the significance of genuine human connections cannot be overstated. There's a growing concern that these virtual interactions often lack depth and authenticity. Human connections are about the exchange of information, empathy, shared experiences, and emotional support.
+\end{youbox}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容        & \sfull{2 / 2} & 内容很棒\\
+Form 格式          & \sfull{2 / 2} & Form 很棒，这是必拿分数\\
+Grammar 语法       & \sfull{2 / 2} & 很棒，AI小猩几乎检查不出什么语法问题\\
+Vocabulary 词汇    & \sfull{2 / 2} & 很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 8 / 8}\quad{\footnotesize\color{gray}（满分，无批改）}
+
+\end{qblock}
+
+% ---------------- Q3 ----------------
+\begin{qblock}{Q3\quad WE \#17\ \ Enhancing Inclusivity for Newcomers}{15 / 15\quad·\quad 用时 09:00}
+
+\ptesub{题干 Task Prompt}
+\begin{promptbox}
+You are part of the local community center's team, keen on fostering a more inclusive environment for newcomers to the area. Write an email to Mr.\ Brooks, the director of community services, offering three suggestions on how the community center can assist newcomers in feeling more at home and engaged with the local community. You should write between 80 and 120 words.
+
+\smallskip Your suggestions should focus on the following three themes:
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=0pt]
+  \item Cultural exchange events;
+  \item Guidance on local services;
+  \item Community mentorship programs.
+\end{itemize}
+You should include all three themes. Provide supporting ideas for your suggestions.
+\end{promptbox}
+\zh{你是当地社区活动中心团队的一员，希望为初来本地区的新居民营造一个更具包容性的环境。请给社区服务主管 Brooks 先生写一封邮件，就社区活动中心如何帮助新居民更有归属感、更好地融入本地社区提出三条建议。字数应在 80 至 120 之间。你的建议应围绕以下三个主题：文化交流活动；本地服务指引；社区结对帮扶项目。三个主题都要涵盖，并为你的建议提供支撑性想法。}
+
+\ptesub{范文 Model Answer（平台参考）}
+\begin{modelbox}
+Dear Mr.\ Brooks,
+
+I hope this email finds you well. In our mission to make the community center a welcoming space for all, I propose three initiatives to better support newcomers in integrating into our community.
+
+Firstly, hosting cultural exchange events could celebrate our diversity and allow newcomers to share their heritage.
+
+Secondly, providing a guide to local services, such as healthcare, education, and transportation— would help them navigate their new environment with ease.
+
+Lastly, establishing a community mentorship program could pair newcomers with local residents, offering them personal insights and fostering friendships within the community.
+
+These efforts could significantly enrich our community's inclusivity and engagement.
+
+Best regards,\\ Peter Pan
+\end{modelbox}
+\zh{亲爱的 Brooks 先生：您好。为了将社区活动中心打造成一个人人都受欢迎的空间，我提议三项举措，以更好地帮助新居民融入我们的社区。第一，举办文化交流活动，既能彰显我们的多元包容，也能让新居民分享自己的文化传统。第二，提供一份本地服务指引（如医疗、教育和交通），可帮助他们轻松地熟悉新环境。最后，设立社区结对帮扶项目，将新居民与本地居民结对，为他们提供切身的建议，并在社区内建立友谊。这些努力将大大提升我们社区的包容性与参与度。此致，Peter Pan}
+
+\ptesub{你的作答 Your Response（含批改）}
+\begin{youbox}
+Dear Mr.\ Brooks,
+
+I hope this email finds you well. I am writing to offer three suggestions on how the community center can assist newcomers in feeling more at home and engaged with the local community.
+
+Firstly, we can hold some cultural exchange events so that we can attract more newcomers to come here.
+
+Secondly, we can have guidance on local services so that we can foster a more inclusive environment.
+
+Lastly, we can have more community mentorship programs so that we can attract more people to join our team.
+
+I would appreciate it if you can consider my suggestions.
+
+Best regards,\\ Kathy
+\end{youbox}
+{\footnotesize\color{gray} 注：本题七项全部满分，弹窗中\textbf{未见任何}红/蓝/紫色批改标注框，全文均为黑色正文，故作答按原文平实转录、无追加批注。}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容              & \sfull{3 / 3} & 内容很棒\\
+Form 格式                & \sfull{2 / 2} & Form 很棒，这是必拿分数\\
+Email Conventions 邮件格式 & \sfull{2 / 2} & 邮件书写格式很棒！\\
+Organization 结构         & \sfull{2 / 2} & 段落分明，文章架构清晰明了，很棒\\
+Vocabulary 词汇           & \sfull{2 / 2} & 词汇表达丰富，用词恰当，很好\\
+Grammar 语法              & \sfull{2 / 2} & 很棒，AI小猩几乎检查不出什么语法问题\\
+Spelling 拼写             & \sfull{2 / 2} & 拼写很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 15 / 15}\quad{\footnotesize\color{gray}（满分，弹窗内无批改标注）}
+
+\end{qblock}
+
+% ---------------- Q4 ----------------
+\begin{qblock}{Q4\quad WE \#18\ \ Improving Employee Satisfaction and Engagement}{14.6 / 15\quad·\quad 用时 08:58}
+
+\ptesub{题干 Task Prompt}
+\begin{promptbox}
+You work in the human resources department of a multinational corporation, and you're tasked with improving employee satisfaction and engagement across your company's global offices. Write an email to Ms.\ Carter, the Chief Human Resources Officer, proposing three initiatives aimed at achieving these goals. You should write between 80 and 120 words.
+
+\smallskip Your suggestions should focus on the following three themes:
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=0pt]
+  \item Remote working options;
+  \item Cross-cultural training programs;
+  \item Health and wellness initiatives.
+\end{itemize}
+You should thoroughly incorporate all three themes into your suggestions, providing actionable ideas for each.
+\end{promptbox}
+\zh{你在一家跨国公司的人力资源部门工作，被指派负责改善公司全球各办事处的员工满意度与敬业度。请给首席人力资源官 Carter 女士写一封邮件，提出三项旨在实现这些目标的举措。字数应在 80 至 120 之间。你的建议应围绕以下三个主题：远程办公选项；跨文化培训项目；健康与保健举措。你应将三个主题充分融入你的建议中，并为每一项提供可操作的想法。}
+
+\ptesub{范文 Model Answer（平台参考）}
+\begin{modelbox}
+Dear Ms.\ Carter,
+
+I hope this message finds you well. Recognizing the importance of employee satisfaction and engagement, I propose three strategic initiatives to address these areas across our global offices.
+
+Firstly, expanding remote working options could offer employees flexibility, improving work-life balance and job satisfaction.
+
+Secondly, implementing cross-cultural training programs would foster inclusiveness and understanding among our diverse workforce, enhancing team collaboration.
+
+Lastly, introducing health and wellness initiatives, such as fitness memberships and mental health support, would contribute to the overall well-being of our employees, positively impacting their productivity and engagement.
+
+Implementing these initiatives could significantly boost morale and commitment across the company.
+
+Best regards,\\ Peter Pan
+\end{modelbox}
+\zh{亲爱的 Carter 女士：您好。鉴于员工满意度与敬业度的重要性，我提出三项战略性举措，以在我们全球各办事处应对这些方面。第一，扩大远程办公选项可以为员工提供灵活性，改善工作与生活的平衡以及工作满意度。第二，实施跨文化培训项目将在我们多元化的员工队伍中促进包容与理解，增强团队协作。最后，引入健康与保健举措，例如健身会员和心理健康支持，将有助于员工的整体福祉，并对他们的生产力与敬业度产生积极影响。实施这些举措可以显著提升整个公司的士气与忠诚度。此致，Peter Pan}
+
+\ptesub{你的作答 Your Response（含批改）}
+\begin{youbox}
+Dear Ms.\ Carter,
+
+I hope this email finds you well. I am writing to propose three initiatives aimed at improving employee satisfaction and engagement across our company's global offices.
+
+Firstly, we can have remote working options so that employees will feel happier.
+
+Secondly, we can have some cross-cultural training programs so that employees can learn more cultural \fix{informations}{information}.
+
+Lastly, we can have health and wellness initiatives so that employees will be healthier.
+
+I would appreciate it if you can consider my initiatives.
+
+Best regards,\\ Kathy
+\end{youbox}
+{\footnotesize\color{gray} 注：弹窗中\textbf{仅可见一处}红色（修改）标注框——``informations''$\to$``information''（不可数名词误加复数）；全文其余部分未见任何蓝色（删除）或紫色（插入）高亮。此处即 Grammar 项被扣 0.4 分（1.6/2）的对应位置。}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容              & \sfull{3 / 3}   & 内容很棒\\
+Form 格式                & \sfull{2 / 2}   & Form 很棒，这是必拿分数\\
+Email Conventions 邮件格式 & \sfull{2 / 2}   & 邮件书写格式很棒！\\
+Organization 结构         & \sfull{2 / 2}   & 段落分明，文章架构清晰明了，很棒\\
+Vocabulary 词汇           & \sfull{2 / 2}   & 词汇表达丰富，用词恰当，很好\\
+Grammar 语法              & \spart{1.6 / 2} & 点击有颜色标注的文字查看语法错误细节哦~\\
+Spelling 拼写             & \sfull{2 / 2}   & 拼写很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 14.6 / 15}\quad{\footnotesize\color{gray}（平台标注：informations$\to$information，Grammar 扣 0.4 分）}
+
+\end{qblock}
+
+\end{document}

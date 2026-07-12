@@ -1,0 +1,1488 @@
+% PTE Core 模考 4B —— 总整理卷（听·说·读·写 合订，自包含）
+% 编译: xelatex 本文件.tex（跑两遍，目录页码才对）；依赖同目录 img/。
+\documentclass[11pt]{article}
+
+% --------- 样式（原 ptestyle.sty，已内联）---------
+% ============================================================
+%  ptestyle.sty  —  PTE 模考错题整理卷 共享样式
+%  编译引擎: XeLaTeX  (中英混排, 需要 Noto CJK 字体)
+% ============================================================
+
+\usepackage[a4paper,margin=2cm,headsep=4mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}        % \sout 删除线
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{pifont}                % \ding{51}=✓ \ding{55}=✗（阅读对错标注）
+\usepackage{needspace}
+\usepackage{tikz}
+
+% ---------- 字体 ----------
+\setmainfont{TeX Gyre Heros}            % 拉丁: Helvetica 风格(纤细清晰)
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\newfontfamily\cjkserif{Noto Serif CJK SC}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------- 配色 ----------
+\definecolor{cWrong}{HTML}{D32F2F}     % 红  = 修改 / 错误
+\definecolor{cFix}{HTML}{1B7F3B}       % 绿  = 正确建议
+\definecolor{cDelete}{HTML}{1565C0}    % 蓝  = 删除
+\definecolor{cInsert}{HTML}{7B1FA2}    % 紫  = 插入
+\definecolor{cPartial}{HTML}{E07B00}   % 橙  = 部分得分
+\definecolor{cNote}{HTML}{0277BD}      % 蓝  = 注解
+\definecolor{cAccent}{HTML}{16A085}    % 主题青绿(平台主色)
+\definecolor{cWrongBg}{HTML}{FBE0E0}
+\definecolor{cDelBg}{HTML}{DCE8FB}
+\definecolor{cInsBg}{HTML}{EEE0F5}
+\definecolor{cHead}{HTML}{20303A}
+\definecolor{cGrayBox}{HTML}{F4F6F7}
+\definecolor{cModelBg}{HTML}{EAF7EF}
+\definecolor{cYouBg}{HTML}{FFF7F5}
+\definecolor{cNoteBg}{HTML}{EAF3FA}
+\definecolor{cRule}{HTML}{D7DEE2}
+
+% ---------- 行内批改宏 (复刻平台标注) ----------
+% \fix{原词}{正确}  红色删除线 + 绿色上标改正  (修改/拼写/空格)
+\newcommand{\fix}[2]{%
+  \colorbox{cWrongBg}{\textcolor{cWrong}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cFix}{\footnotesize #2}}}
+% \del{原词}  蓝色删除线  (应删除)
+\newcommand{\del}[1]{%
+  \colorbox{cDelBg}{\textcolor{cDelete}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cDelete}{\footnotesize 删}}}
+% \ins{词}  紫色下划线  (应插入)
+\newcommand{\ins}[1]{%
+  \textsuperscript{\textcolor{cInsert}{\footnotesize $\wedge$}}%
+  \colorbox{cInsBg}{\textcolor{cInsert}{#1}}}
+% \miss{词}  灰色删除线  (口语漏读 / 未作答)
+\newcommand{\miss}[1]{\textcolor{gray}{\sout{#1}}}
+% \add{原词}{改正}  橙色波浪线 + "补"标签  (平台漏标、本卷补标的错误)
+\definecolor{cAdd}{HTML}{E65100}
+\newcommand{\add}[2]{%
+  \textcolor{cAdd}{\uwave{#1}}%
+  \,\textsuperscript{\textcolor{cAdd}{\footnotesize 补：#2}}}
+% 高亮(口语发音): 好/中/差
+\newcommand{\spk}[2]{\textcolor{#1}{#2}}
+
+% ---------- 评分单元格着色 ----------
+\newcommand{\sfull}[1]{\textcolor{cFix}{\bfseries #1}}     % 满分
+\newcommand{\spart}[1]{\textcolor{cPartial}{\bfseries #1}} % 部分
+\newcommand{\szero}[1]{\textcolor{cWrong}{\bfseries #1}}   % 零/低分
+
+% ---------- 分数小标签 ----------
+\newtcbox{\chip}[1][cAccent]{on line, boxsep=2pt, left=4pt, right=4pt, top=1pt,
+  bottom=1pt, arc=3pt, colback=#1, colframe=#1, coltext=white, nobeforeafter,
+  fontupper=\bfseries\footnotesize}
+
+% ---------- 题块小标题 ----------
+\newcommand{\ptesub}[1]{%
+  \par\needspace{2\baselineskip}\smallskip
+  {\color{cAccent}\rule[-0.2ex]{3pt}{1.05em}}\hspace{6pt}%
+  {\bfseries\color{cHead}#1}\par\nopagebreak\smallskip}
+
+% ---------- 题块外框 ----------
+% \begin{qblock}{标号·题型}{右上信息(得分/用时)} ... \end{qblock}
+\newtcolorbox{qblock}[2]{
+  breakable, enhanced, arc=2.5pt,
+  colback=white, colframe=cRule, boxrule=0.6pt,
+  left=11pt, right=11pt, top=8pt, bottom=10pt,
+  toptitle=3pt, bottomtitle=3pt, lefttitle=11pt, righttitle=11pt,
+  colbacktitle=cHead, coltitle=white, fonttitle=\bfseries,
+  title={#1\hfill\normalfont\bfseries\small #2}}
+
+% ---------- 文本块: 题干 / 范文 / 你的作答 / 建议 ----------
+\newtcolorbox{promptbox}{enhanced, breakable, colback=cGrayBox, colframe=cGrayBox,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{modelbox}{enhanced, breakable, colback=cModelBg, colframe=cModelBg,
+  borderline west={3pt}{0pt}{cFix}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{youbox}{enhanced, breakable, colback=cYouBg, colframe=cYouBg,
+  borderline west={3pt}{0pt}{cWrong}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{notebox}{enhanced, breakable, colback=cNoteBg, colframe=cNoteBg,
+  borderline west={3pt}{0pt}{cNote}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+
+% ---------- 评分表 ----------
+% 用法见正文; 这里给表头宏
+\newcommand{\scorehead}{%
+  \rowcolors{2}{cGrayBox}{white}
+  \arrayrulecolor{cRule}}
+
+% ---------- 章节大标题 ----------
+\newcommand{\ptesection}[3]{% #1=中文名 #2=英文名 #3=该项分数
+  \addcontentsline{toc}{section}{#1}%
+  \needspace{6\baselineskip}
+  \begin{tcolorbox}[enhanced, colback=cAccent, colframe=cAccent, sharp corners,
+     left=14pt, right=14pt, top=10pt, bottom=10pt, boxrule=0pt]
+    {\fontsize{20}{24}\selectfont\bfseries\color{white} #1\ \ }%
+    {\large\color{white!85} #2}\hfill
+    {\large\color{white}本项得分\ \ }{\fontsize{22}{24}\selectfont\bfseries\color{white} #3}%
+    \ {\color{white!85}/ 90}
+  \end{tcolorbox}}
+
+% ---------- 题型小节分隔 (口语 RA/RS/DI/RTS/ASQ 等) ----------
+\newcommand{\ptetask}[2]{%
+  \addcontentsline{toc}{subsection}{#1\ #2}%
+  \needspace{4\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced, colback=cHead, colframe=cHead, sharp corners,
+     left=12pt, right=12pt, top=5pt, bottom=5pt, boxrule=0pt]
+    {\large\bfseries\color{white} #1}\ \ {\color{white!80} #2}
+  \end{tcolorbox}\smallskip}
+
+% ---------- 口语 AI 语音识别着色 (复刻平台: 优/良/差 + 停顿) ----------
+\definecolor{cSpkGood}{HTML}{2E9E5B}   % 优 绿
+\definecolor{cSpkOk}{HTML}{C77F00}     % 良 黄/琥珀
+\definecolor{cSpkBad}{HTML}{E0352B}    % 差 红
+\newcommand{\sg}[1]{\textcolor{cSpkGood}{#1}}   % 优
+\newcommand{\sy}[1]{\textcolor{cSpkOk}{#1}}     % 良
+\newcommand{\sr}[1]{\textcolor{cSpkBad}{#1}}    % 差
+\newcommand{\smiss}[1]{\textcolor{cSpkBad}{\sout{#1}}}  % 漏读 (红删除线)
+\newcommand{\pse}{{\color{gray}\,/\,}}          % 停顿
+\newcommand{\asrlegend}{{\footnotesize\color{gray}AI 语音识别\quad
+  {\color{cSpkGood}\textbullet}\,优\ \ {\color{cSpkOk}\textbullet}\,良\ \
+  {\color{cSpkBad}\textbullet}\,差\ \ {\color{gray}/}\,停顿\ \
+  {\color{cSpkBad}\sout{词}}\,漏读}}
+\newtcolorbox{asrbox}{enhanced, breakable, colback=white, colframe=cRule,
+  boxrule=0.6pt, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+% ---------- 中文翻译行 ----------
+\newcommand{\zh}[1]{{\footnotesize\textcolor{cNote}{\textbf{译}}\ \textcolor{gray}{#1}}}
+
+% ---------- 阅读填空 / 选择 对错标注 ----------
+\newcommand{\rok}[1]{{\color{cFix}\ding{51}\,#1}}                 % 选对(绿勾 + 词)
+\newcommand{\rno}[2]{{\color{cWrong}\ding{55}\,\sout{#1}}\,{\footnotesize\color{cFix}(答案:\,#2)}}  % 选错: 你的(红删) + (答案:正确)
+\newcommand{\rblank}[1]{{\color{cFix}\underline{\,#1\,}}}         % 直接给空的正确答案(无你的作答时)
+
+% ---------- 听力专用 ----------
+\newcommand{\hiw}[2]{{\color{cWrong}\uline{#1}}\,{\footnotesize\color{cFix}(听:#2)}} % HIW: 屏幕错词(红下划线)+ 实际读音
+\newcommand{\lhit}[1]{{\color{cFix}#1}}                           % WFD: 命中的词(绿)
+\newcommand{\lmiss}[1]{{\color{cWrong}\sout{#1}}}                 % WFD: 多余/错误的词(红删, 1B 配色)
+% ---- WFD 逐词批改 · 本套 2B 平台配色（与 1B 相反）：绿=命中 / 红括号=漏写 / 灰删除线=多写或听错 ----
+% 说明: 2B 平台把"漏写"标红(加括号)、"多写/听错"标灰删除线; 本卷忠于原图按此复刻。
+\newcommand{\womit}[1]{{\color{cWrong}(#1)}}                      % WFD: 漏写(正确答案有、你没写)——红色括号
+\newcommand{\wbad}[1]{{\color{gray}\sout{#1}}}                    % WFD: 多写/听错(你写了但错)——灰删除线
+\newcommand{\wfdlegend}{{\footnotesize\color{gray}WFD 配色：\
+  {\color{cFix}命中}\ \ {\color{cWrong}(漏写)}\ \ {\color{gray}\sout{多写/听错}}}}
+
+% ---------- 颜色图例 ----------
+\newcommand{\ptelegend}{%
+  \begin{tcolorbox}[enhanced, colback=cGrayBox, colframe=cRule, boxrule=0.5pt,
+    arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  {\bfseries\color{cHead}颜色说明\quad}
+  \fix{改}{正}~修改/拼写\quad
+  \del{删}~应删除\quad
+  \ins{插}~应插入\quad
+  \add{补}{改正}~平台漏标(本卷补标)\quad
+  {\color{cFix}\rule{1em}{0.6em}}~范文/正确\quad
+  {\color{cNote}\rule{1em}{0.6em}}~AI 建议
+  \end{tcolorbox}}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{cHead}\bfseries PTE Core 模考 4B}
+\fancyhead[R]{\footnotesize\color{gray} 错题与详解整理卷}
+\fancyfoot[C]{\footnotesize\color{gray}\thepage}
+\renewcommand{\contentsname}{目录\quad Contents}
+
+\begin{document}
+
+% --------- 封面（原 cover.tex）---------
+% ---------- 封面 / 成绩总览 ----------
+\definecolor{mListen}{HTML}{1F3A5F}
+\definecolor{mRead}{HTML}{C2D70B}
+\definecolor{mSpeak}{HTML}{4D4D4D}
+\definecolor{mWrite}{HTML}{A01B7D}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.4cm}
+
+{\fontsize{30}{36}\selectfont\bfseries\color{cHead} PTE Core 模考 4B}\\[4mm]
+{\fontsize{17}{20}\selectfont\color{cAccent}\bfseries 错题与详解 · 整理卷}\\[3mm]
+{\color{gray} APEUni / 猩际 PTE 模考　·　提交时间 2026-07-11 20:54}\\[1.2cm]
+
+% ---- 总分 ----
+\begin{tcolorbox}[width=0.62\textwidth, halign=center, enhanced,
+  colback=cAccent, colframe=cAccent, arc=6pt, boxrule=0pt, top=10pt, bottom=10pt]
+  {\color{white}\large 总分 Overall}\\[2pt]
+  {\fontsize{46}{50}\selectfont\bfseries\color{white} 55}
+\end{tcolorbox}
+
+\vspace{1.0cm}
+
+% ---- 四项分数条形图 ----
+\begin{tcolorbox}[width=0.84\textwidth, enhanced, colback=white, colframe=cRule,
+  boxrule=0.8pt, arc=4pt, left=18pt, right=18pt, top=14pt, bottom=14pt]
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.7}
+\sffamily
+\begin{tabular}{@{}r@{\hskip 8pt}l@{\hskip 10pt}l@{}}
+ \bfseries Listening 听力 & {\color{mListen}\rule{6.11cm}{0.42cm}} & {\bfseries\large 55}\\
+ \bfseries Reading 阅读   & {\color{mRead}\rule{5.33cm}{0.42cm}}   & {\bfseries\large 48}\\
+ \bfseries Speaking 口语  & {\color{mSpeak}\rule{4.89cm}{0.42cm}}  & {\bfseries\large 44}\\
+ \bfseries Writing 写作   & {\color{mWrite}\rule{8.11cm}{0.42cm}}  & {\bfseries\large 73}\\
+\end{tabular}\\[2mm]
+{\footnotesize\color{gray} 满分 90　|　刻度: 条长 = 得分 / 90}
+\end{tcolorbox}
+
+\vfill
+\begin{flushleft}\small\color{gray}
+\textbf{说明:}本卷由本次模考的题目与"详解"截图逐题誊写、重新排版而成,完整保留每道题的
+\emph{题干 / 原文、范文、你的作答、逐项评分、彩色批改与 AI 中文建议}。\\
+所有错误按平台标注用颜色标出(见下方图例)。原始"详解"PDF 不可复制、仅截图,本卷内容均为人工对照誊录,若与原图有出入以原图为准。
+\end{flushleft}
+\vspace{4mm}
+\ptelegend
+\end{titlepage}
+
+% --------- 目录 + 本卷概览 ---------
+\clearpage
+\tableofcontents
+\bigskip
+
+{\large\bfseries\color{cAccent}本卷概览}\par\smallskip
+{\small
+\begin{tabularx}{\linewidth}{@{}l c >{\RaggedRight\arraybackslash}X r@{}}
+\rowcolor{cHead}\textcolor{white}{\bfseries 部分} & \textcolor{white}{\bfseries 题量} & \textcolor{white}{\bfseries 题型构成} & \textcolor{white}{\bfseries 本项得分}\\
+听力 Listening & 15 & SST · MCM-L · FIB-L\,$\times$3 · MCS-L · SMW\,$\times$2 · HIW\,$\times$3 · WFD\,$\times$4 & 55 / 90\\
+口语 Speaking & 30 & RA\,$\times$7 · RS\,$\times$11 · DI\,$\times$3 · RTS\,$\times$3 · ASQ\,$\times$6 & 44 / 90\\
+阅读 Reading & 16 & FIB\,$\times$5 · MCM\,$\times$2 · RO\,$\times$2 · FIB(R)\,$\times$5 · MCS\,$\times$2 & 48 / 90\\
+写作 Writing & \phantom{0}4 & SWT\,$\times$2 · WE\,$\times$2 & 73 / 90\\
+\end{tabularx}}
+\par\smallskip
+{\footnotesize\color{gray}总分 55（听力 55 / 阅读 48 / 口语 44 / 写作 73）。颜色与标注沿用各部分；本合订本顺序为「听·说·读·写」。}
+
+\clearpage
+% --------- 四部分正文 ---------
+% ===== sec_listening_body.tex =====
+% ===================== 听力 Listening =====================
+\ptesection{听力}{Listening · 7 题型}{55}
+
+\vspace{1mm}
+{\small\color{gray} 本部分共 \textbf{15 题}：\textbf{SST 概述口语}Q1、\textbf{MCM-L 多选}Q2、\textbf{FIB-L 听力填空（打字）}Q3--5、\textbf{MCS-L 单选}Q6、\textbf{SMW 选词}Q7--8、\textbf{HIW 找错词}Q9--11、\textbf{WFD 听写句子}Q12--15。每题保留\textbf{录音原文}（听力口语稿，含口误照原样誊录）、你的作答与平台评分，并附\textbf{中文翻译}。
+标注约定：FIB-L 空处 \rok{绿勾}=对、{\color{cWrong}\ding{55}}\,红叉=错并给答案；HIW 屏幕错词用{\color{cWrong}\uline{红下划线}}标出并括注\,{\footnotesize\color{cFix}(听:实际读音)}；WFD 逐词批改本套配色为 \wfdlegend 。
+本套听力总分 \textbf{55 / 90}。}
+\vspace{1mm}
+
+{\small\color{gray}\textbf{说明：}SST 的\textbf{录音原文}复盘截图未提供（需在平台「查看原题」复制），本版本（000）暂缺并标注；其余题型的录音 Transcript 复盘页均直接给出，已照抄。}
+\vspace{2mm}
+
+\newcolumntype{Z}{>{\RaggedRight\arraybackslash}X}
+
+% ---------------- Q1 ----------------
+\begin{qblock}{Q1\quad SST (C) \#7\ \ Geographical Landscape}{概述口语 · 评分 \textcolor{cAccent}{\bfseries 8.5 / 10}}
+\ptesub{录音原文 Transcript}
+\begin{promptbox}
+{\color{cWrong}（录音原文：复盘截图未提供，需在平台点本题「查看原题」复制后补入；本版本（000）暂缺。）}
+\end{promptbox}
+\ptesub{你的概述 Your Summary}
+\begin{youbox}
+The lecture mentioned the ecological balance, \del{the} sustainable environment, the impact of the transport systems in some developed cities, ecosystems and the relationship between \del{the} natural \fix{evironment}{environment} and urbanization.
+\end{youbox}
+\zh{这场讲座提到了生态平衡、可持续的环境、一些发达城市中交通系统所带来的影响、生态系统，以及自然环境与城市化之间的关系。}
+{\footnotesize\color{gray}（平台彩色标注：两处 the —— 多余冠词，应删除（蓝色）；evironment —— 拼写错误，应为 environment（红色）。）}
+\ptesub{AI 评分明细（满分 10）}
+\begin{notebox}
+{\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l c Z@{}}
+\textbf{单项} & \textbf{得分} & \textbf{AI 建议}\\[2pt]
+Content（内容）& \sfull{2 / 2} & 内容很棒。\\
+Form（形式）& \sfull{2 / 2} & Form 很棒，这是必拿分数。\\
+Grammar（语法）& \spart{1 / 2} & 点击有颜色标注的文字查看语法错误细节哦~\\
+Spelling（拼写）& \sfull{2 / 2} & 虽然你拼写拿了满分，但是你还是犯了 1 个拼写错误。下次注意避免哦。\\
+Vocabulary（词汇）& \spart{1.53 / 2} & PTE 对词汇不要求很难，但需要恰当。\\
+\end{tabularx}}
+\smallskip
+\textbf{本题分值}\ 10 分\qquad\textbf{你的总得分}\ \textcolor{cAccent}{\bfseries 8.5 / 10}
+\end{notebox}
+\smallskip
+{\footnotesize\color{gray}（答题用时 08:00；失分主要在 Grammar 与 Vocabulary。）}
+\end{qblock}
+
+% ---------------- Q02 ----------------
+\begin{qblock}{Q2\quad MCM-L \#120\ \ Self-rescue}{多选 · 评分 \textcolor{cAccent}{\bfseries 1 / 2}}
+\ptesub{录音原文 Transcript}
+\begin{promptbox}
+Paper mills had the worst of it for years as newspapers reduced pagination, went wholly digital or shut for good. The papers were able to hammer down the cost of newsprint from firms fighting for business as demand declined. Price-taking paper mills suffered in silence. Many hesitated to shut massive machines costing hundreds of millions of dollars. That hesitance has disappeared; mills are taking out newsprint capacity and diversifying. Norske Skog, a Norwegian pulp and paper firm, said in June it would close its 66-year-old Tasman Mill in New Zealand, for example. Many mills are converting machines to make packaging for e-commerce. UPM, a Finnish firm, announced this year the sale of its Shotton newsprint mill in Wales to a Turkish maker of containerboard and packaging. For JCS Volga, a Russian mill, newsprint used to account for 70\% of production; now half of what it makes is packaging.
+\end{promptbox}
+\zh{造纸厂多年来处境最为艰难，因为报纸削减版面、全面转向数字化或彻底停刊。随着需求下降，报社得以从争抢业务的厂商那里压低新闻纸的成本。作为价格接受者的造纸厂只能默默承受。许多厂家迟迟不愿关停那些造价数亿美元的大型机器。如今这种犹豫已经消失；造纸厂正在削减新闻纸产能并转向多元化经营。举例来说，挪威纸浆造纸公司 Norske Skog 在六月表示，将关闭其位于新西兰、已有66年历史的 Tasman 工厂。许多造纸厂正在改造机器，以生产电子商务用的包装材料。芬兰公司 UPM 今年宣布，将其位于威尔士的 Shotton 新闻纸厂出售给一家土耳其的箱板纸和包装制造商。对俄罗斯的 JCS Volga 造纸厂而言，新闻纸过去占其产量的70\%，如今其产品中有一半是包装材料。}
+\ptesub{题目 Question}
+\begin{notebox}According to the speaker, which of the options below are right?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) The lower paper price brings higher sales volumes to paper mills.\\
+B) Many paper mill bosses are still hesitant about turning the machines off.\\
+{\color{cFix}\textbf{C) Paper mills are now reducing the newsprint production.}}\\
+{\color{cFix}\textbf{D) Many paper mills have started to use machines to make packaging.}}\\
+E) Governments will take over the paper mills that have gone bankrupt.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries C, D}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 2}\quad{\footnotesize\color{gray}（用时 01:15；只选中 D，漏选 C）}
+\end{qblock}
+
+% ---------------- Q03 ----------------
+\begin{qblock}{Q3\quad FIB-L \#195\ \ Political Violence}{听力填空（打字）· 评分 \textcolor{cAccent}{\bfseries 1 / 4}}
+\ptesub{录音原文 Transcript（含填空作答）}
+\begin{promptbox}
+On August 4, \rno{exploresive}{explosives} aboard two drones flying near Venezuelan President Nicolás Maduro as he spoke in Caracas were detonated. Seven people were injured. Maduro has used the \rno{ensident}{incident} as a pretext to crack down on Venezuela's opposition by unleashing the regime's secret police. State Department Spokesperson Heather Nauert said, ``The United States \rno{condensed}{condemns} the political violence that occurred on August 4 and urges the Maduro regime to respect the rule of law, exercise restraint, and safeguard the presumption of innocence for all \rok{accused} .''
+\end{promptbox}
+\zh{8月4日，装载在两架无人机上、于委内瑞拉总统尼古拉斯·马杜罗在加拉加斯发表讲话时在其附近飞行的爆炸物被引爆。七人受伤。马杜罗以此次事件为借口，出动政权的秘密警察，对委内瑞拉的反对派进行镇压。美国国务院发言人希瑟·诺尔特表示：“美国谴责8月4日发生的政治暴力，并敦促马杜罗政权尊重法治、保持克制，并为所有被指控者维护无罪推定原则。”}
+\par\smallskip
+\textbf{你的作答：}\ {\color{cWrong}exploresive, ensident, condensed}, accused\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 4}\quad{\footnotesize\color{gray}（用时 02:21；仅第 4 空 accused 正确，正确应为 explosives / incident / condemns / accused）}
+\end{qblock}
+
+% ---------------- Q04 ----------------
+\begin{qblock}{Q4\quad FIB-L \#168\ \ Hungry Money}{听力填空（打字）· 评分 \textcolor{cAccent}{\bfseries 1 / 4}}
+\ptesub{录音原文 Transcript（含填空作答）}
+\begin{promptbox}
+Millions of people in North Korea are short of food, perpetually hungry children and \rno{pregnent}{pregnant} and nursing mothers are suffering the most. The World Food Program reports, South Korea's landmarked \rok{donation}, the biggest in more than a decade, will help ease the {\color{cWrong}\ding{55}\,\rule[0.3ex]{1.2cm}{0.4pt}}\,{\footnotesize\color{cFix}(答案:\,nutritional)} crisis faced by 2 million of this particularly \rno{vounerable}{vulnerable} group of people. Under an agreement worked out by WFP between both countries, South Korea will donate 50,000 metric tons of rice and \$4.5 million in cash for food needs in North Korea.
+\end{promptbox}
+\zh{朝鲜有数百万人食物短缺，长期挨饿的儿童以及孕妇和哺乳期母亲受害最深。世界粮食计划署报告称，韩国这笔十多年来规模最大的捐赠，将有助于缓解这一由 200 万这类格外脆弱的人群所面临的营养危机。根据世界粮食计划署在两国之间促成的一项协议，韩国将捐赠 5 万公吨大米和 450 万美元现金，用于满足朝鲜的粮食需求。}
+\par\smallskip
+\textbf{你的作答：}\ {\color{cWrong}pregnent}, donation, {\color{cWrong}\rule[0.3ex]{1cm}{0.4pt}\,（未作答）}, {\color{cWrong}vounerable}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 4}\quad{\footnotesize\color{gray}（用时 01:44；仅 donation 正确，pregnent→pregnant、第 3 空未作答→nutritional、vounerable→vulnerable 错）}
+\end{qblock}
+
+% ---------------- Q05 ----------------
+\begin{qblock}{Q5\quad FIB-L \#174\ \ Rival Silicon Valley}{听力填空（打字）· 评分 \textcolor{cAccent}{\bfseries 4 / 5}}
+\ptesub{录音原文 Transcript（含填空作答）}
+\begin{promptbox}
+China is stepping up its efforts, so \rok{announcing} a long-awaited plan to link up its southern Pearl River Delta into a massive hub of technology, research finance and \rok{innovation}. The possibilities and challenges of the project are both equally challenging and promising, according to \rno{enolate}{analysts}. Some describe the plan as an attempt to create a mega-city to rival Silicon Valley, the U.S. technology powerhouse that is home to \rok{companies} such as Google, Facebook, and Apple. But while Silicon Valley has a population of 3.1 million, the Greater Bay Area will link up nine cities together with Hong Kong and Macau with a total population of about 70 million, and the \rok{economic} heft, state media argues, to drive the Chinese economy, let alone the world.
+\end{promptbox}
+\zh{中国正加大力度，宣布了一项酝酿已久的计划，将其南部的珠江三角洲连接成一个庞大的科技、研究金融与创新枢纽。据分析人士称，该项目的机遇与挑战同样巨大，既充满挑战又前景可期。有人将这一计划描述为打造一座超级城市、以与硅谷抗衡的尝试——硅谷是美国的科技重镇，谷歌、脸书、苹果等公司都坐落于此。但硅谷人口仅为310万，而大湾区将把九座城市连同香港和澳门连接起来，总人口约7000万；官方媒体称，其经济体量足以驱动中国经济，更遑论整个世界。}
+\par\smallskip
+\textbf{你的作答：}\ announcing, innovation, {\color{cWrong}enolate}, companies, economic\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 5}\quad{\footnotesize\color{gray}（用时 01:56；announcing、innovation、companies、economic 正确，enolate→analysts 错）}
+\end{qblock}
+
+% ---------------- Q06 ----------------
+\begin{qblock}{Q6\quad MCS-L \#128\ \ Insects and Streetlights}{单选 · 评分 \textcolor{cAccent}{\bfseries 1 / 1}}
+\ptesub{录音原文 Transcript}
+\begin{promptbox}
+There's growing alarm over plunging insect populations with climate change, habitat destruction and pesticides all thought to play a role. But now, scientists say there's another culprit: artificial streetlights. Researchers from the charity Butterfly Conservation counted caterpillars at the sides of brightly lit roads. Compared with similar stretches of unlit roads, caterpillar numbers were reduced by half, suggesting streetlights can affect the abundance of insects -- at least on a local scale. The scientists say with insects in trouble, we should be doing all we can to reduce negative influences. But there are practical solutions such as dimming streetlights in the early hours, installing motion sensors, or using color filters to modify the light.
+\end{promptbox}
+\zh{人们越来越担忧昆虫数量的锐减，气候变化、栖息地破坏和杀虫剂都被认为难辞其咎。但如今，科学家指出还有另一个元凶：人造路灯。来自慈善组织「蝴蝶保护协会」的研究人员，在灯光明亮的道路两侧清点了毛毛虫的数量。与相似的无灯路段相比，毛毛虫的数量减少了一半，这表明路灯会影响昆虫的丰度——至少在局部范围内如此。科学家表示，既然昆虫已陷入困境，我们就应尽一切努力减少负面影响。不过也有一些切实可行的办法，例如在凌晨时段调暗路灯、安装运动感应器，或使用滤色片来改变灯光。}
+\ptesub{题目 Question}
+\begin{notebox}According to the speaker, what is the result of the research into insect population near streetlights?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) The number of insects doubles near the streetlights.\\
+B) Most insects are killed by the strong lights.\\
+{\color{cFix}\textbf{C) Insect population drops 50\% near streetlights.}}\\
+D) Insects are in trouble if they fly near streetlights.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries C}\qquad\textbf{你的答案}\ \textcolor{cFix}{\bfseries C}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 1}\quad{\footnotesize\color{gray}（用时 00:55，正确）}
+\end{qblock}
+
+% ---------------- Q07 ----------------
+\begin{qblock}{Q7\quad SMW \#119\ \ Forgiving}{选词（结尾被哔替换）· 评分 \textcolor{cAccent}{\bfseries 0 / 1}}
+\ptesub{录音原文 Transcript（结尾词被「哔」替换）}
+\begin{promptbox}
+Nature's instruments for survival can be a Godsent until they begin to affect us in destructive ways. Someone's negative characteristics can cloud their favorable traits to such an extent that we cannot see the positive anymore. In our biased minds, this person has become purely evil. It's pretty difficult not to feel repulsed by someone who doesn't have any positive traits -- let alone forgive them. So, we might want to look beyond the vast specter of negativity and see that the people we resent are also carrying good within them and that it's human to possess both evil and \rule[0.3ex]{1.2cm}{0.4pt}\ \textit{[beep]}.
+\end{promptbox}
+\zh{大自然赋予的生存本能可以是一种恩赐，直到它们开始以破坏性的方式影响我们。一个人的负面特质有时会掩盖其优点，以至于我们再也看不到其积极的一面。在我们带有偏见的认知里，这个人变成了纯粹的恶。很难不对一个毫无优点的人感到厌恶——更别说原谅他们了。所以，我们或许应该越过那片巨大的消极阴影，看到我们所怨恨的人身上也存有善意，认识到人性本就兼具恶与＿＿＿（善）。}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) negativity\\
+{\color{cFix}\textbf{B) good}}\\
+C) positivity\\
+D) purity}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries B}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 1}\quad{\footnotesize\color{gray}（用时 00:52；句末应为 good）}
+\end{qblock}
+
+% ---------------- Q08 ----------------
+\begin{qblock}{Q8\quad SMW \#115\ \ Marshmallow Test}{选词（结尾被哔替换）· 评分 \textcolor{cAccent}{\bfseries 0 / 1}}
+\ptesub{录音原文 Transcript（结尾词被「哔」替换）}
+\begin{promptbox}
+By now a lot has been said about the marshmallow test. You guys probably know about this where children are asked you can eat this one marshmallow now or if you wait until I come back you can get two marshmallows. People talk about this in terms of the resolution that little kids have and how good they are at resisting temptation and stuff but there's something that's often overlooked here which is that one of the most common strategies that kids use was simply covering their eyes. Just clapping their hands over their eyes so they're not looking at the marshmallow. And it turns out that's a very effective strategy. And so when we think about minimizing temptations whatever your temptations are in life just think about the ways that you can actually contractually minimize that temptation so it's not there, not a fake thing or anything. Oh yeah, if it's in the back of the cabinet I won't do it but like actually get rid of the \rule[0.3ex]{1.2cm}{0.4pt}\ \textit{[beep]}.
+\end{promptbox}
+\zh{到现在为止，关于棉花糖实验已经有很多讨论了。你们大概都知道这个实验——研究人员告诉孩子：你现在可以吃掉这一颗棉花糖，或者，如果你等到我回来，你就能得到两颗。人们谈论这个实验时，往往着眼于小孩子所具备的决心，以及他们抵抗诱惑的能力有多强。但这里有个常被忽视的地方，那就是孩子们最常用的策略之一其实就是简单地把眼睛遮住——他们只是用双手捂住眼睛，这样就看不到棉花糖了。结果证明，这是一种非常有效的策略。所以，当我们思考如何把诱惑降到最低时——无论你生活中面对的是什么诱惑——不妨想想有哪些办法可以真正地、切实地把那个诱惑消除掉，让它根本不出现，而不是搞成假的或别的什么样子。是啊，如果它在柜子最里面，我确实不会去动它，但更好的做法是干脆彻底摆脱那份＿＿＿（诱惑）。}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) temptation}}\\
+B) marshmallow\\
+C) kids\\
+D) test}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 1}\quad{\footnotesize\color{gray}（用时 01:00；句末应为 temptation）}
+\end{qblock}
+
+% ---------------- Q09 ----------------
+\begin{qblock}{Q9\quad HIW \#322\ \ American Indian}{找错词 · 评分 \textcolor{cAccent}{\bfseries 5 / 6}}
+\ptesub{录音原文 Transcript（屏幕错词\,{\color{cWrong}\uline{红下划线}}\,，括注实际读音）}
+\begin{promptbox}
+Although the original American Indian cultures were highly diverse, they were similar in many of their \hiw{conventions}{traditions} . Religious beliefs and rituals permeated every \hiw{respect}{aspect} of Indian life. \hiw{Northeast}{Southwest} tribes such as the Hopi and the Apaches had a rich and elaborate year-round sequence of \hiw{celebrations}{ceremonials} including songs, dances, and \hiw{pottery}{poetry} . The Hopi performed dances to bring rain. The Apaches engaged in special dances and ceremonies to gain support of the spirits before undertaking raids or going into war. The plains tribes often \hiw{searched}{sought} contact with the spirits by going on a vision quest.
+\end{promptbox}
+\zh{尽管最初的美洲印第安各族文化差异极大，但他们在许多传统上颇为相似。宗教信仰与仪式渗透到印第安人生活的方方面面。西南部的部落，如霍皮人和阿帕奇人，拥有丰富而精致、贯穿全年的祭礼系列，包括歌曲、舞蹈和诗歌。霍皮人通过舞蹈来祈雨；阿帕奇人在发动突袭或投入战争之前，会举行特殊的舞蹈与仪式，以求得神灵的庇佑。平原部落则常常通过"灵境追寻"（vision quest）来寻求与神灵的沟通。}
+\par\smallskip
+\textbf{答案：}\ 实际读音（Pronounced words）\ {\color{cFix}traditions, aspect, Southwest, ceremonials, poetry, sought}\\
+\textbf{应点错词}\ 共 \textbf{6} 个（已红下划线标出）\qquad\textbf{你点中}\ \textbf{5} 个：conventions, respect, Northeast, celebrations, searched（均正确）\\[2pt]\textbf{本题得分：}\ {\color{cAccent}\bfseries 5 / 6}\quad{\footnotesize\color{gray}（用时 00:50；漏点 pottery）}
+\end{qblock}
+
+% ---------------- Q10 ----------------
+\begin{qblock}{Q10\quad HIW \#312\ \ Human and Chimp}{找错词 · 评分 \textcolor{cAccent}{\bfseries 4 / 5}}
+\ptesub{录音原文 Transcript（屏幕错词\,{\color{cWrong}\uline{红下划线}}\,，括注实际读音）}
+\begin{promptbox}
+When you hear things like: human DNA differs from chimp DNA by only a couple percent, you can't help but wonder, how can that be? How can so few changes make such a big difference? \hiw{freelances}{Researchers} working with fruit bats and mice think they have an answer. And it lies less in the animals' genes than in the short snippets of DNA that control when and where and how \hiw{inveteracy}{vigorously} genes are turned on. If you've ever thought that a bat is basically just a rodent with wings, you're not too far from the mark. One of the most obvious \hiw{alliterative}{differences} between bats and mice is their forearms. Mice have these stubby little legs, and bats have these large leathery wings. But even those differences are not as major as you might imagine. Mice and bats both have a gene called Prx1, which regulates limb development. But the gene is more active in the budding wings of bats. So the researchers took the piece of DNA that \hiw{coasts}{controls} Prx1 activity from a bat and stuck it into a mouse. The result \hiw{rewarmed}{pictured} in the January 15 issue of Genes and Development: mice that have longer front legs. Ok, they didn't sprout wings, but the study shows that even small changes can have big consequences.
+\end{promptbox}
+\zh{当你听到"人类DNA与黑猩猩DNA只相差百分之几"这样的说法时，你不禁会想：这怎么可能？这么小的变化怎么会造成这么大的差异？研究水果蝙蝠和老鼠的研究人员认为他们找到了答案：关键不在于动物的基因本身，而在于那些控制基因"何时、何地、以多大力度"被激活的一小段DNA。如果你曾以为蝙蝠基本上就是长了翅膀的啮齿动物，那你的想法离真相并不远。蝙蝠和老鼠之间最明显的区别之一就是它们的前肢：老鼠有短小的腿，蝙蝠则有巨大的革质翅膀。但即便是这些差异，也没有你想象得那么大。老鼠和蝙蝠都有一个叫Prx1的基因，负责调控肢体发育，但这个基因在蝙蝠正在发育的翅膀中更为活跃。于是研究人员把控制蝙蝠Prx1活性的那段DNA取出，植入了一只老鼠体内。结果发表在1月15日的《基因与发育》期刊上：老鼠长出了更长的前腿。虽然它们没有长出翅膀，但这项研究表明，即便是微小的变化也可能带来巨大的后果。}
+\par\smallskip
+\textbf{答案：}\ 实际读音（Pronounced words）\ {\color{cFix}Researchers, vigorously, differences, controls, pictured}\\
+\textbf{应点错词}\ 共 \textbf{5} 个（已红下划线标出）\qquad\textbf{你点中}\ \textbf{5} 个：freelances, inveteracy, alliterative, coasts, rewarmed（均正确）；另\textbf{误点}\ \textbf{1} 个：snippets（该词正确，非错词，扣 1 分）\\[2pt]\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 5}\quad{\footnotesize\color{gray}（用时 01:19；因误点 snippets 扣 1 分）}
+\end{qblock}
+
+% ---------------- Q11 ----------------
+\begin{qblock}{Q11\quad HIW \#311\ \ Animal Sounds}{找错词 · 评分 \textcolor{cAccent}{\bfseries 6 / 6}}
+\ptesub{录音原文 Transcript（屏幕错词\,{\color{cWrong}\uline{红下划线}}\,，括注实际读音）}
+\begin{promptbox}
+Many animals use sounds to convey information. Humans use vocal labels for objects and for people. We call these words, and names. A few creatures, such as dolphins and parrots, can learn \hiw{ontogenetic}{specific} vocal labels. And wild \hiw{husbands}{dolphins} are known to have particular, \hiw{drinkable}{individual} signature whistles. Scientists at Scotland's St. Andrews University wanted to know: can these \hiw{propositions}{whistles} be used as labels? The researchers \hiw{right}{analyzed} sounds from dolphins off Scotland's east coast, and extracted these signature whistles. Then they altered the sounds so the calls wouldn't sound exactly like the originating dolphin. They played those sounds back to the dolphins, along with whistles from dolphins familiar to the animals and whistles from strangers. When the dolphins heard their own signature whistle they \hiw{needy}{routinely} responded with that same sound. That reaction only happened twice when they heard sounds from their pals and not at all when they heard the alien dolphin. The research is in the Proceedings of the National Academy of Sciences. The researchers think dolphin signature whistles serve as self-identification, and maybe even as a label for addressing each other---just like a name.
+\end{promptbox}
+\zh{许多动物利用声音来传递信息。人类则用发声的"标签"来指代物体和人——我们称之为词语和名字。有少数动物，比如海豚和鹦鹉，能够学会特定的发声标签。而人们已经知道，野生海豚各自拥有独特的、专属的"签名哨声"。苏格兰圣安德鲁斯大学的科学家们想弄清楚：这些哨声能否被当作标签来使用？研究人员分析了苏格兰东海岸海豚发出的声音，提取出这些签名哨声，然后对声音加以改动，使这些叫声听起来不完全像发出它的那头海豚。他们把这些声音回放给海豚听，同时还播放了海豚熟悉的同伴的哨声，以及陌生海豚的哨声。当海豚听到自己的签名哨声时，它们通常会用同样的声音作出回应；而当它们听到同伴发出的声音时，这种反应只出现了两次，听到陌生海豚的声音时则完全没有回应。这项研究发表在《美国国家科学院院刊》上。研究人员认为，海豚的签名哨声起着自我标识的作用，甚至可能被用作彼此称呼对方的标签——就像名字一样。}
+\par\smallskip
+\textbf{答案：}\ 实际读音（Pronounced words）\ {\color{cFix}specific, dolphins, individual, whistles, analyzed, routinely}\\
+\textbf{应点错词}\ 共 \textbf{6} 个（已红下划线标出）\qquad\textbf{你点中}\ \textbf{6} 个：ontogenetic, husbands, drinkable, propositions, right, needy（均正确）\\[2pt]\textbf{本题得分：}\ {\color{cAccent}\bfseries 6 / 6}\quad{\footnotesize\color{gray}（用时 01:29，全部点中）}
+\end{qblock}
+
+% ---------------- Q12 ----------------
+\begin{qblock}{Q12\quad WFD \#1929}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 8 / 9}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Several major companies and organizations are supporting this project.
+\end{promptbox}
+\zh{有几家大型企业和机构正在支持这个项目。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Several} \womit{major} \lhit{companies and organizations are supporting this project}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 8 / 9}\quad{\footnotesize\color{gray}（用时 01:11；命中 Several、companies and organizations are supporting this project，仅漏写 major）}
+\end{qblock}
+
+% ---------------- Q13 ----------------
+\begin{qblock}{Q13\quad WFD \#1926\ \ WFD}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 9 / 11}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Graduates have to fight for jobs in the highly competitive market.
+\end{promptbox}
+\zh{毕业生们必须在竞争激烈的市场中争抢工作岗位。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Graduates} \wbad{Graduate} \lhit{have} \wbad{need} \lhit{to fight for the} \womit{highly competitive} \wbad{their job} \lhit{jobs in} \wbad{at the competive} \lhit{market}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 9 / 11}\quad{\footnotesize\color{gray}（用时 01:55；漏写 highly、competitive，多写 Graduate、need、their job、at the competive）}
+\end{qblock}
+
+% ---------------- Q14 ----------------
+\begin{qblock}{Q14\quad WFD \#1856\ \ WFD}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 2 / 11}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Some of the farmland has been devastated by floods and droughts.
+\end{promptbox}
+\zh{部分农田已被洪水和干旱摧毁。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Some} \womit{of} \wbad{farms farm farmers had have to flought for} \lhit{the} \womit{farmland has been devastated by floods and droughts} \wbad{their drops drop}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 11}\quad{\footnotesize\color{gray}（用时 01:25；命中 Some、the，漏写 of、farmland has been devastated by floods and droughts，多写 farms farm farmers had have to flought for、their drops drop）}
+\end{qblock}
+
+% ---------------- Q15 ----------------
+\begin{qblock}{Q15\quad WFD \#1831\ \ WFD}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 7 / 12}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Over the years the university has acquired an international reputation for excellence.
+\end{promptbox}
+\zh{多年来，这所大学赢得了卓越的国际声誉。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Over the} \wbad{year} \lhit{years the university} \womit{has acquired an international} \wbad{universities need global reputations} \lhit{reputation for} \womit{excellence} \wbad{attract attracting more the their assets asset}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 7 / 12}\quad{\footnotesize\color{gray}（用时 02:53；命中 Over the years the university、reputation for，漏写 has acquired an international、excellence，多写 year、universities need global reputations、attract attracting more the their assets asset）}
+\end{qblock}
+
+\clearpage
+% ===== sec_speaking_body.tex =====
+% ===================== 口语 Speaking =====================
+\ptesection{口语}{Speaking · 5 题型}{44}
+
+\vspace{1mm}
+{\small\color{gray} 本部分共 \textbf{30 题}：\textbf{RA 朗读}Q1--7、\textbf{RS 复述句子}Q8--18、\textbf{DI 描述图}Q19--21、\textbf{RTS 情景应答}Q22--24、\textbf{ASQ 简短回答}Q25--30。每题保留\textbf{正确文本／范文}、\textbf{你的作答（AI 语音识别逐词配色）}与平台\textbf{逐项评分}，并附\textbf{中文翻译}。平台「AI 语音识别」按发音质量\textbf{逐词上色}，本卷逐词复刻。RA／RS 的上色对象是\textbf{原文／原句}；DI／RTS 的上色对象是\textbf{你说出的话（语音识别原文，含口误照原样保留）}；RS 额外用\textbf{红色删除线}标记漏读/未读出的词。
+本套口语总分 \textbf{44 / 90}。}
+
+\vspace{1mm}
+{\small\color{gray}\textbf{配色图例：}\asrlegend}
+\vspace{2mm}
+\ptetask{朗读}{Read Aloud · RA　Q1--7}
+% -------- Q01 --------
+\begin{qblock}{Q1\quad RA \#771\ \ Venture Capitals}{朗读 · 总分 \textcolor{cAccent}{\bfseries 25}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Venture capitals and public funding authorities need to carefully consider the incentive issues of entrepreneurs when providing support. In allocating resources to potentially competing innovators, there is a trade-off between the risk of innovation failure and rent dissipation: diverse investment lowers the risk of having no successful innovation but also reduces the expected profit from the post-innovation market.
+\end{promptbox}
+\zh{风险投资机构和公共资助机构在提供支持时，需要认真考虑创业者的激励问题。在向可能相互竞争的创新者分配资源时，存在创新失败风险与租金耗散之间的权衡：分散投资降低了完全没有成功创新的风险，但也降低了创新后市场的预期利润。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sr{Venture} \sg{capitals} \sg{and} \sg{public} \sg{funding} \pse \sg{authorities} \sg{need} \sy{to} \sr{carefully} \sr{consider} \sg{the} \sr{incentive} \sg{issues} \sg{of} \sr{entrepreneurs} \sg{when} \sr{providing} \sy{support} \sg{In} \sr{allocating} \sg{resources} \sg{to} \sg{potentially} \sr{competing} \sr{innovators} \pse \sg{there} \sg{is} \sg{a} \sg{trade} \sg{off} \sg{between} \sg{the} \sg{risk} \sg{of} \sr{innovation} \sr{failure} \sg{and} \sy{rent} \sg{dissipation} \pse \sr{diverse} \sr{investment} \pse \sg{lowers} \sg{the} \sy{risk} \sg{of} \sg{having} \sg{no} \sr{successful} \sr{innovation} \pse \sg{but} \sg{also} \sg{reduces} \sg{the} \sr{expected} \sr{profit} \sy{from} \sg{the} \sg{post} \pse \sr{innovation} \sg{market}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{28/90} \quad\textperiodcentered\quad 流利度 \spart{22/90}}\quad{\footnotesize\color{gray}（用时 01:16）}
+\end{qblock}
+
+% -------- Q02 --------
+\begin{qblock}{Q2\quad RA \#761\ \ Films}{朗读 · 总分 \textcolor{cAccent}{\bfseries 40}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Films can be compelling when used well. They have the power to change people's perspectives and outlook on life. When we consider it in education, it has become one of the ideal teaching methods for various reasons. It helps to motivate learners to be more productive and look on a positive side of life.
+\end{promptbox}
+\zh{电影用得好时可以很有感染力。它们有力量改变人们的观念和对生活的看法。当我们把它放到教育中考虑时，出于种种原因，它已经成为理想的教学方法之一。它有助于激励学习者更加高效，并以积极的一面看待生活。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sy{Films} \sg{can} \sg{be} \sy{compelling} \sg{when} \sg{used} \sg{well} \sg{They} \sg{have} \sg{the} \sg{power} \sg{to} \sg{change} \sg{people} \sy{s} \sy{perspectives} \sg{and} \sg{outlook} \sg{on} \sg{life} \sg{When} \sg{we} \sg{consider} \sg{it} \sg{in} \sg{education} \pse \sg{it} \sg{has} \sg{become} \sg{one} \sg{of} \sg{the} \sg{ideal} \sg{teaching} \sy{methods} \sy{for} \sy{various} \sg{reasons} \sg{It} \sg{helps} \sg{to} \sy{motivate} \sy{learners} \sg{to} \sg{be} \sg{more} \sg{productive} \sg{and} \sg{look} \sg{on} \sg{a} \sg{positive} \sg{side} \sg{of} \sg{life}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{42/90} \quad\textperiodcentered\quad 流利度 \spart{37/90}}\quad{\footnotesize\color{gray}（录音 0:29 · 用时 01:06）}
+\end{qblock}
+
+% -------- Q03 --------
+\begin{qblock}{Q3\quad RA \#758\ \ Biodiversity Decline}{朗读 · 总分 \textcolor{cAccent}{\bfseries 35}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Climate change and biodiversity decline are major challenges of our time. Both are predominantly caused by human activities, with profound consequences for people and the ecosystems on which we depend. Some actions we can undertake are beneficial in both areas, helping to mitigate and adapt to climate change as well as conserve and restore biodiversity.
+\end{promptbox}
+\zh{气候变化和生物多样性衰退是我们这个时代的重大挑战。两者主要都是由人类活动造成的，给人类以及我们所依赖的生态系统带来深远影响。我们可以采取的一些行动在这两个方面都有益处，既有助于减缓和适应气候变化，也有助于保护和恢复生物多样性。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{Climate} \sg{change} \sg{and} \sg{biodiversity} \sg{decline} \sg{are} \sg{major} \sy{challenges} \sg{of} \sg{our} \sg{time} \sg{Both} \sg{are} \sy{predominantly} \sy{caused} \sy{by} \sg{human} \sy{activities} \pse \sg{with} \sg{profound} \sy{consequences} \sg{for} \sg{people} \sg{and} \sg{the} \sy{ecosystems} \sg{on} \sg{which} \sg{we} \sy{depend} \sg{Some} \sy{actions} \sg{we} \sg{can} \sg{undertake} \sg{are} \sg{beneficial} \sg{in} \sg{both} \sg{areas} \pse \sg{helping} \sg{to} \pse \sy{mitigate} \sg{and} \sy{adapt} \sy{to} \pse \sy{climate} \sg{change} \sg{as} \sg{well} \sg{as} \sy{conserve} \sg{and} \sg{restore} \sg{biodiversity}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{39/90} \quad\textperiodcentered\quad 流利度 \spart{32/90}}\quad{\footnotesize\color{gray}（用时 01:16）}
+\end{qblock}
+
+% -------- Q04 --------
+\begin{qblock}{Q4\quad RA \#738\ \ Alien Life}{朗读 · 总分 \textcolor{cAccent}{\bfseries 19}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+No planet will have a complex form of life that popped into existence all on its own. Whatever life is like on an alien planet, it must have begun simply. But if life is to achieve any kind of complexity, the only way that complexity can accumulate is if favorable changes and innovations are retained and unfavorable ones are lost.
+\end{promptbox}
+\zh{没有哪颗行星会凭空自行产生出复杂的生命形态。无论外星行星上的生命是什么样子，它最初必定是简单的。但如果生命要达到任何程度的复杂性，复杂性得以积累的唯一途径，就是有利的变化与创新被保留下来，而不利的则被淘汰。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{No} \sg{planet} \sg{will} \sg{have} \sg{a} \sr{complex} \sg{form} \sg{of} \sg{life} \sg{that} \sr{popped} \sg{into} \sr{existence} \pse \sy{all} \sg{on} \sy{its} \sg{own} \sr{Whatever} \sg{life} \sg{is} \sg{like} \sg{on} \sg{an} \sg{an} \sy{alien} \sg{planet} \pse \sg{it} \sg{must} \sg{have} \sg{begun} \sg{simply} \sg{But} \sy{if} \sg{life} \sg{is} \sg{to} \sg{achieve} \pse \sg{any} \sg{kind} \sg{of} \sr{complexity} \pse \sg{the} \sg{only} \sg{way} \sy{that} \sr{complexity} \sg{can} \sr{accumulate} \sg{is} \sy{if} \sg{favorable} \sr{changes} \sg{and} \sr{innovations} \sg{are} \pse \sr{retained} \sg{and} \sg{unfavorable} \sr{ones} \sg{are} \sy{lost}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{24/90} \quad\textperiodcentered\quad 流利度 \szero{14/90}}\quad{\footnotesize\color{gray}（用时 01:11）}
+\end{qblock}
+
+% -------- Q05 --------
+\begin{qblock}{Q5\quad RA \#722\ \ Hydrogen Technology}{朗读 · 总分 \textcolor{cAccent}{\bfseries 31}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Hydrogen will play several roles in our future. For transport, we now see several manufacturers launching cars powered by electricity produced in a hydrogen fuel cell, and this will happen even more in the near future. Fuel cell buses are also an attractive solution for public transport. Also engineers are now even starting to consider using fuel cells and hydrogen to power trains.
+\end{promptbox}
+\zh{氢能将在我们的未来中扮演多种角色。在交通运输方面，我们如今已看到多家制造商推出由氢燃料电池所产电力驱动的汽车，而且这种情况在不久的将来会更加普遍。燃料电池公交车也是公共交通颇具吸引力的一种解决方案。此外，工程师们如今甚至开始考虑使用燃料电池和氢来驱动火车。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{Hydrogen} \sg{will} \sg{play} \sy{several} \sy{roles} \sg{in} \sg{our} \sg{future} \sg{For} \sg{transport} \sg{we} \sy{now} \sg{see} \sy{several} \sg{manufacturers} \sg{launching} \sg{cars} \sg{powered} \sg{by} \sg{electricity} \sy{produced} \sg{in} \sr{a} \sy{hydrogen} \sg{fuel} \sg{cell} \pse \sg{and} \sg{this} \sg{will} \sg{happen} \sg{even} \sg{more} \sg{in} \pse \sy{the} \sy{near} \pse \sy{future} \sy{Fuel} \sy{cell} \sg{buses} \sg{are} \sg{also} \sg{an} \sg{attractive} \sy{solution} \sg{for} \sg{public} \sy{transport} \sg{Also} \sr{engineers} \sg{are} \pse \sg{now} \sg{even} \sg{starting} \sg{to} \sy{consider} \sg{using} \sg{fuel} \sg{cells} \sg{and} \sg{hydrogen} \sy{to} \sg{power} \sy{trains}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{34/90} \quad\textperiodcentered\quad 流利度 \spart{28/90}}\quad{\footnotesize\color{gray}（用时 01:11）}
+\end{qblock}
+
+% -------- Q06 --------
+\begin{qblock}{Q6\quad RA \#717\ \ Train Noise}{朗读 · 总分 \textcolor{cAccent}{\bfseries 14}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+There are other components, aside from the wheels and rails, that add to the noise a train makes when it passes. Older trains had their air conditioning units underneath the carriage, but modern trains have been lowered to allow people with less mobility to enter the carriage more easily. As a result, air conditioning units are now on top of the carriage, where they add to the train noise.
+\end{promptbox}
+\zh{除了车轮和铁轨之外，还有其他部件会增加列车经过时发出的噪音。老式列车把空调机组安装在车厢下方，而现代列车则被降低了车身高度，以便行动不便的人更容易上车。因此，空调机组如今被安装在车厢顶部，从而也增加了列车的噪音。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{There} \sg{are} \sg{other} \sr{components} \pse \sg{aside} \sg{from} \sg{the} \sg{wheels} \sg{and} \sy{rails} \pse \sg{that} \sg{add} \sg{add} \sy{to} \sg{the} \sg{noise} \pse \sg{a} \sg{train} \sr{makes} \sg{when} \sr{it} \sy{passes} \sg{Older} \sg{trains} \sg{had} \sg{their} \pse \sg{air} \sr{conditioning} \sg{units} \sr{underneath} \sg{the} \sg{carriage} \pse \sg{but} \sg{modern} \sg{trains} \sg{have} \pse \sg{been} \pse \sy{lowered} \sg{to} \sg{allow} \sg{people} \sg{with} \sy{less} \sr{mobility} \pse \sy{to} \sy{enter} \sg{the} \sg{carriage} \sg{more} \sg{easily} \sg{As} \sg{a} \sg{result} \pse \sg{air} \sr{conditioning} \sg{units} \sg{are} \sy{now} \pse \sg{on} \sr{top} \sy{of} \sy{the} \sg{carriage} \pse \sg{where} \sr{they} \sg{add} \pse \sg{to} \sg{the} \sg{train} \sg{noise}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \szero{17/90} \quad\textperiodcentered\quad 流利度 \szero{11/90}}\quad{\footnotesize\color{gray}（用时 01:16）}
+\end{qblock}
+
+% -------- Q07 --------
+\begin{qblock}{Q7\quad RA \#711\ \ Lecture Beginning}{朗读 · 总分 \textcolor{cAccent}{\bfseries 31}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Don't miss the beginning of the lecture since it is very often most valuable part, for instance, because it reviews previous lectures or outlines objects and lecture structure. If you easily get distracted by other students, sit near the front.
+\end{promptbox}
+\zh{不要错过讲座的开头，因为它往往是最有价值的部分。比如说，因为开头会回顾之前的讲座，或勾勒出讲座的要点与结构。如果你容易被其他同学分散注意力，就坐在靠前的位置。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{Don't} \sg{miss} \sg{the} \sg{beginning} \sg{of} \sg{the} \sg{lecture} \sg{since} \sg{it} \sg{is} \sg{very} \sg{often} \sg{most} \sg{valuable} \sy{part} \pse \sg{for} \sg{instance} \pse \sg{because} \sg{it} \sg{reviews} \sy{previous} \sy{lectures} \sg{or} \sy{outlines} \sg{objects} \sg{and} \sg{lecture} \sy{structure} \sg{If} \sg{you} \sy{easily} \sg{get} \sy{distracted} \sg{by} \sg{other} \sg{students} \pse \sg{sit} \sg{near} \sg{the} \sy{front}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{36/90} \quad\textperiodcentered\quad 流利度 \spart{26/90}}\quad{\footnotesize\color{gray}（用时 01:00）}
+\end{qblock}
+
+\ptetask{复述句子}{Repeat Sentence · RS　Q8--18}
+% -------- Q08 --------
+\begin{qblock}{Q8\quad RS \#1636}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 57}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The students have been asked to comment on their peers' work.
+\end{promptbox}
+\zh{学生们被要求对同伴的作业进行点评。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \sg{students} \smiss{have} \smiss{been} \sg{asked} \smiss{to} \sg{comment} \smiss{on} \sy{their} \smiss{peers} \sg{work}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.3/3} \quad\textperiodcentered\quad 发音 \sfull{75/90} \quad\textperiodcentered\quad 流利度 \spart{59/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:23）}
+\end{qblock}
+
+% -------- Q09 --------
+\begin{qblock}{Q9\quad RS \#1632}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 10}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The unemployment rate has been projected to fall in the future.
+\end{promptbox}
+\zh{预计未来失业率将会下降。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \smiss{unemployment} \smiss{rate} \smiss{has} \smiss{been} \smiss{projected} \smiss{to} \smiss{fall} \smiss{in} \sg{the} \smiss{future}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{0.4/3} \quad\textperiodcentered\quad 发音 \spart{57/90} \quad\textperiodcentered\quad 流利度 \spart{49/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q10 --------
+\begin{qblock}{Q10\quad RS \#1629}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 60}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+He has tried to persuade his children and parents to change their minds.
+\end{promptbox}
+\zh{他一直试图说服他的孩子和父母改变主意。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\smiss{he} \smiss{has} \sg{tried} \sg{to} \sg{persuade} \sg{his} \smiss{children} \sg{and} \smiss{parents} \sg{to} \sg{change} \sg{their} \sg{minds}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.4/3} \quad\textperiodcentered\quad 发音 \sfull{67/90} \quad\textperiodcentered\quad 流利度 \sfull{67/90}}\quad{\footnotesize\color{gray}（录音 0:14，用时 00:24）}
+\end{qblock}
+
+% -------- Q11 --------
+\begin{qblock}{Q11\quad RS \#1623}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 36}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+Services need to be organized more efficiently than they are at present.
+\end{promptbox}
+\zh{各项服务需要比现在组织得更有效率。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sr{services} \smiss{need} \smiss{to} \sg{be} \smiss{organized} \sg{more} \smiss{efficiently} \smiss{than} \sg{they} \smiss{are} \smiss{at} \sg{present}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{1.8/3} \quad\textperiodcentered\quad 发音 \sfull{70/90} \quad\textperiodcentered\quad 流利度 \spart{36/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q12 --------
+\begin{qblock}{Q12\quad RS \#1614}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 25}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The brain requires a constant supply of oxygen to keep it alive.
+\end{promptbox}
+\zh{大脑需要持续不断地供应氧气才能维持存活。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \smiss{brain} \smiss{requires} \smiss{a} \smiss{constant} \smiss{supply} \smiss{of} \sg{oxygen} \sg{to} \smiss{keep} \smiss{it} \sg{alive}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{1.2/3} \quad\textperiodcentered\quad 发音 \sfull{67/90} \quad\textperiodcentered\quad 流利度 \spart{47/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:25）}
+\end{qblock}
+
+% -------- Q13 --------
+\begin{qblock}{Q13\quad RS \#1611}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 39}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+He refused to comment before he had reviewed all the relevant information.
+\end{promptbox}
+\zh{在审阅完所有相关信息之前，他拒绝发表评论。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sr{he} \sr{refused} \smiss{to} \sr{comment} \smiss{before} \sr{he} \smiss{had} \smiss{reviewed} \sg{all} \sr{the} \smiss{relevant} \smiss{information}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.1/3} \quad\textperiodcentered\quad 发音 \sfull{64/90} \quad\textperiodcentered\quad 流利度 \spart{38/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q14 --------
+\begin{qblock}{Q14\quad RS \#1591}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 51}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+This school has provided its teachers with ten more days of sick leave.
+\end{promptbox}
+\zh{这所学校为其教师额外提供了十天的病假。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\smiss{this} \sg{school} \sg{has} \sg{provided} \smiss{its} \sg{teachers} \smiss{with} \sg{ten} \sy{more} \sg{days} \smiss{of} \smiss{sick} \sg{leave}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.3/3} \quad\textperiodcentered\quad 发音 \sfull{68/90} \quad\textperiodcentered\quad 流利度 \spart{50/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:25）}
+\end{qblock}
+
+% -------- Q15 --------
+\begin{qblock}{Q15\quad RS \#1545}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 45}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+He failed to satisfy all the requirements for entry to the college.
+\end{promptbox}
+\zh{他未能满足入读该学院的所有条件。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{he} \smiss{failed} \smiss{to} \sg{satisfy} \smiss{all} \sg{the} \smiss{requirements} \smiss{for} \sy{entry} \sg{to} \sy{the} \smiss{college}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{1.9/3} \quad\textperiodcentered\quad 发音 \sfull{71/90} \quad\textperiodcentered\quad 流利度 \spart{59/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q16 --------
+\begin{qblock}{Q16\quad RS \#1541}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 62}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The company's new product has attracted a lot of public attention.
+\end{promptbox}
+\zh{该公司的新产品吸引了大量公众关注。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \sr{company's} \sg{new} \sg{product} \sy{has} \sg{attracted} \smiss{a} \smiss{lot} \smiss{of} \sg{public} \sg{attention}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.6/3} \quad\textperiodcentered\quad 发音 \sfull{74/90} \quad\textperiodcentered\quad 流利度 \spart{54/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:23）}
+\end{qblock}
+
+% -------- Q17 --------
+\begin{qblock}{Q17\quad RS \#1523}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 43}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+We were all disappointed to learn that the picnic had been cancelled.
+\end{promptbox}
+\zh{得知野餐被取消，我们都很失望。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{we} \sg{were} \sg{all} \sr{disappointed} \smiss{to} \smiss{learn} \smiss{that} \sg{the} \smiss{picnic} \smiss{had} \smiss{been} \sg{cancelled}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2/3} \quad\textperiodcentered\quad 发音 \sfull{73/90} \quad\textperiodcentered\quad 流利度 \spart{43/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:23）}
+\end{qblock}
+
+% -------- Q18 --------
+\begin{qblock}{Q18\quad RS \#1520}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 66}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+Over time, you will get a far better understanding of the job.
+\end{promptbox}
+\zh{随着时间推移，你会对这份工作有更透彻的理解。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{over} \sg{time} \sg{you} \sg{will} \sg{get} \sg{a} \sg{far} \smiss{better} \sg{understanding} \smiss{of} \smiss{the} \sg{job}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.6/3} \quad\textperiodcentered\quad 发音 \sfull{71/90} \quad\textperiodcentered\quad 流利度 \sfull{63/90}}\quad{\footnotesize\color{gray}（录音 0:14，用时 00:23）}
+\end{qblock}
+
+\ptetask{描述图}{Describe Image · DI　Q19--21（含配图）}
+% -------- Q19 --------
+\begin{qblock}{Q19\quad DI \#687\ \ Death Rates}{描述图 · 总分 \textcolor{cAccent}{\bfseries 60}/90}
+\ptesub{配图 Image}
+\begin{center}\includegraphics[width=0.85\linewidth]{img/di_death_rates.png}\end{center}
+\ptesub{范文 Model Answer}
+\begin{modelbox}
+The following graph gives information about deaths and death rates. In nineteen forty-one, the value of deaths is around sixty thousand. And that of the death rate is around seven. The highest number of deaths is one hundred and eighty thousand, which is in twenty eleven. Finally, the second highest death rate is around eight point five, in nineteen seventy-one. In conclusion, death increases.
+\end{modelbox}
+\zh{下图给出的是死亡人数与死亡率的信息。1941 年，死亡人数约为 6 万，而死亡率约为 7。死亡人数的最高值为 18 万，出现在 2011 年。最后，第二高的死亡率约为 8.5，出现在 1971 年。总之，死亡人数呈上升趋势。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{okay} \sg{this} \sy{graph} \sg{gives} \sg{informations} \sy{about} \sy{this} \sy{and} \sy{this} \sy{rate} \sy{from} \sg{nineteen} \sg{forty} \sg{one} \sy{to} \sg{the} \sy{two} \sg{thousand} \sy{and} \sg{eleven} \sg{we} \sg{can} \sg{see} \sg{the} \sy{lowest} \sg{one} \sg{is} \sr{a} \sg{ins} \sg{a} \sg{nineteen} \sg{fifty} \sg{one} \sg{which} \sg{is} \sy{eight} \sg{percentage} \sg{and} \sg{we} \sg{can} \sg{see} \sg{the} \sg{highest} \sg{one} \sy{is} \sy{in} \sy{the} \sy{um} \sr{two} \sg{thousand} \sg{and} \sg{one} \sg{which} \sr{is} \sy{located} \sy{in} \sg{eleven} \sy{percentages} \sg{for} \sy{the} \sr{os} \sy{x} \sg{billions} \sr{of} \sr{oil} \sy{is} \sy{about} \sy{this} \sy{and} \sy{this} \sy{rate} \sy{in} \sy{this} \sg{graph}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{4.4/5} \quad\textperiodcentered\quad 发音 \sfull{71/90} \quad\textperiodcentered\quad 流利度 \spart{52/90}}\quad{\footnotesize\color{gray}（录音 0:40，用时 01:06）}
+\end{qblock}
+
+% -------- Q20 --------
+\begin{qblock}{Q20\quad DI \#666\ \ Lake}{描述图 · 总分 \textcolor{cAccent}{\bfseries 47}/90}
+\ptesub{配图 Image}
+\begin{center}\includegraphics[width=0.85\linewidth]{img/di_lake.png}\end{center}
+\ptesub{范文 Model Answer}
+\begin{modelbox}
+The following picture gives information about a lake in the park. You can see from this picture that in the middle, there is a bench which is brown. And on the left side, it is a lake which is clean. What's more, on the right side, the lawn and trees are found. Finally, the sky overhead is blue. To sum up, the graph tells about a lake in the park.
+\end{modelbox}
+\zh{下面这张图片给出的是公园里一个湖的信息。从图中可以看到，中间有一张棕色的长椅；左侧是一片清澈的湖水。此外，右侧可以看到草坪和树木。最后，头顶上方的天空是蓝色的。总之，这张图讲述的是公园里的一个湖。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \sg{graph} \sg{gives} \sg{information} \sg{about} \sr{a} \sg{beautiful} \sg{landscape} \sg{we} \sg{can} \sg{see} \sy{in} \sy{the} \sy{central} \sg{area} \sg{we} \sg{can} \sy{see} \sy{a} \sg{chairs} \sy{and} \sr{on} \sr{the} \sg{left} \sg{side} \sg{we} \sg{can} \sg{see} \sg{a} \sg{beautiful} \sg{river} \sg{and} \sg{we} \sg{can} \sg{see} \sy{the} \sg{a} \sg{right} \sg{side} \sg{we} \sg{can} \sg{see} \sg{many} \sg{trees} \sg{and} \sg{ins} \sg{um} \sy{um} \sg{in} \sg{the} \sg{whole} \sg{landscape} \sr{a} \sg{beautiful} \sg{car} \sg{and} \sg{beautiful} \sg{people} \sy{is} \sg{situated} \sy{on} \sy{the} \sg{right} \sg{side} \sy{or} \sy{in} \sr{a} \sr{it's} \sr{a} \sr{it's} \sr{a} \sg{beautiful} \sy{landscape}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{3.4/5} \quad\textperiodcentered\quad 发音 \spart{56/90} \quad\textperiodcentered\quad 流利度 \szero{40/90}}\quad{\footnotesize\color{gray}（录音 0:40，用时 01:06）}
+\end{qblock}
+
+% -------- Q21 --------
+\begin{qblock}{Q21\quad DI \#708\ \ Rock Cycle}{描述图 · 总分 \textcolor{cAccent}{\bfseries 54}/90}
+\ptesub{配图 Image}
+\begin{center}\includegraphics[width=0.6\linewidth]{img/di_rock_cycle.png}\end{center}
+\ptesub{范文 Model Answer}
+\begin{modelbox}
+The following graph gives information about a rock cycle. The steps include igneous rock, sediment, sedimentary rock, metamorphic rock, and magma. According to this graph, the fist step is weathering and lithification. Following that, the second step is compaction. You can see the third step is heat and pressure. Next, it is melting, followed by the final step, cooling. To sum up, the graph tells about a rock cycle.
+\end{modelbox}
+\zh{下图给出的是岩石循环的信息。这些阶段包括火成岩、沉积物、沉积岩、变质岩和岩浆。根据该图，第一步是风化与成岩作用。接着，第二步是压实作用。可以看到第三步是受热与受压。接下来是熔融，最后一步是冷却。总之，该图讲述的是一个岩石循环。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{we} \sg{can} \sy{see} \sy{the} \sg{whole} \sy{graph} \sy{gives} \sg{information} \sg{about} \sy{rock} \sg{cycle} \sr{i'm} \sy{from} \sy{the} \sg{first} \sy{step} \sy{it's} \sg{become} \sg{a} \sy{rock} \sg{and} \sg{when} \sy{weathering} \sg{and} \sy{live} \sy{katie} \sg{is} \sg{become} \sy{a} \sy{sad} \sy{moment} \sy{and} \sy{when} \sy{it} \sg{compacting} \sg{and} \sy{cementing} \sg{it} \sg{become} \sg{a} \sr{rock} \sy{when} \sg{after} \sy{a} \sr{the} \sr{haiti} \sg{and} \sy{pressure} \sg{is} \sg{become} \sy{a} \sy{metal} \sr{rock} \sr{a} \sg{finally} \sy{it} \sr{began} \sr{on} \sy{a} \sy{mega} \sr{a} \sg{finally} \sr{all} \sr{in} \sr{all} \sy{is} \sy{about} \sg{a} \sy{rocha} \sg{cycle}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{4.5/5} \quad\textperiodcentered\quad 发音 \sfull{63/90} \quad\textperiodcentered\quad 流利度 \spart{48/90}}\quad{\footnotesize\color{gray}（录音 0:40，用时 01:06）}
+\end{qblock}
+
+\ptetask{情景应答}{Respond to a Situation · RTS　Q22--24（评分含恰当性）}
+% -------- Q22 --------
+\begin{qblock}{Q22\quad RTS (C) \#35\ \ Destination Choice}{情景应答 · 总分 \textcolor{cAccent}{\bfseries 55}/90}
+\ptesub{情景 Situation}
+\begin{promptbox}
+You and your friends are planning a vacation. Someone suggests going to a faraway foreign country, but you realize one friend might have a fear of flying and some of them have a relatively tight budget. You need to carefully propose an alternative suggestion to ensure everyone can enjoy the trip. What would you say to your friends?
+\end{promptbox}
+\zh{你和朋友们正在计划一次度假。有人提议去一个遥远的外国，但你意识到有一位朋友可能害怕坐飞机，而且他们中有些人的预算相对紧张。你需要谨慎地提出一个替代建议，确保每个人都能享受这次旅行。你会对朋友们说什么？}
+\ptesub{参考答案 Model Answer}
+\begin{modelbox}
+As we plan our vacation, let's consider everyone's preferences and needs. While a faraway foreign country sounds intriguing, we should also think about alternative destinations that accommodate different budget levels and travel preferences. How about exploring a nearby city or taking a road trip to a neighboring state? This way, we can still have an exciting adventure while ensuring everyone feels comfortable and included in the trip.
+\end{modelbox}
+\zh{在计划这次度假时，让我们考虑一下每个人的偏好和需求。虽然去遥远的外国听起来很吸引人，但我们也应该想想那些能兼顾不同预算水平和出行偏好的替代目的地。不如去探访附近的城市，或者来一场开往邻州的自驾游？这样一来，我们仍然能拥有一场刺激的冒险，同时确保每个人在旅途中都感到舒适、有参与感。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sy{hi} \sy{how} \sg{are} \sg{you} \sg{today} \sg{this} \sg{is} \sg{jack} \sg{are} \sg{you} \sg{a} \sg{member} \sg{of} \sg{my} \sg{friends} \sg{my} \sy{problem} \sg{is} \sg{that} \sg{i} \sg{realize} \sg{one} \sg{friends} \sg{might} \sg{have} \sg{a} \sy{fear} \sg{of} \sg{flying} \sg{and} \sg{some} \sg{of} \sg{you} \sg{have} \sr{relatively} \sy{tight} \sy{budget} \sg{so} \sg{could} \sg{you} \sg{please} \sr{propose} \sy{alternative} \sg{suggestion} \sg{to} \sg{ensure} \sg{everyone} \sg{can} \sg{enjoy} \sg{the} \sg{trip} \sy{sank} \sg{for} \sg{your} \sg{help} \sy{and} \sg{understanding}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}恰当性 \sfull{70/90} \quad\textperiodcentered\quad 发音 \spart{47/90} \quad\textperiodcentered\quad 流利度 \spart{55/90}}\quad{\footnotesize\color{gray}（录音 0:30，用时 01:20）}
+\end{qblock}
+
+% -------- Q23 --------
+\begin{qblock}{Q23\quad RTS (C) \#36\ \ Choosing a Place}{情景应答 · 总分 \textcolor{cAccent}{\bfseries 56}/90}
+\ptesub{情景 Situation}
+\begin{promptbox}
+You're planning a birthday celebration for a friend, and the group is discussing potential venues. One suggestion is to go to a loud and crowded nightclub, but you know that some friends prefer quieter and more intimate settings. What would you say to the group?
+\end{promptbox}
+\zh{你正在为一位朋友筹划生日庆祝活动，大家正在讨论可能的场地。有人建议去一家喧闹拥挤的夜店，但你知道有些朋友更喜欢安静、私密的环境。你会对大家说什么？}
+\ptesub{参考答案 Model Answer}
+\begin{modelbox}
+Hi! I would like to discuss an issue we have encountered with choosing the right venue for our friend's birthday celebration.
+
+The background is that while some of us enjoy loud and crowded nightclubs, others prefer quieter and more intimate settings.
+
+In the situation, what I can think of is to pick a compromise location.
+
+Besides, another thing that comes to my mind is to take a quick vote.
+\end{modelbox}
+\zh{嗨！我想和大家讨论一下我们在为朋友的生日庆祝挑选合适场地时遇到的一个问题。背景是：我们当中有些人喜欢喧闹拥挤的夜店，而另一些人则更偏爱安静、私密的环境。就目前的情况，我能想到的是选一个折中的地点。此外，我想到的另一个办法是快速投个票。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{hi} \sg{how} \sg{are} \sg{you} \sg{today} \sg{this} \sg{is} \sg{jack} \sy{are} \sg{you} \sy{a} \sg{member} \sg{of} \sg{my} \sg{friend} \sg{my} \sg{problem} \sg{is} \sg{that} \sg{one} \sg{suggestion} \sg{is} \sg{to} \sg{go} \sg{to} \sy{a} \sy{loud} \sy{and} \sy{crowded} \sy{nightclub} \sg{but} \sy{i} \sg{know} \sg{that} \sg{some} \sg{friends} \sg{of} \sg{your} \sy{prefer} \sy{quieter} \sg{and} \sy{more} \sg{intimate} \sg{settings} \sg{so} \sg{could} \sg{you} \sg{please} \sg{go} \sg{to} \sg{the} \sr{quieter} \sg{cities} \sr{asap} \sy{two} \sg{for} \sy{your} \sg{help} \sy{and} \sg{understanding}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}恰当性 \sfull{71/90} \quad\textperiodcentered\quad 发音 \spart{49/90} \quad\textperiodcentered\quad 流利度 \spart{55/90}}\quad{\footnotesize\color{gray}（录音 0:32，用时 01:18）}
+\end{qblock}
+
+% -------- Q24 --------
+\begin{qblock}{Q24\quad RTS (C) \#37\ \ Activity Preference}{情景应答 · 总分 \textcolor{cAccent}{\bfseries 59}/90}
+\ptesub{情景 Situation}
+\begin{promptbox}
+You're organizing a team-building event for your colleagues, and one suggestion is to participate in an escape room activity. However, you realize that some team members may feel uncomfortable or anxious in enclosed spaces. What would you say to your colleagues?
+\end{promptbox}
+\zh{你正在为同事们组织一场团队建设活动，其中一个建议是去参加密室逃脱项目。然而你意识到，有些团队成员在封闭空间里可能会感到不适或焦虑。你会对同事们说什么？}
+\ptesub{参考答案 Model Answer}
+\begin{modelbox}
+While the escape room idea sounds fun, let's consider everyone's comfort. How about we explore outdoor activities like a team picnic in the park, a friendly sports match, or even a creative workshop where everyone can express themselves freely? By offering a variety of options, we ensure that everyone can participate comfortably and enjoyably, fostering stronger team bonds without leaving anyone out. Let's brainstorm more ideas together to find the perfect fit for our team!
+\end{modelbox}
+\zh{虽然密室逃脱这个主意听起来很有趣，但让我们也考虑一下每个人的舒适感。不如我们去尝试一些户外活动，比如在公园来一次团队野餐、进行一场友好的体育比赛，甚至办一个人人都能自由表达自我的创意工作坊？通过提供多种选择，我们可以确保每个人都能舒适而愉快地参与，在不让任何人被冷落的同时增进团队凝聚力。让我们一起头脑风暴更多点子，为团队找到最合适的方案吧！}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{hi} \sg{how} \sg{are} \sg{you} \sg{today} \sg{this} \sg{is} \sg{jack} \sg{are} \sg{you} \sy{a} \sy{member} \sg{of} \sg{my} \sg{colleagues} \sg{my} \sg{problem} \sg{is} \sg{that} \sg{one} \sy{suggestion} \sg{is} \sg{to} \sg{participate} \sy{in} \sy{an} \sy{escape} \sy{room} \sg{activities} \sg{however} \sg{i} \sg{realize} \sg{that} \sy{some} \sy{team} \sg{members} \sg{may} \sg{feel} \sg{uncomfortable} \sg{or} \sy{anxious} \sg{in} \sr{index} \sy{cosa} \sg{spaces} \sg{so} \sg{could} \sg{you} \sg{please} \sg{change} \sr{it} \sg{t's} \sy{thank} \sg{you} \sg{for} \sy{your} \sg{help} \sg{and} \sg{understanding}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}恰当性 \sfull{75/90} \quad\textperiodcentered\quad 发音 \spart{51/90} \quad\textperiodcentered\quad 流利度 \spart{59/90}}\quad{\footnotesize\color{gray}（录音 0:32，用时 01:19）}
+\end{qblock}
+
+% -------- Q25-30 ASQ --------
+\ptetask{简短回答}{Answer Short Question · ASQ　Q25--30（单题 0/1）}
+\begin{notebox}
+{\footnotesize\color{gray}ASQ 考查听问答词，单题 0/1。你的录音不收；下表为题目、中文翻译与参考答案（绿）。}
+\smallskip\par
+\textbf{Q25\quad ASQ \#1409}\quad{\footnotesize\color{gray}（用时 00:20，得分 \szero{0/1}）}\\
+What do we call the series of pages showing the days, weeks and months of a particular year?\\
+\zh{我们把显示某一年日期、周次和月份的一系列页面叫做什么？}\\
+参考答案：{\color{cFix}\textbf{Calendar}}（日历）
+\par\smallskip
+\textbf{Q26\quad ASQ \#1397}\quad{\footnotesize\color{gray}（用时 00:17，得分 \szero{0/1}）}\\
+What is the layer of tissue that covers our body?\\
+\zh{覆盖我们身体的那层组织是什么？}\\
+参考答案：{\color{cFix}\textbf{Skin}}（皮肤）
+\par\smallskip
+\textbf{Q27\quad ASQ \#1385}\quad{\footnotesize\color{gray}（用时 00:19，得分 \szero{0/1}）}\\
+What do we usually call a person who is receiving medical treatment in a hospital?\\
+\zh{我们通常把在医院接受治疗的人叫做什么？}\\
+参考答案：{\color{cFix}\textbf{Patient / patients}}（病人）
+\par\smallskip
+\textbf{Q28\quad ASQ \#1369}\quad{\footnotesize\color{gray}（用时 00:18，得分 \szero{0/1}）}\\
+How do we describe a person who is not guilty of a crime?\\
+\zh{我们如何形容一个没有犯罪、无罪的人？}\\
+参考答案：{\color{cFix}\textbf{Innocent}}（无罪的 / 清白的）
+\par\smallskip
+\textbf{Q29\quad ASQ \#1354}\quad{\footnotesize\color{gray}（用时 00:17，得分 \sfull{1/1}）}\\
+Which one is relating to our mind, mental or physical?\\
+\zh{哪一个与我们的心智有关，mental（心理的）还是 physical（身体的）？}\\
+参考答案：{\color{cFix}\textbf{Mental}}（心理的 / 精神的）
+\par\smallskip
+\textbf{Q30\quad ASQ \#1351}\quad{\footnotesize\color{gray}（用时 00:17，得分 \szero{0/1}）}\\
+What do we call a child whose parents are dead?\\
+\zh{我们把父母都已去世的孩子叫做什么？}\\
+参考答案：{\color{cFix}\textbf{Orphan}}（孤儿）
+\end{notebox}
+
+\clearpage
+% ===== sec_reading_body.tex =====
+% ===================== 阅读 Reading =====================
+\ptesection{阅读}{Reading · FIB + MCM-R + RO + FIBD\&D + MCS-R}{48}
+
+\vspace{1mm}
+{\small\color{gray} 本部分共 \textbf{16 题}：\textbf{FIB 读写填空}（下拉选词）Q1--5、\textbf{MCM-R 多选}Q6--7、\textbf{RO 段落重排}Q8--9、\textbf{FIBD\&D 读填空}（拖词入空）Q10--14、\textbf{MCS-R 单选}Q15--16。
+每题保留文章原文、你的作答（空处对错与平台一致：\rok{绿勾}=选对，{\color{cWrong}\ding{55}}\,红叉=选错并给正确答案）、选项/词库（正确项加粗）、你的答案与得分；并为每篇文章附\textbf{中文翻译}。本套阅读总分 \textbf{48 / 90}。}
+\vspace{1mm}
+
+{\small\color{gray}\textbf{说明：}本套复盘截图里每个空后面都有一个「？」小图标（点开显示解析气泡），但截图本身停留在未展开状态，故解析气泡从略（如需可到平台点「？」或「查看原题」补看）。}
+\vspace{2mm}
+
+\newcolumntype{Z}{>{\RaggedRight\arraybackslash}X}
+
+% ---------------- Q01 ----------------
+\begin{qblock}{Q1\quad FIB \#384\ \ Starvation}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 2 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Over weeks and months, malnutrition can result in specific diseases, like anemia when people don't get enough iron or beriberi if they don't get adequate thiamine. A \rno{distinctive}{severe} lack of food for a prolonged period --- not enough calories of any sort to keep up with the body's energy needs --- is starvation. The body's reserve resources are \rno{obsoleted}{depleted}. The result is substantial weight loss, wasting away of the body's tissues and eventually death. When faced with starvation, the body fights back. The first day without food is a lot like the overnight fast between dinner one night and breakfast the next morning. Energy levels are low but \rno{come}{pick} up with a morning meal. Within days, faced with nothing to eat, the body begins feeding on itself. Metabolism slows; the body cannot regulate its temperature; kidney function is impaired and the immune system \rok{weakens}. When the body uses its reserves to provide basic energy needs, it can no longer supply necessary nutrients to vital organs and tissues. The heart, lungs, ovaries and testes shrink. Muscles shrink and people feel weak. Body temperature drops and people can feel chilled. People can become \rok{irritable}, and they become difficult to concentrate.
+\end{promptbox}
+\zh{经过数周乃至数月，营养不良会导致特定疾病，比如缺铁引起的贫血，或缺乏足量硫胺素引起的脚气病。长期严重缺乏食物——任何种类的热量都不足以维持身体能量需求——就是饥饿。此时身体的储备资源被耗尽，结果是体重大幅下降、身体组织逐渐消耗，最终死亡。面对饥饿，身体会做出反抗：不进食的第一天很像晚饭到次日早饭之间的整夜禁食，能量水平较低，但早餐后又能恢复。几天之内，面对无物可食，身体开始"吃自己"：代谢减慢，身体无法调节体温，肾功能受损，免疫系统减弱。当身体动用储备来满足基本能量需求时，就无法再向重要器官和组织供应必需的营养——心脏、肺、卵巢和睾丸都会萎缩，肌肉萎缩、人变得虚弱，体温下降、人会感到发冷。人还可能变得易怒，难以集中注意力。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ \textbf{severe},\ distinguishing,\ proper,\ distinctive\\
+2.\ obsoleted,\ \textbf{depleted},\ pelleted,\ deleted\\
+3.\ feed,\ come,\ chill,\ \textbf{pick}\\
+4.\ deepens,\ deafens,\ \textbf{weakens},\ surpasses\\
+5.\ \textbf{irritable},\ commutable,\ indisputable,\ transportable}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}distinctive, obsoleted, come}, weakens, irritable\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 5}\quad{\footnotesize\color{gray}（用时 02:10；第 1 空 distinctive→severe、第 2 空 obsoleted→depleted、第 3 空 come→pick）}
+\end{qblock}
+
+% ---------------- Q02 ----------------
+\begin{qblock}{Q2\quad FIB \#373\ \ Information Revolution}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 4 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Some have begun to call it the Information Revolution. Technological changes brought dramatic new \rok{options} to Americans living in the 1990s. From the beginning of the decade until the end, new forms of entertainment, commerce, research, work, and communication became commonplace in the United States. The \rok{driving} force behind much of this change was an innovation popularly known as the Internet. Personal computers had become widespread by the end of the 1980s. Through a device called a modem, individual users could link their computer to a \rok{wealth} of information using conventional phone lines. What lay beyond the individual computer was a vast domain of information known as cyberspace. Upon its \rno{relief}{release} in 1983 the Apple ``Lisa'' computer was supposed to revolutionize personal computing. But interest in ``Lisa'' was minimal due to its nearly \$10,000 price tag and the introduction of the much more \rok{affordable} ``Macintosh'' a year later.
+\end{promptbox}
+\zh{有人已经开始称之为"信息革命"。技术变革为20世纪90年代的美国人带来了戏剧性的全新选择。从这十年之初到末尾，新形式的娱乐、商业、研究、工作和通讯在美国变得司空见惯。推动这一变化的主要力量，是一项被普遍称为"互联网"的创新。到20世纪80年代末，个人电脑已经普及。通过一种叫做调制解调器的设备，个人用户可以借助传统电话线将自己的电脑连接到海量的信息资源上。个人电脑之外，还存在一个被称为"网络空间"的广阔信息领域。1983年发布的苹果"Lisa"电脑本应彻底革新个人计算，但由于其近一万美元的高价，加上一年后推出的价格更加亲民的"Macintosh"，人们对"Lisa"的兴趣微乎其微。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ challenges,\ puzzles,\ \textbf{options},\ confusion\\
+2.\ unremitting,\ uninspiring,\ \textbf{driving},\ insinuating\\
+3.\ magnitude,\ bulk,\ \textbf{wealth},\ volume\\
+4.\ relief,\ \textbf{release},\ publication,\ emission\\
+5.\ convenient,\ \textbf{affordable},\ advanced,\ formidable}
+\par\smallskip
+\textbf{你的答案：}\ options, driving, wealth, {\color{cWrong}relief}, affordable\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 5}\quad{\footnotesize\color{gray}（用时 02:04；仅第 4 空 relief→release 错误）}
+\end{qblock}
+
+% ---------------- Q03 ----------------
+\begin{qblock}{Q3\quad FIB \#361\ \ Idea of Beauty}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 3 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+When we are very concerned about certain of our physical \rok{features} --- a nose that is stubbornly a bit too large, eyes that are slightly too far apart, hair that is not as lustrous as it should be --- we miss an overall point about our relationship to our appearance: how beautiful we feel has nothing to do with the \rno{subjective}{objective} structure of our face or body. It isn't what we look like that counts: it's how we feel inside. Our self-assessments are in the end solely \rok{based on} our relative degrees of self-love and self-contempt. There are people of ideal \rno{apportions}{proportions} and exceptional beauty who cannot bear what they see in the mirror and others who can contemplate a less than svelte stomach or a no longer so supple kind of skin with indifference and defiant good humor. And at a tragic \rok{extreme}, there are heart-breakingly fine-looking people who starve themselves to ill-health.
+\end{promptbox}
+\zh{当我们过分在意自己身体的某些特征时——一个执拗地略显偏大的鼻子、两只稍微离得太开的眼睛、一头没有应有光泽的头发——我们便忽略了关于我们与自身外貌之关系的一个整体要点：我们觉得自己有多美，与我们脸庞或身体的客观结构毫无关系。真正重要的不是我们看起来怎样，而是我们内心的感受。我们的自我评价，归根结底完全取决于我们自爱与自我厌弃的相对程度。有些人拥有理想的身材比例和出众的美貌，却无法忍受镜中所见；另一些人则能以淡然和倔强的好心情，看待略欠苗条的肚腩或不再那么紧致的肌肤。而在一种悲剧性的极端情形下，有些人美得令人心碎，却把自己饿到损害了健康。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ gestures,\ components,\ pastures,\ \textbf{features}\\
+2.\ reflective,\ \textbf{objective},\ conjunctive,\ subjective\\
+3.\ called in,\ \textbf{based on},\ ruled out,\ summed up\\
+4.\ distortions,\ apportions,\ \textbf{proportions},\ abortions\\
+5.\ humanity,\ \textbf{extreme},\ feeling,\ supreme}
+\par\smallskip
+\textbf{你的答案：}\ features, {\color{cWrong}subjective}, based on, {\color{cWrong}apportions}, extreme\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 3 / 5}\quad{\footnotesize\color{gray}（用时 02:57；第 2 空 subjective→objective、第 4 空 apportions→proportions）}
+\end{qblock}
+
+% ---------------- Q04 ----------------
+\begin{qblock}{Q4\quad FIB \#337\ \ Dropouts for Ph. D. s}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 3 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Educators are seriously concerned about the high rate of dropouts among the doctor of philosophy candidates and the \rno{contemporary}{consequent} loss of talent to a nation in need of Ph.D.s. Some have placed the dropouts loss as high as 50 percent. The extent of the loss was, however, largely a matter of expert guessing. Last week a well-rounded study was published. It was based on 22,000 \rok{questionnaires} sent to former graduate students who were \rok{enrolled} in 24 universities and it seemed to show many past fears to be groundless.
+
+The dropouts rate was found to be 31 percent, and in most cases the dropouts, while not completing the Ph.D. requirement, went on to productive work. They are not only doing well \rok{financially}, but, according to the report, are not far below the income levels of those who went on to complete their doctorates.
+\end{promptbox}
+\zh{教育工作者们严重担忧博士（哲学博士）候选人中居高不下的辍学率，以及由此给这个急需博士人才的国家造成的人才流失。有人估计辍学造成的损失高达50\%。然而，这一损失的程度在很大程度上只是专家的猜测。上周发表了一项全面的研究，它基于寄给曾在24所大学就读的往届研究生的22,000份问卷，其结果似乎表明过去的许多担忧都是没有根据的。研究发现辍学率为31\%，而且在大多数情况下，辍学者虽然没有完成博士学位的要求，却继续从事着富有成效的工作。据这份报告称，他们不仅在经济上过得不错，而且收入水平与那些完成了博士学位的人相差不远。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ conventional,\ \textbf{consequent},\ contradictory,\ contemporary\\
+2.\ questions,\ commissionaires,\ \textbf{questionnaires},\ luminaries\\
+3.\ \textbf{enrolled},\ enrolls,\ enrolling,\ enrollment\\
+4.\ \textbf{financially},\ considerably,\ traditionally,\ practically}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}contemporary}, questionnaires, enrolled, financially\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 3 / 4}\quad{\footnotesize\color{gray}（用时 02:15；第 1 空 contemporary→consequent）}
+\end{qblock}
+
+% ---------------- Q05 ----------------
+\begin{qblock}{Q5\quad FIB \#323\ \ Cyberbullying}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 2 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Just as young people used to spend unmonitored time playing with friends in the neighborhood, outside the periphery of adults, they are now \rno{complying}{engaging} with each other in the cyberworld, `talking' with each other, `talking' to each other, and `talking' about each other, often without adult or parental monitoring. While technology allows young people to connect in \rno{inconsequential}{meaningful} ways, such as the opportunity to share ideas, photos, videos, and more, the unsupervised \rno{stature}{nature} of the cyberworld demands the need for guidance, guidelines, and social responsibility.
+
+Cyberbullying can happen \rok{anywhere} there is online social interaction. For example, some young people use social media, video games, texting, or anonymous apps to bully other youth, post embarrassing pictures, share private information, or send threatening messages. Students can use their access to a large online audience to encourage their peers to join them in targeting someone with gossip, rumors, and \rok{untrue} stories.
+\end{promptbox}
+\zh{正如年轻人过去常常在社区里、成年人的视线之外，与朋友一起度过无人监管的玩耍时光，如今他们则在网络世界里彼此互动——彼此"交谈"、向彼此"倾诉"、并谈论彼此，而这往往没有成人或父母的监督。虽然技术让年轻人能够以有意义的方式相互连接，例如获得分享想法、照片、视频等的机会，但网络世界这种缺乏监管的本质，要求人们提供引导、准则和社会责任。网络霸凌可能发生在任何有网络社交互动的地方。例如，一些年轻人利用社交媒体、电子游戏、短信或匿名应用去霸凌其他青少年，发布令人难堪的照片、泄露私人信息，或发送威胁性消息。学生们还会利用他们所拥有的庞大网络受众，怂恿同伴一起用流言蜚语、谣言和不实的故事去针对某个人。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ complying,\ \textbf{engaging},\ coping,\ fighting\\
+2.\ \textbf{meaningful},\ dull,\ trivial,\ inconsequential\\
+3.\ stature,\ \textbf{nature},\ ability,\ benefit\\
+4.\ anywise,\ anyhow,\ \textbf{anywhere},\ anyways\\
+5.\ interesting,\ true,\ authentic,\ \textbf{untrue}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}complying, inconsequential, stature}, anywhere, untrue\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 5}\quad{\footnotesize\color{gray}（用时 02:59；第 1 空 complying→engaging、第 2 空 inconsequential→meaningful、第 3 空 stature→nature）}
+\end{qblock}
+
+% ---------------- Q06 ----------------
+\begin{qblock}{Q6\quad MCM-R \#116\ \ Wound Healing}{多选 · 评分 \textcolor{cAccent}{\bfseries 1 / 2}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+A protein named Agrin has been discovered to promote wound healing and repair, when it is triggered after skin tissue is injured. These findings could pave the way for the development of Agrin protein therapy to accelerate skin tissue healing for chronic wounds from diabetes or burns. The research, led by A*STAR's Institute of Molecular and Cell Biology (IMCB), was published in the journal Nature Communications on 3 November 2021.
+
+One in 20 Singaporeans is afflicted with chronic wound conditions. Complications in the healing of chronic wounds are prevalent in patients suffering from diabetes or burn injuries, and are a leading cause of amputation and decreased emotional well-being for patients. During injury, a major chunk of extracellular matrix, which helps to rebuild tissue, is lost, therefore delaying wound healing. As such, the timely replenishment of key ECM proteins may accelerate wound healing.
+
+In this study, researchers have shown that timely induction or exogenous supplementation of Agrin, an ECM protein, may promote accelerated healing of injured skin tissues. Using both human and pre-clinical models, they found that physical injury to the skin tissue enhanced the expression of Agrin, which preserves the mechanical architecture of injured skin layers by repairing the skin tissue.
+\end{promptbox}
+\zh{一种名为 Agrin 的蛋白质被发现能在皮肤组织受伤后被触发时促进伤口愈合与修复。这些发现或将为开发 Agrin 蛋白疗法铺平道路，用以加速由糖尿病或烧伤所致慢性伤口的皮肤组织愈合。这项研究由新加坡科技研究局（A*STAR）下属的分子与细胞生物学研究所（IMCB）主导，于2021年11月3日发表在《自然·通讯》（Nature Communications）期刊上。每20名新加坡人中就有1人患有慢性伤口病症。慢性伤口愈合方面的并发症在糖尿病或烧伤患者中十分常见，是导致截肢以及患者情绪健康下降的一个主要原因。受伤时，大量有助于重建组织的细胞外基质会流失，从而延缓伤口愈合。因此，及时补充关键的 ECM 蛋白或可加速伤口愈合。在本研究中，研究人员表明，及时诱导或外源性补充 ECM 蛋白 Agrin 或可促进受损皮肤组织加速愈合。他们利用人体模型和临床前模型发现，皮肤组织受到的物理性损伤会增强 Agrin 的表达，而 Agrin 通过修复皮肤组织来保护受损皮肤各层的机械结构。}
+\ptesub{题目 Question}
+\begin{notebox}Which of the following statements are incorrect?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) Agrin can heal the wound instantly.}}\\
+B) Loss of ECM can delay wound healing.\\
+C) The expression of Agrin was enhanced when skin tissue was physically damaged.\\
+D) Chronic wound healing complications were the main reason for the decline of patients' emotional health.\\
+{\color{cFix}\textbf{E) One in 20 Singaporeans suffers from diabetes or burns.}}}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A, E}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries A}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 2}\quad{\footnotesize\color{gray}（用时 00:26；只选了 A，漏选 E）}
+\end{qblock}
+
+% ---------------- Q07 ----------------
+\begin{qblock}{Q7\quad MCM-R \#114\ \ Persistent Back Pain}{多选 · 评分 \textcolor{cAccent}{\bfseries 0 / 2}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+People with persistent back pain or persistent headaches are twice as likely to suffer from both disorders, a new study from the University of Warwick has revealed.
+
+The results, published in the Journal of Headache and Pain, suggest an association between the two types of pain that could point to a shared treatment for both.
+
+The researchers from Warwick Medical School who are funded by the National Institute for Health Research (NIHR) led a systematic review of fourteen studies with a total of 460,195 participants that attempt to quantify the association between persistent headaches and persistent low back pain. They found an association between having persistent low back pain and having persistent (chronic) headaches, with patients experiencing one typically being twice as likely to experience the other compared to people without either headaches or back pain. The association is also stronger for people affected by migraine.
+
+The researchers focused on people with chronic headache disorders, those who will have had headaches on most days for at least three months, and people with persistent low back pain that experience that pain day after day. These are two very common disorders that are leading causes of disability worldwide. Around one in five people have persistent low back pain and one in 30 have chronic headaches. The researchers estimate that just over one in 100 people (or well over half a million people) in the UK have both.
+\end{promptbox}
+\zh{华威大学一项新研究显示，患有持续性背痛或持续性头痛的人，同时患上这两种病症的可能性会翻倍。这项发表于《头痛与疼痛期刊》的研究结果，提示这两类疼痛之间存在关联，或可指向二者共同的治疗方法。由英国国家健康研究所（NIHR）资助的华威医学院研究人员，主导了一项系统综述，纳入14项研究、共46万零195名参与者，试图量化持续性头痛与持续性下背痛之间的关联。他们发现，患有持续性下背痛与患有持续性（慢性）头痛之间存在关联：与既无头痛也无背痛的人相比，患有其中一种病症的人患上另一种的可能性通常会翻倍；这种关联在偏头痛患者中更为明显。研究人员聚焦于患有慢性头痛病症的人（即在至少三个月里大多数日子都头痛的人），以及日复一日持续背痛的持续性下背痛患者。这是两种全球范围内导致残疾的主要常见病症：约五分之一的人患有持续性下背痛，三十分之一的人患有慢性头痛。研究人员估计，在英国，略超过百分之一的人（远超五十万人）同时患有这两种病症。}
+\ptesub{题目 Question}
+\begin{notebox}What are the main findings of the study?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) In the UK, one in 100 people have both persistent back pain and persistent headaches.}}\\
+{\color{cFix}\textbf{B) There is a link between persistent back pain and persistent headache.}}\\
+C) Headaches are the only cause of disability.\\
+D) People with persistent back pain or headaches are half as likely to develop either condition.\\
+E) The relationship between persistent headache and persistent low back pain is not quantifiable.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A, B}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries E}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 2}\quad{\footnotesize\color{gray}（用时 00:19，全错）}
+\end{qblock}
+
+% ---------------- Q08 ----------------
+\begin{qblock}{Q8\quad RO \#367\ \ Quantum Behavior}{段落重排 · 评分 \textcolor{cAccent}{\bfseries 1 / 4}}
+\ptesub{乱序段落 Paragraphs}
+\begin{promptbox}
+\textbf{1)} Particles can act like clumps of matter or ripple through space like waves, and they can even exist in two places at once.\\
+\textbf{2)} In a first test run outside, one of these machines spotted a tunnel beneath a street.\\
+\textbf{3)} This allows the instrument to detect underground objects.\\
+\textbf{4)} Slight changes in gravity from place to place reveal changes in the density of material beneath the sensor.\\
+\textbf{5)} A new device harnesses this strange quantum behavior to measure Earth's gravity.
+\end{promptbox}
+\zh{（按正确顺序）粒子既可以像物质团块那样运动，也可以像波一样在空间中起伏传播，它们甚至能同时存在于两个地方。一种新装置利用这种奇异的量子行为来测量地球的重力。不同地点之间重力的细微变化，揭示了传感器下方物质密度的变化。这使得该仪器能够探测地下物体。在一次户外初步测试中，其中一台机器探测到了街道下方的一条隧道。}
+\par\smallskip
+\textbf{正确顺序}\ \textcolor{cFix}{\bfseries 1 → 5 → 4 → 3 → 2}\qquad\textbf{你的顺序}\ {\color{cWrong}\bfseries 4 → 3 → 5 → 1 → 2}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 4}\quad{\footnotesize\color{gray}（用时 02:44）}
+\end{qblock}
+
+% ---------------- Q09 ----------------
+\begin{qblock}{Q9\quad RO \#358\ \ Valley Fever}{段落重排 · 评分 \textcolor{cAccent}{\bfseries 1 / 3}}
+\ptesub{乱序段落 Paragraphs}
+\begin{promptbox}
+\textbf{1)} The culprit fungi thrive in soils in California and the desert Southwest. Firefighters are especially vulnerable to the disease.\\
+\textbf{2)} Wildfires appear to stir up and send the soil-loving fungi into the air, where they can enter people's lungs.\\
+\textbf{3)} It causes coughs, fevers and chest pain and can be deadly.\\
+\textbf{4)} As climate change brings more wildfires to the western United States, a rare fungal infection, valley fever, has also been on the rise.
+\end{promptbox}
+\zh{（按正确顺序）随着气候变化给美国西部带来更多野火，一种罕见的真菌感染——谷热（valley fever）——也在增多。它会引起咳嗽、发烧和胸痛，并且可能致命。这种致病真菌在加利福尼亚州以及西南部沙漠地区的土壤中繁殖生长；消防员尤其容易感染此病。野火似乎会把这些喜土的真菌搅动扬起、送入空气中，进而进入人们的肺部。}
+\par\smallskip
+\textbf{正确顺序}\ \textcolor{cFix}{\bfseries 4 → 3 → 1 → 2}\qquad\textbf{你的顺序}\ {\color{cWrong}\bfseries 4 → 1 → 2 → 3}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 3}\quad{\footnotesize\color{gray}（用时 01:53）}
+\end{qblock}
+
+% ---------------- Q10 ----------------
+\begin{qblock}{Q10\quad FIBD\&D \#554\ \ Vegetative Propagation}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 4 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Because vegetative propagation is a form of asexual reproduction, plants produced through this system are genetic clones of a parent plant. One advantage of vegetative propagation is that plants with \rok{favorable} traits are repeatedly reproduced. Commercial crop growers can employ \rok{artificial} vegetative propagation techniques to ensure advantageous \rok{qualities} in their crops. A major disadvantage, however, of vegetative propagation is that it does not allow for any degree of genetic \rok{variation}.
+\end{promptbox}
+\zh{由于营养繁殖是一种无性繁殖方式，通过这种方式产生的植物是母株的基因克隆体。营养繁殖的一个优点是，具有优良性状的植物可以被反复复制。商业作物种植者可以采用人工营养繁殖技术，来确保作物具备优良的性状。然而，营养繁殖的一个主要缺点是它完全不允许任何程度的基因变异。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) \textbf{variation}\quad 2) \textbf{favorable}\quad 3) \textbf{artificial}\quad 4) capabilities\quad 5) diversification\quad 6) \textbf{qualities}\quad 7) traditional}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cFix}favorable, artificial, qualities, variation}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 4}\quad{\footnotesize\color{gray}（用时 02:45；四空全对）}
+\end{qblock}
+
+% ---------------- Q11 ----------------
+% ---------------- Q11 ----------------
+\begin{qblock}{Q11\quad FIBD\&D \#551\ \ Social Norms}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 2 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Social norms are the unwritten rules of beliefs, attitudes, and behaviors that are \rno{required}{considered} acceptable in a particular social group or culture. Norms provide us with an \rok{expected} idea of how to behave and \rno{demand}{function} to provide order and predictability in society. For example, we expect students to arrive at a lesson on time and \rok{complete} their work.
+\end{promptbox}
+\zh{社会规范是关于信念、态度和行为的不成文规则，是在特定社会群体或文化中被认为可接受的（行为准则）。规范为我们提供了关于应如何行事的预期观念，并发挥着为社会提供秩序与可预测性的作用。例如，我们期望学生按时到课并完成他们的作业。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) required\quad 2) \textbf{complete}\quad 3) \textbf{function}\quad 4) imagined\quad 5) demand\quad 6) \textbf{considered}\quad 7) \textbf{expected}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}required}, expected, {\color{cWrong}demand}, complete\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 4}\quad{\footnotesize\color{gray}（用时 01:58；第 1 空 required→considered、第 3 空 demand→function）}
+\end{qblock}
+
+% ---------------- Q12 ----------------
+% ---------------- Q12 ----------------
+\begin{qblock}{Q12\quad FIBD\&D \#534\ \ Nigerian Libraries}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 2 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Nigerian law libraries, despite the intervention of Council of Legal education, are still not endowed with every resource needed to satisfy information needs of \rno{scientific}{diverse} users. This is \rno{sponsored}{coupled} with the fact that Nigerian universities are still struggling to manage \rok{insufficient} funds normally received from government. Resource sharing is \rok{supposed} to be a solution.
+\end{promptbox}
+\zh{尽管有法律教育理事会（Council of Legal education）的介入，尼日利亚的法律图书馆仍未配备满足多样化用户信息需求所需的一切资源。这一状况与另一事实相互交织：尼日利亚的各所大学仍在艰难地管理通常由政府拨付的不足资金。资源共享被认为是一种解决办法。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) \textbf{diverse}\quad 2) \textbf{supposed}\quad 3) \textbf{coupled}\quad 4) scientific\quad 5) \textbf{insufficient}\quad 6) sponsored\quad 7) continued}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}scientific, sponsored}, insufficient, supposed\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 4}\quad{\footnotesize\color{gray}（用时 02:04；第 1 空 scientific→diverse、第 2 空 sponsored→coupled）}
+\end{qblock}
+
+% ---------------- Q13 ----------------
+% ---------------- Q13 ----------------
+\begin{qblock}{Q13\quad FIBD\&D \#525\ \ Cargo Ship Munchen}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 0 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Two weeks before Christmas in 1978, the cargo ship MS München \rno{confronted}{encountered} a fierce storm in the North Atlantic. Although the captain couldn't evade it, the \rno{weathered}{forecasted} waves and winds should have posed no \rno{compassion}{threat} to the 261-meter-long ship. The West German vessel and its 28-person crew vanished, leaving behind just four lifeboats, three shipping containers, and a handful of \rno{forecasted}{flotation} devices.
+\end{promptbox}
+\zh{1978 年圣诞节前两周，货轮 MS München 号在北大西洋遭遇了一场猛烈的风暴。尽管船长无法避开它，但按照预报的风浪本不应对这艘长 261 米的船只构成任何威胁。这艘西德船只连同船上 28 名船员一同失踪，只留下四艘救生艇、三个航运集装箱和少量漂浮（救生）装置。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) compassion\quad 2) weathered\quad 3) \textbf{forecasted}\quad 4) \textbf{encountered}\quad 5) \textbf{flotation}\quad 6) confronted\quad 7) \textbf{threat}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}confronted, weathered, compassion, forecasted}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 4}\quad{\footnotesize\color{gray}（用时 01:51；四空全错，正确为 encountered / forecasted / threat / flotation）}
+\end{qblock}
+
+% ---------------- Q14 ----------------
+\begin{qblock}{Q14\quad FIBD\&D \#524\ \ Lightning}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 2 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+In 2018, a momentous lightning bolt \rno{transmitted}{flashed} above a network of radio telescopes in the Netherlands. The telescopes' \rok{detailed} recordings, which were processed only recently, \rok{reveal} something no one has seen before: lightning actually starting up inside a thundercloud. Researchers used the observations to settle a long-standing debate about what \rno{receives}{triggers} lightning --- the first step in the mysterious process by which bolts arise, grow and propagate to the ground.
+\end{promptbox}
+\zh{2018年，一道意义重大的闪电在荷兰一处射电望远镜网络的上方闪现。这些望远镜留下的详细记录直到最近才得到处理，它揭示了一个前所未见的现象：闪电实际上是从雷暴云内部开始形成的。研究人员利用这些观测结果，解决了一场长期悬而未决的争论——究竟是什么触发了闪电；而这正是闪电产生、发展并向地面传播这一神秘过程中的第一步。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) \textbf{triggers}\quad 2) \textbf{flashed}\quad 3) receives\quad 4) prove\quad 5) \textbf{detailed}\quad 6) transmitted\quad 7) \textbf{reveal}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}transmitted}, detailed, reveal, {\color{cWrong}receives}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 4}\quad{\footnotesize\color{gray}（用时 02:50；第 1 空 transmitted→flashed、第 4 空 receives→triggers）}
+\end{qblock}
+
+% ---------------- Q15 ----------------
+\begin{qblock}{Q15\quad MCS-R \#162\ \ Social Distancing}{单选 · 评分 \textcolor{cAccent}{\bfseries 1 / 1}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+Social distancing, also called physical distancing, refers to staying a specific distance away from other people to help prevent illnesses from spreading. The specific distance is determined by health experts and national governments, and social distancing is a recommended medical practice to help ``flatten the curve,'' or lower the number of COVID-19 cases throughout the world. With all the misinformation online, take a few minutes to review how to understand social distance and learn why it's so important to help stop COVID-19. If you need help explaining social distancing to children, you can use the information below to help make social distancing easier for kids to understand.
+\end{promptbox}
+\zh{社交距离，也称为物理距离，指的是与他人保持一定的特定距离，以帮助防止疾病传播。这个具体距离由卫生专家和各国政府确定，而社交距离是一种被推荐的医学做法，用以帮助"拉平曲线"，即降低全球范围内 COVID-19（新冠肺炎）病例的数量。面对网上大量的错误信息，请花几分钟时间了解如何理解社交距离，并弄清楚为什么它对帮助阻止 COVID-19 如此重要。如果你需要帮助向孩子解释社交距离，可以使用下面的信息，让社交距离更容易被孩子们理解。}
+\ptesub{题目 Question}
+\begin{notebox}The passage is an excerpt from a longer essay. According to the last sentence, what may the remaining part of the essay be about?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) More detailed professional information on the mechanisms of social distancing.\\
+{\color{cFix}\textbf{B) A more simplified and interesting description about social distancing.}}\\
+C) Experimental evidence about the effectiveness of social distancing.\\
+D) The latest news about COVID-19 cases worldwide.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries B}\qquad\textbf{你的答案}\ \textcolor{cFix}{\bfseries B}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 1}\quad{\footnotesize\color{gray}（用时 01:00，正确）}
+\end{qblock}
+
+% ---------------- Q16 ----------------
+% ---------------- Q16 ----------------
+\begin{qblock}{Q16\quad MCS-R \#156\ \ Dual-Mode Vehicle}{单选 · 评分 \textcolor{cAccent}{\bfseries 0 / 1}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+Japan recently unveiled the world's first Dual-Mode Vehicle (DMV), a contraption that runs both on roads, like a bus, and on rails, like a train. The mini-bus-like contraption didn't win anyone over with its looks, but it definitely made an impression in terms of practicality. It runs with normal rubber tires on the road, but when it needs to switch to train mode, a pair of metal wheels drop down from the vehicle's underbelly. The front tires are lifted off of the track, while the rear wheels stay down to propel the vehicle. Switching between road and train modes takes only about 15 seconds.
+\end{promptbox}
+\zh{日本近日推出了世界上首辆双模式车辆（DMV），这是一种既能像公交车一样在公路上行驶、又能像火车一样在铁轨上行驶的奇特装置。这个迷你巴士般的装置在外观上并未打动任何人，但在实用性方面确实令人印象深刻。它在公路上行驶时使用普通的橡胶轮胎，但当需要切换到火车模式时，一对金属车轮会从车辆底部降下。前轮胎会被抬离轨道，而后轮则留在下方以推动车辆前行。在公路模式和火车模式之间切换只需大约15秒。}
+\ptesub{题目 Question}
+\begin{notebox}According to this passage, we can know that \_\_\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) People think DMV is pragmatic.}}\\
+B) People like DMV's appearance.\\
+C) DMV can work as a plane.\\
+D) DMV needs 15 seconds to start the engine.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 1}\quad{\footnotesize\color{gray}（用时 00:50；选了 D，正确为 A——文中"made an impression in terms of practicality"即人们认为 DMV 很实用）}
+\end{qblock}
+
+\clearpage
+% ===== sec_writing_body.tex =====
+% ===================== 写作 Writing =====================
+\ptesection{写作}{Writing · Summarize Written Text + Write Email}{73}
+
+\vspace{1mm}
+{\small\color{gray} 本部分含 \textbf{SWT 概括写作} 2 题（满分各 8）与 \textbf{WE 邮件写作} 2 题（满分各 15）。
+SWT 仅展示“你的作答 + 批改”；WE 另含平台“范文”。下方每题保留逐项评分与 AI 中文建议，并为原文 / 题干 / 范文附\textbf{中文翻译}。SWT 两题均满分、无批改；WE 两题失分点集中在语法（缺空格/动词形式）与词汇。本套写作总分 \textbf{73 / 90}。}
+\vspace{2mm}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+% ---------------- Q1 ----------------
+\begin{qblock}{Q1\quad SWT \#66\ \ Melanin}{8 / 8\quad·\quad 用时 04:53}
+
+\ptesub{原文 Source Text}
+\begin{promptbox}
+When you notice someone's eye color, you're looking at a part of the eye called the iris, a ring around the pupil filled with melanin. Melanin is a pigment that gives color to our hair, eyes and skin. Depending on the amount of melanin in the iris, it can be shades of gray, green, hazel, amber, brown or even red, and everyone's eye color is unique.
+
+Eye color isn't just for aesthetics. Like most of your biology, eye color has a purpose. Thousands of years ago, the first humans had something in common, they all had brown eyes. Just like melanin in skin cells protect against the sun's damaging UV rays, melanin in our eyes keeps harmful rays from causing long-term damage like cataracts or rare types of eye cancer.
+
+As humans migrated and settled in climates with less harsh sun exposure, they required less melanin and human genetics adapted. Though the most common eye color is still brown across the world, it explains why people with European ancestors tend to have lighter hair, skin and eye colors.
+\end{promptbox}
+\zh{当你注意到某人的眼睛颜色时，你看到的其实是眼睛中一个叫做虹膜的部分——它是围绕瞳孔、充满黑色素的环状组织。黑色素是一种为我们的头发、眼睛和皮肤赋予颜色的色素。根据虹膜中黑色素含量的不同，眼睛可以呈现灰色、绿色、淡褐色、琥珀色、棕色，甚至红色，而且每个人的眼睛颜色都是独一无二的。眼睛颜色不仅仅是为了美观。和你身体的大多数构造一样，眼睛颜色也有其用途。数千年前，最早的人类有一个共同点：他们全都是棕色眼睛。正如皮肤细胞中的黑色素能抵御阳光中具有伤害性的紫外线一样，我们眼睛中的黑色素也能阻止有害射线造成白内障或罕见类型的眼癌等长期损害。随着人类迁徙并定居到阳光照射较为温和的气候地区，他们所需的黑色素减少，人类基因也随之发生了适应性变化。尽管在全世界范围内最常见的眼睛颜色仍然是棕色，但这解释了为什么拥有欧洲血统的人往往有较浅的发色、肤色和眼睛颜色。}
+
+\ptesub{你的作答 Your Response}
+\begin{youbox}
+Melanin is a pigment that gives color to our hair, eyes and skin. Eye color isn't just for aesthetics. Eye color has a purpose. As humans migrated and settled in climates with less harsh sun exposure, they required less melanin and human genetics adapted.
+\end{youbox}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容        & \sfull{2 / 2} & 内容很棒\\
+Form 格式          & \sfull{2 / 2} & Form 很棒，这是必拿分数\\
+Grammar 语法       & \sfull{2 / 2} & 很棒，AI小猩几乎检查不出什么语法问题\\
+Vocabulary 词汇    & \sfull{2 / 2} & 很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 8 / 8}\quad{\footnotesize\color{gray}（满分，无批改）}
+
+\end{qblock}
+
+% ---------------- Q2 ----------------
+\begin{qblock}{Q2\quad SWT \#55\ \ Bridges in Digital Age}{8 / 8\quad·\quad 用时 06:33}
+
+\ptesub{原文 Source Text}
+\begin{promptbox}
+In an era dominated by technology and screens, the significance of genuine human connections cannot be overstated. As our lives become increasingly intertwined with digital platforms, it's essential to recognize and nurture the human relationships that form the foundation of our society.
+
+Despite the convenience and connectivity provided by social media and digital communication tools, there's a growing concern that these virtual interactions often lack depth and authenticity. A simple ``like'' or ``comment'' on a social media post cannot replace the warmth of a smile, the comfort of a hug, or the understanding in a friend's eyes during a face-to-face conversation.
+
+Human connections are not just about the exchange of information; they are about empathy, shared experiences, and emotional support. They are about listening, understanding, and offering a helping hand when needed. These connections create a sense of belonging and contribute to our overall well-being.
+\end{promptbox}
+\zh{在一个被技术与屏幕主导的时代，真挚的人际联系其重要性怎么强调都不为过。随着我们的生活日益与数字平台交织在一起，认识并培育那些构成社会根基的人际关系就变得至关重要。尽管社交媒体和数字通讯工具带来了便利与连接，但人们越来越担心，这些虚拟互动往往缺乏深度与真实性。社交媒体帖子下一个简单的"点赞"或"评论"，无法取代一个微笑的温暖、一个拥抱的慰藉，或是面对面交谈时朋友眼中的理解。人际联系不仅仅关乎信息的交流；它们更关乎同理心、共同的经历与情感上的支持。它们意味着倾听、理解，并在需要时伸出援手。这些联系营造出一种归属感，并有助于我们整体的幸福安康。}
+
+\ptesub{你的作答 Your Response}
+\begin{youbox}
+In an era dominated by technology and screens, the significance of genuine human connections cannot be overstated. There's a growing concern that these virtual interactions often lack depth and authenticity. Human connections are about the exchange of information, empathy, shared experiences, and emotional support.
+\end{youbox}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容        & \sfull{2 / 2} & 内容很棒\\
+Form 格式          & \sfull{2 / 2} & Form 很棒，这是必拿分数\\
+Grammar 语法       & \sfull{2 / 2} & 很棒，AI小猩几乎检查不出什么语法问题\\
+Vocabulary 词汇    & \sfull{2 / 2} & 很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 8 / 8}\quad{\footnotesize\color{gray}（满分，无批改）}
+
+\end{qblock}
+
+% ---------------- Q3 ----------------
+\begin{qblock}{Q3\quad WE \#17\ \ Enhancing Inclusivity for Newcomers}{15 / 15\quad·\quad 用时 09:00}
+
+\ptesub{题干 Task Prompt}
+\begin{promptbox}
+You are part of the local community center's team, keen on fostering a more inclusive environment for newcomers to the area. Write an email to Mr.\ Brooks, the director of community services, offering three suggestions on how the community center can assist newcomers in feeling more at home and engaged with the local community. You should write between 80 and 120 words.
+
+\smallskip Your suggestions should focus on the following three themes:
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=0pt]
+  \item Cultural exchange events;
+  \item Guidance on local services;
+  \item Community mentorship programs.
+\end{itemize}
+You should include all three themes. Provide supporting ideas for your suggestions.
+\end{promptbox}
+\zh{你是当地社区活动中心团队的一员，希望为初来本地区的新居民营造一个更具包容性的环境。请给社区服务主管 Brooks 先生写一封邮件，就社区活动中心如何帮助新居民更有归属感、更好地融入本地社区提出三条建议。字数应在 80 至 120 之间。你的建议应围绕以下三个主题：文化交流活动；本地服务指引；社区结对帮扶项目。三个主题都要涵盖，并为你的建议提供支撑性想法。}
+
+\ptesub{范文 Model Answer（平台参考）}
+\begin{modelbox}
+Dear Mr.\ Brooks,
+
+I hope this email finds you well. In our mission to make the community center a welcoming space for all, I propose three initiatives to better support newcomers in integrating into our community.
+
+Firstly, hosting cultural exchange events could celebrate our diversity and allow newcomers to share their heritage.
+
+Secondly, providing a guide to local services, such as healthcare, education, and transportation— would help them navigate their new environment with ease.
+
+Lastly, establishing a community mentorship program could pair newcomers with local residents, offering them personal insights and fostering friendships within the community.
+
+These efforts could significantly enrich our community's inclusivity and engagement.
+
+Best regards,\\ Peter Pan
+\end{modelbox}
+\zh{亲爱的 Brooks 先生：您好。为了将社区活动中心打造成一个人人都受欢迎的空间，我提议三项举措，以更好地帮助新居民融入我们的社区。第一，举办文化交流活动，既能彰显我们的多元包容，也能让新居民分享自己的文化传统。第二，提供一份本地服务指引（如医疗、教育和交通），可帮助他们轻松地熟悉新环境。最后，设立社区结对帮扶项目，将新居民与本地居民结对，为他们提供切身的建议，并在社区内建立友谊。这些努力将大大提升我们社区的包容性与参与度。此致，Peter Pan}
+
+\ptesub{你的作答 Your Response（含批改）}
+\begin{youbox}
+Dear Mr.\ Brooks,
+
+I hope this email finds you well. I am writing to offer three suggestions on how the community center can assist newcomers in feeling more at home and engaged with the local community.
+
+Firstly, we can hold some cultural exchange events so that we can attract more newcomers to come here.
+
+Secondly, we can have guidance on local services so that we can foster a more inclusive environment.
+
+Lastly, we can have more community mentorship programs so that we can attract more people to join our team.
+
+I would appreciate it if you can consider my suggestions.
+
+Best regards,\\ Kathy
+\end{youbox}
+{\footnotesize\color{gray} 注：本题七项全部满分，弹窗中\textbf{未见任何}红/蓝/紫色批改标注框，全文均为黑色正文，故作答按原文平实转录、无追加批注。}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容              & \sfull{3 / 3} & 内容很棒\\
+Form 格式                & \sfull{2 / 2} & Form 很棒，这是必拿分数\\
+Email Conventions 邮件格式 & \sfull{2 / 2} & 邮件书写格式很棒！\\
+Organization 结构         & \sfull{2 / 2} & 段落分明，文章架构清晰明了，很棒\\
+Vocabulary 词汇           & \sfull{2 / 2} & 词汇表达丰富，用词恰当，很好\\
+Grammar 语法              & \sfull{2 / 2} & 很棒，AI小猩几乎检查不出什么语法问题\\
+Spelling 拼写             & \sfull{2 / 2} & 拼写很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 15 / 15}\quad{\footnotesize\color{gray}（满分，弹窗内无批改标注）}
+
+\end{qblock}
+
+% ---------------- Q4 ----------------
+\begin{qblock}{Q4\quad WE \#18\ \ Improving Employee Satisfaction and Engagement}{14.6 / 15\quad·\quad 用时 08:58}
+
+\ptesub{题干 Task Prompt}
+\begin{promptbox}
+You work in the human resources department of a multinational corporation, and you're tasked with improving employee satisfaction and engagement across your company's global offices. Write an email to Ms.\ Carter, the Chief Human Resources Officer, proposing three initiatives aimed at achieving these goals. You should write between 80 and 120 words.
+
+\smallskip Your suggestions should focus on the following three themes:
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=0pt]
+  \item Remote working options;
+  \item Cross-cultural training programs;
+  \item Health and wellness initiatives.
+\end{itemize}
+You should thoroughly incorporate all three themes into your suggestions, providing actionable ideas for each.
+\end{promptbox}
+\zh{你在一家跨国公司的人力资源部门工作，被指派负责改善公司全球各办事处的员工满意度与敬业度。请给首席人力资源官 Carter 女士写一封邮件，提出三项旨在实现这些目标的举措。字数应在 80 至 120 之间。你的建议应围绕以下三个主题：远程办公选项；跨文化培训项目；健康与保健举措。你应将三个主题充分融入你的建议中，并为每一项提供可操作的想法。}
+
+\ptesub{范文 Model Answer（平台参考）}
+\begin{modelbox}
+Dear Ms.\ Carter,
+
+I hope this message finds you well. Recognizing the importance of employee satisfaction and engagement, I propose three strategic initiatives to address these areas across our global offices.
+
+Firstly, expanding remote working options could offer employees flexibility, improving work-life balance and job satisfaction.
+
+Secondly, implementing cross-cultural training programs would foster inclusiveness and understanding among our diverse workforce, enhancing team collaboration.
+
+Lastly, introducing health and wellness initiatives, such as fitness memberships and mental health support, would contribute to the overall well-being of our employees, positively impacting their productivity and engagement.
+
+Implementing these initiatives could significantly boost morale and commitment across the company.
+
+Best regards,\\ Peter Pan
+\end{modelbox}
+\zh{亲爱的 Carter 女士：您好。鉴于员工满意度与敬业度的重要性，我提出三项战略性举措，以在我们全球各办事处应对这些方面。第一，扩大远程办公选项可以为员工提供灵活性，改善工作与生活的平衡以及工作满意度。第二，实施跨文化培训项目将在我们多元化的员工队伍中促进包容与理解，增强团队协作。最后，引入健康与保健举措，例如健身会员和心理健康支持，将有助于员工的整体福祉，并对他们的生产力与敬业度产生积极影响。实施这些举措可以显著提升整个公司的士气与忠诚度。此致，Peter Pan}
+
+\ptesub{你的作答 Your Response（含批改）}
+\begin{youbox}
+Dear Ms.\ Carter,
+
+I hope this email finds you well. I am writing to propose three initiatives aimed at improving employee satisfaction and engagement across our company's global offices.
+
+Firstly, we can have remote working options so that employees will feel happier.
+
+Secondly, we can have some cross-cultural training programs so that employees can learn more cultural \fix{informations}{information}.
+
+Lastly, we can have health and wellness initiatives so that employees will be healthier.
+
+I would appreciate it if you can consider my initiatives.
+
+Best regards,\\ Kathy
+\end{youbox}
+{\footnotesize\color{gray} 注：弹窗中\textbf{仅可见一处}红色（修改）标注框——``informations''$\to$``information''（不可数名词误加复数）；全文其余部分未见任何蓝色（删除）或紫色（插入）高亮。此处即 Grammar 项被扣 0.4 分（1.6/2）的对应位置。}
+
+\ptesub{评分明细 Score Breakdown}
+{\small\scorehead
+\begin{tabularx}{\linewidth}{l c Y}
+\rowcolor{cHead}\textcolor{white}{\bfseries 维度} & \textcolor{white}{\bfseries 得分} & \textcolor{white}{\bfseries AI 建议}\\
+Content 内容              & \sfull{3 / 3}   & 内容很棒\\
+Form 格式                & \sfull{2 / 2}   & Form 很棒，这是必拿分数\\
+Email Conventions 邮件格式 & \sfull{2 / 2}   & 邮件书写格式很棒！\\
+Organization 结构         & \sfull{2 / 2}   & 段落分明，文章架构清晰明了，很棒\\
+Vocabulary 词汇           & \sfull{2 / 2}   & 词汇表达丰富，用词恰当，很好\\
+Grammar 语法              & \spart{1.6 / 2} & 点击有颜色标注的文字查看语法错误细节哦~\\
+Spelling 拼写             & \sfull{2 / 2}   & 拼写很棒，再接再厉\\
+\end{tabularx}}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 14.6 / 15}\quad{\footnotesize\color{gray}（平台标注：informations$\to$information，Grammar 扣 0.4 分）}
+
+\end{qblock}
+
+\end{document}

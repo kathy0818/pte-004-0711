@@ -1,0 +1,542 @@
+% PTE Core 模考 4B —— 阅读 错题与详解·整理卷  版本 000（自包含）
+% 编译: xelatex 本文件.tex   （需 Noto CJK + TeX Gyre Heros 字体）
+% 本版本无外部图片，单文件即可复现。
+\documentclass[11pt]{article}
+
+% --------- 样式（原 ptestyle.sty，已内联）---------
+% ============================================================
+%  ptestyle.sty  —  PTE 模考错题整理卷 共享样式
+%  编译引擎: XeLaTeX  (中英混排, 需要 Noto CJK 字体)
+% ============================================================
+
+\usepackage[a4paper,margin=2cm,headsep=4mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}        % \sout 删除线
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{pifont}                % \ding{51}=✓ \ding{55}=✗（阅读对错标注）
+\usepackage{needspace}
+\usepackage{tikz}
+
+% ---------- 字体 ----------
+\setmainfont{TeX Gyre Heros}            % 拉丁: Helvetica 风格(纤细清晰)
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\newfontfamily\cjkserif{Noto Serif CJK SC}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------- 配色 ----------
+\definecolor{cWrong}{HTML}{D32F2F}     % 红  = 修改 / 错误
+\definecolor{cFix}{HTML}{1B7F3B}       % 绿  = 正确建议
+\definecolor{cDelete}{HTML}{1565C0}    % 蓝  = 删除
+\definecolor{cInsert}{HTML}{7B1FA2}    % 紫  = 插入
+\definecolor{cPartial}{HTML}{E07B00}   % 橙  = 部分得分
+\definecolor{cNote}{HTML}{0277BD}      % 蓝  = 注解
+\definecolor{cAccent}{HTML}{16A085}    % 主题青绿(平台主色)
+\definecolor{cWrongBg}{HTML}{FBE0E0}
+\definecolor{cDelBg}{HTML}{DCE8FB}
+\definecolor{cInsBg}{HTML}{EEE0F5}
+\definecolor{cHead}{HTML}{20303A}
+\definecolor{cGrayBox}{HTML}{F4F6F7}
+\definecolor{cModelBg}{HTML}{EAF7EF}
+\definecolor{cYouBg}{HTML}{FFF7F5}
+\definecolor{cNoteBg}{HTML}{EAF3FA}
+\definecolor{cRule}{HTML}{D7DEE2}
+
+% ---------- 行内批改宏 (复刻平台标注) ----------
+% \fix{原词}{正确}  红色删除线 + 绿色上标改正  (修改/拼写/空格)
+\newcommand{\fix}[2]{%
+  \colorbox{cWrongBg}{\textcolor{cWrong}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cFix}{\footnotesize #2}}}
+% \del{原词}  蓝色删除线  (应删除)
+\newcommand{\del}[1]{%
+  \colorbox{cDelBg}{\textcolor{cDelete}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cDelete}{\footnotesize 删}}}
+% \ins{词}  紫色下划线  (应插入)
+\newcommand{\ins}[1]{%
+  \textsuperscript{\textcolor{cInsert}{\footnotesize $\wedge$}}%
+  \colorbox{cInsBg}{\textcolor{cInsert}{#1}}}
+% \miss{词}  灰色删除线  (口语漏读 / 未作答)
+\newcommand{\miss}[1]{\textcolor{gray}{\sout{#1}}}
+% \add{原词}{改正}  橙色波浪线 + "补"标签  (平台漏标、本卷补标的错误)
+\definecolor{cAdd}{HTML}{E65100}
+\newcommand{\add}[2]{%
+  \textcolor{cAdd}{\uwave{#1}}%
+  \,\textsuperscript{\textcolor{cAdd}{\footnotesize 补：#2}}}
+% 高亮(口语发音): 好/中/差
+\newcommand{\spk}[2]{\textcolor{#1}{#2}}
+
+% ---------- 评分单元格着色 ----------
+\newcommand{\sfull}[1]{\textcolor{cFix}{\bfseries #1}}     % 满分
+\newcommand{\spart}[1]{\textcolor{cPartial}{\bfseries #1}} % 部分
+\newcommand{\szero}[1]{\textcolor{cWrong}{\bfseries #1}}   % 零/低分
+
+% ---------- 分数小标签 ----------
+\newtcbox{\chip}[1][cAccent]{on line, boxsep=2pt, left=4pt, right=4pt, top=1pt,
+  bottom=1pt, arc=3pt, colback=#1, colframe=#1, coltext=white, nobeforeafter,
+  fontupper=\bfseries\footnotesize}
+
+% ---------- 题块小标题 ----------
+\newcommand{\ptesub}[1]{%
+  \par\needspace{2\baselineskip}\smallskip
+  {\color{cAccent}\rule[-0.2ex]{3pt}{1.05em}}\hspace{6pt}%
+  {\bfseries\color{cHead}#1}\par\nopagebreak\smallskip}
+
+% ---------- 题块外框 ----------
+% \begin{qblock}{标号·题型}{右上信息(得分/用时)} ... \end{qblock}
+\newtcolorbox{qblock}[2]{
+  breakable, enhanced, arc=2.5pt,
+  colback=white, colframe=cRule, boxrule=0.6pt,
+  left=11pt, right=11pt, top=8pt, bottom=10pt,
+  toptitle=3pt, bottomtitle=3pt, lefttitle=11pt, righttitle=11pt,
+  colbacktitle=cHead, coltitle=white, fonttitle=\bfseries,
+  title={#1\hfill\normalfont\bfseries\small #2}}
+
+% ---------- 文本块: 题干 / 范文 / 你的作答 / 建议 ----------
+\newtcolorbox{promptbox}{enhanced, breakable, colback=cGrayBox, colframe=cGrayBox,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{modelbox}{enhanced, breakable, colback=cModelBg, colframe=cModelBg,
+  borderline west={3pt}{0pt}{cFix}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{youbox}{enhanced, breakable, colback=cYouBg, colframe=cYouBg,
+  borderline west={3pt}{0pt}{cWrong}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{notebox}{enhanced, breakable, colback=cNoteBg, colframe=cNoteBg,
+  borderline west={3pt}{0pt}{cNote}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+
+% ---------- 评分表 ----------
+% 用法见正文; 这里给表头宏
+\newcommand{\scorehead}{%
+  \rowcolors{2}{cGrayBox}{white}
+  \arrayrulecolor{cRule}}
+
+% ---------- 章节大标题 ----------
+\newcommand{\ptesection}[3]{% #1=中文名 #2=英文名 #3=该项分数
+  \addcontentsline{toc}{section}{#1}%
+  \needspace{6\baselineskip}
+  \begin{tcolorbox}[enhanced, colback=cAccent, colframe=cAccent, sharp corners,
+     left=14pt, right=14pt, top=10pt, bottom=10pt, boxrule=0pt]
+    {\fontsize{20}{24}\selectfont\bfseries\color{white} #1\ \ }%
+    {\large\color{white!85} #2}\hfill
+    {\large\color{white}本项得分\ \ }{\fontsize{22}{24}\selectfont\bfseries\color{white} #3}%
+    \ {\color{white!85}/ 90}
+  \end{tcolorbox}}
+
+% ---------- 题型小节分隔 (口语 RA/RS/DI/RTS/ASQ 等) ----------
+\newcommand{\ptetask}[2]{%
+  \addcontentsline{toc}{subsection}{#1\ #2}%
+  \needspace{4\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced, colback=cHead, colframe=cHead, sharp corners,
+     left=12pt, right=12pt, top=5pt, bottom=5pt, boxrule=0pt]
+    {\large\bfseries\color{white} #1}\ \ {\color{white!80} #2}
+  \end{tcolorbox}\smallskip}
+
+% ---------- 口语 AI 语音识别着色 (复刻平台: 优/良/差 + 停顿) ----------
+\definecolor{cSpkGood}{HTML}{2E9E5B}   % 优 绿
+\definecolor{cSpkOk}{HTML}{C77F00}     % 良 黄/琥珀
+\definecolor{cSpkBad}{HTML}{E0352B}    % 差 红
+\newcommand{\sg}[1]{\textcolor{cSpkGood}{#1}}   % 优
+\newcommand{\sy}[1]{\textcolor{cSpkOk}{#1}}     % 良
+\newcommand{\sr}[1]{\textcolor{cSpkBad}{#1}}    % 差
+\newcommand{\smiss}[1]{\textcolor{cSpkBad}{\sout{#1}}}  % 漏读 (红删除线)
+\newcommand{\pse}{{\color{gray}\,/\,}}          % 停顿
+\newcommand{\asrlegend}{{\footnotesize\color{gray}AI 语音识别\quad
+  {\color{cSpkGood}\textbullet}\,优\ \ {\color{cSpkOk}\textbullet}\,良\ \
+  {\color{cSpkBad}\textbullet}\,差\ \ {\color{gray}/}\,停顿\ \
+  {\color{cSpkBad}\sout{词}}\,漏读}}
+\newtcolorbox{asrbox}{enhanced, breakable, colback=white, colframe=cRule,
+  boxrule=0.6pt, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+% ---------- 中文翻译行 ----------
+\newcommand{\zh}[1]{{\footnotesize\textcolor{cNote}{\textbf{译}}\ \textcolor{gray}{#1}}}
+
+% ---------- 阅读填空 / 选择 对错标注 ----------
+\newcommand{\rok}[1]{{\color{cFix}\ding{51}\,#1}}                 % 选对(绿勾 + 词)
+\newcommand{\rno}[2]{{\color{cWrong}\ding{55}\,\sout{#1}}\,{\footnotesize\color{cFix}(答案:\,#2)}}  % 选错: 你的(红删) + (答案:正确)
+\newcommand{\rblank}[1]{{\color{cFix}\underline{\,#1\,}}}         % 直接给空的正确答案(无你的作答时)
+
+% ---------- 听力专用 ----------
+\newcommand{\hiw}[2]{{\color{cWrong}\uline{#1}}\,{\footnotesize\color{cFix}(听:#2)}} % HIW: 屏幕错词(红下划线)+ 实际读音
+\newcommand{\lhit}[1]{{\color{cFix}#1}}                           % WFD: 命中的词(绿)
+\newcommand{\lmiss}[1]{{\color{cWrong}\sout{#1}}}                 % WFD: 多余/错误的词(红删, 1B 配色)
+% ---- WFD 逐词批改 · 本套 2B 平台配色（与 1B 相反）：绿=命中 / 红括号=漏写 / 灰删除线=多写或听错 ----
+% 说明: 2B 平台把"漏写"标红(加括号)、"多写/听错"标灰删除线; 本卷忠于原图按此复刻。
+\newcommand{\womit}[1]{{\color{cWrong}(#1)}}                      % WFD: 漏写(正确答案有、你没写)——红色括号
+\newcommand{\wbad}[1]{{\color{gray}\sout{#1}}}                    % WFD: 多写/听错(你写了但错)——灰删除线
+\newcommand{\wfdlegend}{{\footnotesize\color{gray}WFD 配色：\
+  {\color{cFix}命中}\ \ {\color{cWrong}(漏写)}\ \ {\color{gray}\sout{多写/听错}}}}
+
+% ---------- 颜色图例 ----------
+\newcommand{\ptelegend}{%
+  \begin{tcolorbox}[enhanced, colback=cGrayBox, colframe=cRule, boxrule=0.5pt,
+    arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  {\bfseries\color{cHead}颜色说明\quad}
+  \fix{改}{正}~修改/拼写\quad
+  \del{删}~应删除\quad
+  \ins{插}~应插入\quad
+  \add{补}{改正}~平台漏标(本卷补标)\quad
+  {\color{cFix}\rule{1em}{0.6em}}~范文/正确\quad
+  {\color{cNote}\rule{1em}{0.6em}}~AI 建议
+  \end{tcolorbox}}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{cHead}\bfseries PTE Core 模考 4B}
+\fancyhead[R]{\footnotesize\color{gray} 错题与详解整理卷}
+\fancyfoot[C]{\footnotesize\color{gray}\thepage}
+
+\begin{document}
+
+% --------- 封面（原 cover.tex）---------
+% ---------- 封面 / 成绩总览 ----------
+\definecolor{mListen}{HTML}{1F3A5F}
+\definecolor{mRead}{HTML}{C2D70B}
+\definecolor{mSpeak}{HTML}{4D4D4D}
+\definecolor{mWrite}{HTML}{A01B7D}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.4cm}
+
+{\fontsize{30}{36}\selectfont\bfseries\color{cHead} PTE Core 模考 4B}\\[4mm]
+{\fontsize{17}{20}\selectfont\color{cAccent}\bfseries 错题与详解 · 整理卷}\\[3mm]
+{\color{gray} APEUni / 猩际 PTE 模考　·　提交时间 2026-07-11 20:54}\\[1.2cm]
+
+% ---- 总分 ----
+\begin{tcolorbox}[width=0.62\textwidth, halign=center, enhanced,
+  colback=cAccent, colframe=cAccent, arc=6pt, boxrule=0pt, top=10pt, bottom=10pt]
+  {\color{white}\large 总分 Overall}\\[2pt]
+  {\fontsize{46}{50}\selectfont\bfseries\color{white} 55}
+\end{tcolorbox}
+
+\vspace{1.0cm}
+
+% ---- 四项分数条形图 ----
+\begin{tcolorbox}[width=0.84\textwidth, enhanced, colback=white, colframe=cRule,
+  boxrule=0.8pt, arc=4pt, left=18pt, right=18pt, top=14pt, bottom=14pt]
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.7}
+\sffamily
+\begin{tabular}{@{}r@{\hskip 8pt}l@{\hskip 10pt}l@{}}
+ \bfseries Listening 听力 & {\color{mListen}\rule{6.11cm}{0.42cm}} & {\bfseries\large 55}\\
+ \bfseries Reading 阅读   & {\color{mRead}\rule{5.33cm}{0.42cm}}   & {\bfseries\large 48}\\
+ \bfseries Speaking 口语  & {\color{mSpeak}\rule{4.89cm}{0.42cm}}  & {\bfseries\large 44}\\
+ \bfseries Writing 写作   & {\color{mWrite}\rule{8.11cm}{0.42cm}}  & {\bfseries\large 73}\\
+\end{tabular}\\[2mm]
+{\footnotesize\color{gray} 满分 90　|　刻度: 条长 = 得分 / 90}
+\end{tcolorbox}
+
+\vfill
+\begin{flushleft}\small\color{gray}
+\textbf{说明:}本卷由本次模考的题目与"详解"截图逐题誊写、重新排版而成,完整保留每道题的
+\emph{题干 / 原文、范文、你的作答、逐项评分、彩色批改与 AI 中文建议}。\\
+所有错误按平台标注用颜色标出(见下方图例)。原始"详解"PDF 不可复制、仅截图,本卷内容均为人工对照誊录,若与原图有出入以原图为准。
+\end{flushleft}
+\vspace{4mm}
+\ptelegend
+\end{titlepage}
+
+% --------- 阅读正文（原 sec_reading_body.tex）---------
+% ===================== 阅读 Reading =====================
+\ptesection{阅读}{Reading · FIB + MCM-R + RO + FIBD\&D + MCS-R}{48}
+
+\vspace{1mm}
+{\small\color{gray} 本部分共 \textbf{16 题}：\textbf{FIB 读写填空}（下拉选词）Q1--5、\textbf{MCM-R 多选}Q6--7、\textbf{RO 段落重排}Q8--9、\textbf{FIBD\&D 读填空}（拖词入空）Q10--14、\textbf{MCS-R 单选}Q15--16。
+每题保留文章原文、你的作答（空处对错与平台一致：\rok{绿勾}=选对，{\color{cWrong}\ding{55}}\,红叉=选错并给正确答案）、选项/词库（正确项加粗）、你的答案与得分；并为每篇文章附\textbf{中文翻译}。本套阅读总分 \textbf{48 / 90}。}
+\vspace{1mm}
+
+{\small\color{gray}\textbf{说明：}本套复盘截图里每个空后面都有一个「？」小图标（点开显示解析气泡），但截图本身停留在未展开状态，故解析气泡从略（如需可到平台点「？」或「查看原题」补看）。}
+\vspace{2mm}
+
+\newcolumntype{Z}{>{\RaggedRight\arraybackslash}X}
+
+% ---------------- Q01 ----------------
+\begin{qblock}{Q1\quad FIB \#384\ \ Starvation}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 2 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Over weeks and months, malnutrition can result in specific diseases, like anemia when people don't get enough iron or beriberi if they don't get adequate thiamine. A \rno{distinctive}{severe} lack of food for a prolonged period --- not enough calories of any sort to keep up with the body's energy needs --- is starvation. The body's reserve resources are \rno{obsoleted}{depleted}. The result is substantial weight loss, wasting away of the body's tissues and eventually death. When faced with starvation, the body fights back. The first day without food is a lot like the overnight fast between dinner one night and breakfast the next morning. Energy levels are low but \rno{come}{pick} up with a morning meal. Within days, faced with nothing to eat, the body begins feeding on itself. Metabolism slows; the body cannot regulate its temperature; kidney function is impaired and the immune system \rok{weakens}. When the body uses its reserves to provide basic energy needs, it can no longer supply necessary nutrients to vital organs and tissues. The heart, lungs, ovaries and testes shrink. Muscles shrink and people feel weak. Body temperature drops and people can feel chilled. People can become \rok{irritable}, and they become difficult to concentrate.
+\end{promptbox}
+\zh{经过数周乃至数月，营养不良会导致特定疾病，比如缺铁引起的贫血，或缺乏足量硫胺素引起的脚气病。长期严重缺乏食物——任何种类的热量都不足以维持身体能量需求——就是饥饿。此时身体的储备资源被耗尽，结果是体重大幅下降、身体组织逐渐消耗，最终死亡。面对饥饿，身体会做出反抗：不进食的第一天很像晚饭到次日早饭之间的整夜禁食，能量水平较低，但早餐后又能恢复。几天之内，面对无物可食，身体开始"吃自己"：代谢减慢，身体无法调节体温，肾功能受损，免疫系统减弱。当身体动用储备来满足基本能量需求时，就无法再向重要器官和组织供应必需的营养——心脏、肺、卵巢和睾丸都会萎缩，肌肉萎缩、人变得虚弱，体温下降、人会感到发冷。人还可能变得易怒，难以集中注意力。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ \textbf{severe},\ distinguishing,\ proper,\ distinctive\\
+2.\ obsoleted,\ \textbf{depleted},\ pelleted,\ deleted\\
+3.\ feed,\ come,\ chill,\ \textbf{pick}\\
+4.\ deepens,\ deafens,\ \textbf{weakens},\ surpasses\\
+5.\ \textbf{irritable},\ commutable,\ indisputable,\ transportable}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}distinctive, obsoleted, come}, weakens, irritable\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 5}\quad{\footnotesize\color{gray}（用时 02:10；第 1 空 distinctive→severe、第 2 空 obsoleted→depleted、第 3 空 come→pick）}
+\end{qblock}
+
+% ---------------- Q02 ----------------
+\begin{qblock}{Q2\quad FIB \#373\ \ Information Revolution}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 4 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Some have begun to call it the Information Revolution. Technological changes brought dramatic new \rok{options} to Americans living in the 1990s. From the beginning of the decade until the end, new forms of entertainment, commerce, research, work, and communication became commonplace in the United States. The \rok{driving} force behind much of this change was an innovation popularly known as the Internet. Personal computers had become widespread by the end of the 1980s. Through a device called a modem, individual users could link their computer to a \rok{wealth} of information using conventional phone lines. What lay beyond the individual computer was a vast domain of information known as cyberspace. Upon its \rno{relief}{release} in 1983 the Apple ``Lisa'' computer was supposed to revolutionize personal computing. But interest in ``Lisa'' was minimal due to its nearly \$10,000 price tag and the introduction of the much more \rok{affordable} ``Macintosh'' a year later.
+\end{promptbox}
+\zh{有人已经开始称之为"信息革命"。技术变革为20世纪90年代的美国人带来了戏剧性的全新选择。从这十年之初到末尾，新形式的娱乐、商业、研究、工作和通讯在美国变得司空见惯。推动这一变化的主要力量，是一项被普遍称为"互联网"的创新。到20世纪80年代末，个人电脑已经普及。通过一种叫做调制解调器的设备，个人用户可以借助传统电话线将自己的电脑连接到海量的信息资源上。个人电脑之外，还存在一个被称为"网络空间"的广阔信息领域。1983年发布的苹果"Lisa"电脑本应彻底革新个人计算，但由于其近一万美元的高价，加上一年后推出的价格更加亲民的"Macintosh"，人们对"Lisa"的兴趣微乎其微。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ challenges,\ puzzles,\ \textbf{options},\ confusion\\
+2.\ unremitting,\ uninspiring,\ \textbf{driving},\ insinuating\\
+3.\ magnitude,\ bulk,\ \textbf{wealth},\ volume\\
+4.\ relief,\ \textbf{release},\ publication,\ emission\\
+5.\ convenient,\ \textbf{affordable},\ advanced,\ formidable}
+\par\smallskip
+\textbf{你的答案：}\ options, driving, wealth, {\color{cWrong}relief}, affordable\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 5}\quad{\footnotesize\color{gray}（用时 02:04；仅第 4 空 relief→release 错误）}
+\end{qblock}
+
+% ---------------- Q03 ----------------
+\begin{qblock}{Q3\quad FIB \#361\ \ Idea of Beauty}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 3 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+When we are very concerned about certain of our physical \rok{features} --- a nose that is stubbornly a bit too large, eyes that are slightly too far apart, hair that is not as lustrous as it should be --- we miss an overall point about our relationship to our appearance: how beautiful we feel has nothing to do with the \rno{subjective}{objective} structure of our face or body. It isn't what we look like that counts: it's how we feel inside. Our self-assessments are in the end solely \rok{based on} our relative degrees of self-love and self-contempt. There are people of ideal \rno{apportions}{proportions} and exceptional beauty who cannot bear what they see in the mirror and others who can contemplate a less than svelte stomach or a no longer so supple kind of skin with indifference and defiant good humor. And at a tragic \rok{extreme}, there are heart-breakingly fine-looking people who starve themselves to ill-health.
+\end{promptbox}
+\zh{当我们过分在意自己身体的某些特征时——一个执拗地略显偏大的鼻子、两只稍微离得太开的眼睛、一头没有应有光泽的头发——我们便忽略了关于我们与自身外貌之关系的一个整体要点：我们觉得自己有多美，与我们脸庞或身体的客观结构毫无关系。真正重要的不是我们看起来怎样，而是我们内心的感受。我们的自我评价，归根结底完全取决于我们自爱与自我厌弃的相对程度。有些人拥有理想的身材比例和出众的美貌，却无法忍受镜中所见；另一些人则能以淡然和倔强的好心情，看待略欠苗条的肚腩或不再那么紧致的肌肤。而在一种悲剧性的极端情形下，有些人美得令人心碎，却把自己饿到损害了健康。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ gestures,\ components,\ pastures,\ \textbf{features}\\
+2.\ reflective,\ \textbf{objective},\ conjunctive,\ subjective\\
+3.\ called in,\ \textbf{based on},\ ruled out,\ summed up\\
+4.\ distortions,\ apportions,\ \textbf{proportions},\ abortions\\
+5.\ humanity,\ \textbf{extreme},\ feeling,\ supreme}
+\par\smallskip
+\textbf{你的答案：}\ features, {\color{cWrong}subjective}, based on, {\color{cWrong}apportions}, extreme\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 3 / 5}\quad{\footnotesize\color{gray}（用时 02:57；第 2 空 subjective→objective、第 4 空 apportions→proportions）}
+\end{qblock}
+
+% ---------------- Q04 ----------------
+\begin{qblock}{Q4\quad FIB \#337\ \ Dropouts for Ph. D. s}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 3 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Educators are seriously concerned about the high rate of dropouts among the doctor of philosophy candidates and the \rno{contemporary}{consequent} loss of talent to a nation in need of Ph.D.s. Some have placed the dropouts loss as high as 50 percent. The extent of the loss was, however, largely a matter of expert guessing. Last week a well-rounded study was published. It was based on 22,000 \rok{questionnaires} sent to former graduate students who were \rok{enrolled} in 24 universities and it seemed to show many past fears to be groundless.
+
+The dropouts rate was found to be 31 percent, and in most cases the dropouts, while not completing the Ph.D. requirement, went on to productive work. They are not only doing well \rok{financially}, but, according to the report, are not far below the income levels of those who went on to complete their doctorates.
+\end{promptbox}
+\zh{教育工作者们严重担忧博士（哲学博士）候选人中居高不下的辍学率，以及由此给这个急需博士人才的国家造成的人才流失。有人估计辍学造成的损失高达50\%。然而，这一损失的程度在很大程度上只是专家的猜测。上周发表了一项全面的研究，它基于寄给曾在24所大学就读的往届研究生的22,000份问卷，其结果似乎表明过去的许多担忧都是没有根据的。研究发现辍学率为31\%，而且在大多数情况下，辍学者虽然没有完成博士学位的要求，却继续从事着富有成效的工作。据这份报告称，他们不仅在经济上过得不错，而且收入水平与那些完成了博士学位的人相差不远。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ conventional,\ \textbf{consequent},\ contradictory,\ contemporary\\
+2.\ questions,\ commissionaires,\ \textbf{questionnaires},\ luminaries\\
+3.\ \textbf{enrolled},\ enrolls,\ enrolling,\ enrollment\\
+4.\ \textbf{financially},\ considerably,\ traditionally,\ practically}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}contemporary}, questionnaires, enrolled, financially\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 3 / 4}\quad{\footnotesize\color{gray}（用时 02:15；第 1 空 contemporary→consequent）}
+\end{qblock}
+
+% ---------------- Q05 ----------------
+\begin{qblock}{Q5\quad FIB \#323\ \ Cyberbullying}{读写填空 · 评分 \textcolor{cAccent}{\bfseries 2 / 5}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Just as young people used to spend unmonitored time playing with friends in the neighborhood, outside the periphery of adults, they are now \rno{complying}{engaging} with each other in the cyberworld, `talking' with each other, `talking' to each other, and `talking' about each other, often without adult or parental monitoring. While technology allows young people to connect in \rno{inconsequential}{meaningful} ways, such as the opportunity to share ideas, photos, videos, and more, the unsupervised \rno{stature}{nature} of the cyberworld demands the need for guidance, guidelines, and social responsibility.
+
+Cyberbullying can happen \rok{anywhere} there is online social interaction. For example, some young people use social media, video games, texting, or anonymous apps to bully other youth, post embarrassing pictures, share private information, or send threatening messages. Students can use their access to a large online audience to encourage their peers to join them in targeting someone with gossip, rumors, and \rok{untrue} stories.
+\end{promptbox}
+\zh{正如年轻人过去常常在社区里、成年人的视线之外，与朋友一起度过无人监管的玩耍时光，如今他们则在网络世界里彼此互动——彼此"交谈"、向彼此"倾诉"、并谈论彼此，而这往往没有成人或父母的监督。虽然技术让年轻人能够以有意义的方式相互连接，例如获得分享想法、照片、视频等的机会，但网络世界这种缺乏监管的本质，要求人们提供引导、准则和社会责任。网络霸凌可能发生在任何有网络社交互动的地方。例如，一些年轻人利用社交媒体、电子游戏、短信或匿名应用去霸凌其他青少年，发布令人难堪的照片、泄露私人信息，或发送威胁性消息。学生们还会利用他们所拥有的庞大网络受众，怂恿同伴一起用流言蜚语、谣言和不实的故事去针对某个人。}
+\ptesub{选项 Choices（每空 4 选 1，正确项加粗）}
+{\small
+1.\ complying,\ \textbf{engaging},\ coping,\ fighting\\
+2.\ \textbf{meaningful},\ dull,\ trivial,\ inconsequential\\
+3.\ stature,\ \textbf{nature},\ ability,\ benefit\\
+4.\ anywise,\ anyhow,\ \textbf{anywhere},\ anyways\\
+5.\ interesting,\ true,\ authentic,\ \textbf{untrue}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}complying, inconsequential, stature}, anywhere, untrue\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 5}\quad{\footnotesize\color{gray}（用时 02:59；第 1 空 complying→engaging、第 2 空 inconsequential→meaningful、第 3 空 stature→nature）}
+\end{qblock}
+
+% ---------------- Q06 ----------------
+\begin{qblock}{Q6\quad MCM-R \#116\ \ Wound Healing}{多选 · 评分 \textcolor{cAccent}{\bfseries 1 / 2}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+A protein named Agrin has been discovered to promote wound healing and repair, when it is triggered after skin tissue is injured. These findings could pave the way for the development of Agrin protein therapy to accelerate skin tissue healing for chronic wounds from diabetes or burns. The research, led by A*STAR's Institute of Molecular and Cell Biology (IMCB), was published in the journal Nature Communications on 3 November 2021.
+
+One in 20 Singaporeans is afflicted with chronic wound conditions. Complications in the healing of chronic wounds are prevalent in patients suffering from diabetes or burn injuries, and are a leading cause of amputation and decreased emotional well-being for patients. During injury, a major chunk of extracellular matrix, which helps to rebuild tissue, is lost, therefore delaying wound healing. As such, the timely replenishment of key ECM proteins may accelerate wound healing.
+
+In this study, researchers have shown that timely induction or exogenous supplementation of Agrin, an ECM protein, may promote accelerated healing of injured skin tissues. Using both human and pre-clinical models, they found that physical injury to the skin tissue enhanced the expression of Agrin, which preserves the mechanical architecture of injured skin layers by repairing the skin tissue.
+\end{promptbox}
+\zh{一种名为 Agrin 的蛋白质被发现能在皮肤组织受伤后被触发时促进伤口愈合与修复。这些发现或将为开发 Agrin 蛋白疗法铺平道路，用以加速由糖尿病或烧伤所致慢性伤口的皮肤组织愈合。这项研究由新加坡科技研究局（A*STAR）下属的分子与细胞生物学研究所（IMCB）主导，于2021年11月3日发表在《自然·通讯》（Nature Communications）期刊上。每20名新加坡人中就有1人患有慢性伤口病症。慢性伤口愈合方面的并发症在糖尿病或烧伤患者中十分常见，是导致截肢以及患者情绪健康下降的一个主要原因。受伤时，大量有助于重建组织的细胞外基质会流失，从而延缓伤口愈合。因此，及时补充关键的 ECM 蛋白或可加速伤口愈合。在本研究中，研究人员表明，及时诱导或外源性补充 ECM 蛋白 Agrin 或可促进受损皮肤组织加速愈合。他们利用人体模型和临床前模型发现，皮肤组织受到的物理性损伤会增强 Agrin 的表达，而 Agrin 通过修复皮肤组织来保护受损皮肤各层的机械结构。}
+\ptesub{题目 Question}
+\begin{notebox}Which of the following statements are incorrect?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) Agrin can heal the wound instantly.}}\\
+B) Loss of ECM can delay wound healing.\\
+C) The expression of Agrin was enhanced when skin tissue was physically damaged.\\
+D) Chronic wound healing complications were the main reason for the decline of patients' emotional health.\\
+{\color{cFix}\textbf{E) One in 20 Singaporeans suffers from diabetes or burns.}}}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A, E}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries A}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 2}\quad{\footnotesize\color{gray}（用时 00:26；只选了 A，漏选 E）}
+\end{qblock}
+
+% ---------------- Q07 ----------------
+\begin{qblock}{Q7\quad MCM-R \#114\ \ Persistent Back Pain}{多选 · 评分 \textcolor{cAccent}{\bfseries 0 / 2}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+People with persistent back pain or persistent headaches are twice as likely to suffer from both disorders, a new study from the University of Warwick has revealed.
+
+The results, published in the Journal of Headache and Pain, suggest an association between the two types of pain that could point to a shared treatment for both.
+
+The researchers from Warwick Medical School who are funded by the National Institute for Health Research (NIHR) led a systematic review of fourteen studies with a total of 460,195 participants that attempt to quantify the association between persistent headaches and persistent low back pain. They found an association between having persistent low back pain and having persistent (chronic) headaches, with patients experiencing one typically being twice as likely to experience the other compared to people without either headaches or back pain. The association is also stronger for people affected by migraine.
+
+The researchers focused on people with chronic headache disorders, those who will have had headaches on most days for at least three months, and people with persistent low back pain that experience that pain day after day. These are two very common disorders that are leading causes of disability worldwide. Around one in five people have persistent low back pain and one in 30 have chronic headaches. The researchers estimate that just over one in 100 people (or well over half a million people) in the UK have both.
+\end{promptbox}
+\zh{华威大学一项新研究显示，患有持续性背痛或持续性头痛的人，同时患上这两种病症的可能性会翻倍。这项发表于《头痛与疼痛期刊》的研究结果，提示这两类疼痛之间存在关联，或可指向二者共同的治疗方法。由英国国家健康研究所（NIHR）资助的华威医学院研究人员，主导了一项系统综述，纳入14项研究、共46万零195名参与者，试图量化持续性头痛与持续性下背痛之间的关联。他们发现，患有持续性下背痛与患有持续性（慢性）头痛之间存在关联：与既无头痛也无背痛的人相比，患有其中一种病症的人患上另一种的可能性通常会翻倍；这种关联在偏头痛患者中更为明显。研究人员聚焦于患有慢性头痛病症的人（即在至少三个月里大多数日子都头痛的人），以及日复一日持续背痛的持续性下背痛患者。这是两种全球范围内导致残疾的主要常见病症：约五分之一的人患有持续性下背痛，三十分之一的人患有慢性头痛。研究人员估计，在英国，略超过百分之一的人（远超五十万人）同时患有这两种病症。}
+\ptesub{题目 Question}
+\begin{notebox}What are the main findings of the study?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) In the UK, one in 100 people have both persistent back pain and persistent headaches.}}\\
+{\color{cFix}\textbf{B) There is a link between persistent back pain and persistent headache.}}\\
+C) Headaches are the only cause of disability.\\
+D) People with persistent back pain or headaches are half as likely to develop either condition.\\
+E) The relationship between persistent headache and persistent low back pain is not quantifiable.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A, B}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries E}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 2}\quad{\footnotesize\color{gray}（用时 00:19，全错）}
+\end{qblock}
+
+% ---------------- Q08 ----------------
+\begin{qblock}{Q8\quad RO \#367\ \ Quantum Behavior}{段落重排 · 评分 \textcolor{cAccent}{\bfseries 1 / 4}}
+\ptesub{乱序段落 Paragraphs}
+\begin{promptbox}
+\textbf{1)} Particles can act like clumps of matter or ripple through space like waves, and they can even exist in two places at once.\\
+\textbf{2)} In a first test run outside, one of these machines spotted a tunnel beneath a street.\\
+\textbf{3)} This allows the instrument to detect underground objects.\\
+\textbf{4)} Slight changes in gravity from place to place reveal changes in the density of material beneath the sensor.\\
+\textbf{5)} A new device harnesses this strange quantum behavior to measure Earth's gravity.
+\end{promptbox}
+\zh{（按正确顺序）粒子既可以像物质团块那样运动，也可以像波一样在空间中起伏传播，它们甚至能同时存在于两个地方。一种新装置利用这种奇异的量子行为来测量地球的重力。不同地点之间重力的细微变化，揭示了传感器下方物质密度的变化。这使得该仪器能够探测地下物体。在一次户外初步测试中，其中一台机器探测到了街道下方的一条隧道。}
+\par\smallskip
+\textbf{正确顺序}\ \textcolor{cFix}{\bfseries 1 → 5 → 4 → 3 → 2}\qquad\textbf{你的顺序}\ {\color{cWrong}\bfseries 4 → 3 → 5 → 1 → 2}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 4}\quad{\footnotesize\color{gray}（用时 02:44）}
+\end{qblock}
+
+% ---------------- Q09 ----------------
+\begin{qblock}{Q9\quad RO \#358\ \ Valley Fever}{段落重排 · 评分 \textcolor{cAccent}{\bfseries 1 / 3}}
+\ptesub{乱序段落 Paragraphs}
+\begin{promptbox}
+\textbf{1)} The culprit fungi thrive in soils in California and the desert Southwest. Firefighters are especially vulnerable to the disease.\\
+\textbf{2)} Wildfires appear to stir up and send the soil-loving fungi into the air, where they can enter people's lungs.\\
+\textbf{3)} It causes coughs, fevers and chest pain and can be deadly.\\
+\textbf{4)} As climate change brings more wildfires to the western United States, a rare fungal infection, valley fever, has also been on the rise.
+\end{promptbox}
+\zh{（按正确顺序）随着气候变化给美国西部带来更多野火，一种罕见的真菌感染——谷热（valley fever）——也在增多。它会引起咳嗽、发烧和胸痛，并且可能致命。这种致病真菌在加利福尼亚州以及西南部沙漠地区的土壤中繁殖生长；消防员尤其容易感染此病。野火似乎会把这些喜土的真菌搅动扬起、送入空气中，进而进入人们的肺部。}
+\par\smallskip
+\textbf{正确顺序}\ \textcolor{cFix}{\bfseries 4 → 3 → 1 → 2}\qquad\textbf{你的顺序}\ {\color{cWrong}\bfseries 4 → 1 → 2 → 3}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 3}\quad{\footnotesize\color{gray}（用时 01:53）}
+\end{qblock}
+
+% ---------------- Q10 ----------------
+\begin{qblock}{Q10\quad FIBD\&D \#554\ \ Vegetative Propagation}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 4 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Because vegetative propagation is a form of asexual reproduction, plants produced through this system are genetic clones of a parent plant. One advantage of vegetative propagation is that plants with \rok{favorable} traits are repeatedly reproduced. Commercial crop growers can employ \rok{artificial} vegetative propagation techniques to ensure advantageous \rok{qualities} in their crops. A major disadvantage, however, of vegetative propagation is that it does not allow for any degree of genetic \rok{variation}.
+\end{promptbox}
+\zh{由于营养繁殖是一种无性繁殖方式，通过这种方式产生的植物是母株的基因克隆体。营养繁殖的一个优点是，具有优良性状的植物可以被反复复制。商业作物种植者可以采用人工营养繁殖技术，来确保作物具备优良的性状。然而，营养繁殖的一个主要缺点是它完全不允许任何程度的基因变异。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) \textbf{variation}\quad 2) \textbf{favorable}\quad 3) \textbf{artificial}\quad 4) capabilities\quad 5) diversification\quad 6) \textbf{qualities}\quad 7) traditional}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cFix}favorable, artificial, qualities, variation}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 4}\quad{\footnotesize\color{gray}（用时 02:45；四空全对）}
+\end{qblock}
+
+% ---------------- Q11 ----------------
+% ---------------- Q11 ----------------
+\begin{qblock}{Q11\quad FIBD\&D \#551\ \ Social Norms}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 2 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Social norms are the unwritten rules of beliefs, attitudes, and behaviors that are \rno{required}{considered} acceptable in a particular social group or culture. Norms provide us with an \rok{expected} idea of how to behave and \rno{demand}{function} to provide order and predictability in society. For example, we expect students to arrive at a lesson on time and \rok{complete} their work.
+\end{promptbox}
+\zh{社会规范是关于信念、态度和行为的不成文规则，是在特定社会群体或文化中被认为可接受的（行为准则）。规范为我们提供了关于应如何行事的预期观念，并发挥着为社会提供秩序与可预测性的作用。例如，我们期望学生按时到课并完成他们的作业。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) required\quad 2) \textbf{complete}\quad 3) \textbf{function}\quad 4) imagined\quad 5) demand\quad 6) \textbf{considered}\quad 7) \textbf{expected}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}required}, expected, {\color{cWrong}demand}, complete\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 4}\quad{\footnotesize\color{gray}（用时 01:58；第 1 空 required→considered、第 3 空 demand→function）}
+\end{qblock}
+
+% ---------------- Q12 ----------------
+% ---------------- Q12 ----------------
+\begin{qblock}{Q12\quad FIBD\&D \#534\ \ Nigerian Libraries}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 2 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Nigerian law libraries, despite the intervention of Council of Legal education, are still not endowed with every resource needed to satisfy information needs of \rno{scientific}{diverse} users. This is \rno{sponsored}{coupled} with the fact that Nigerian universities are still struggling to manage \rok{insufficient} funds normally received from government. Resource sharing is \rok{supposed} to be a solution.
+\end{promptbox}
+\zh{尽管有法律教育理事会（Council of Legal education）的介入，尼日利亚的法律图书馆仍未配备满足多样化用户信息需求所需的一切资源。这一状况与另一事实相互交织：尼日利亚的各所大学仍在艰难地管理通常由政府拨付的不足资金。资源共享被认为是一种解决办法。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) \textbf{diverse}\quad 2) \textbf{supposed}\quad 3) \textbf{coupled}\quad 4) scientific\quad 5) \textbf{insufficient}\quad 6) sponsored\quad 7) continued}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}scientific, sponsored}, insufficient, supposed\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 4}\quad{\footnotesize\color{gray}（用时 02:04；第 1 空 scientific→diverse、第 2 空 sponsored→coupled）}
+\end{qblock}
+
+% ---------------- Q13 ----------------
+% ---------------- Q13 ----------------
+\begin{qblock}{Q13\quad FIBD\&D \#525\ \ Cargo Ship Munchen}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 0 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+Two weeks before Christmas in 1978, the cargo ship MS München \rno{confronted}{encountered} a fierce storm in the North Atlantic. Although the captain couldn't evade it, the \rno{weathered}{forecasted} waves and winds should have posed no \rno{compassion}{threat} to the 261-meter-long ship. The West German vessel and its 28-person crew vanished, leaving behind just four lifeboats, three shipping containers, and a handful of \rno{forecasted}{flotation} devices.
+\end{promptbox}
+\zh{1978 年圣诞节前两周，货轮 MS München 号在北大西洋遭遇了一场猛烈的风暴。尽管船长无法避开它，但按照预报的风浪本不应对这艘长 261 米的船只构成任何威胁。这艘西德船只连同船上 28 名船员一同失踪，只留下四艘救生艇、三个航运集装箱和少量漂浮（救生）装置。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) compassion\quad 2) weathered\quad 3) \textbf{forecasted}\quad 4) \textbf{encountered}\quad 5) \textbf{flotation}\quad 6) confronted\quad 7) \textbf{threat}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}confronted, weathered, compassion, forecasted}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 4}\quad{\footnotesize\color{gray}（用时 01:51；四空全错，正确为 encountered / forecasted / threat / flotation）}
+\end{qblock}
+
+% ---------------- Q14 ----------------
+\begin{qblock}{Q14\quad FIBD\&D \#524\ \ Lightning}{读填空（拖词）· 评分 \textcolor{cAccent}{\bfseries 2 / 4}}
+\ptesub{文章 Passage（含填空作答）}
+\begin{promptbox}
+In 2018, a momentous lightning bolt \rno{transmitted}{flashed} above a network of radio telescopes in the Netherlands. The telescopes' \rok{detailed} recordings, which were processed only recently, \rok{reveal} something no one has seen before: lightning actually starting up inside a thundercloud. Researchers used the observations to settle a long-standing debate about what \rno{receives}{triggers} lightning --- the first step in the mysterious process by which bolts arise, grow and propagate to the ground.
+\end{promptbox}
+\zh{2018年，一道意义重大的闪电在荷兰一处射电望远镜网络的上方闪现。这些望远镜留下的详细记录直到最近才得到处理，它揭示了一个前所未见的现象：闪电实际上是从雷暴云内部开始形成的。研究人员利用这些观测结果，解决了一场长期悬而未决的争论——究竟是什么触发了闪电；而这正是闪电产生、发展并向地面传播这一神秘过程中的第一步。}
+\ptesub{词库 Word Bank（拖词入空，正确答案加粗）}
+{\small 1) \textbf{triggers}\quad 2) \textbf{flashed}\quad 3) receives\quad 4) prove\quad 5) \textbf{detailed}\quad 6) transmitted\quad 7) \textbf{reveal}}
+\par\smallskip
+\textbf{你的答案：}\ {\color{cWrong}transmitted}, detailed, reveal, {\color{cWrong}receives}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 4}\quad{\footnotesize\color{gray}（用时 02:50；第 1 空 transmitted→flashed、第 4 空 receives→triggers）}
+\end{qblock}
+
+% ---------------- Q15 ----------------
+\begin{qblock}{Q15\quad MCS-R \#162\ \ Social Distancing}{单选 · 评分 \textcolor{cAccent}{\bfseries 1 / 1}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+Social distancing, also called physical distancing, refers to staying a specific distance away from other people to help prevent illnesses from spreading. The specific distance is determined by health experts and national governments, and social distancing is a recommended medical practice to help ``flatten the curve,'' or lower the number of COVID-19 cases throughout the world. With all the misinformation online, take a few minutes to review how to understand social distance and learn why it's so important to help stop COVID-19. If you need help explaining social distancing to children, you can use the information below to help make social distancing easier for kids to understand.
+\end{promptbox}
+\zh{社交距离，也称为物理距离，指的是与他人保持一定的特定距离，以帮助防止疾病传播。这个具体距离由卫生专家和各国政府确定，而社交距离是一种被推荐的医学做法，用以帮助"拉平曲线"，即降低全球范围内 COVID-19（新冠肺炎）病例的数量。面对网上大量的错误信息，请花几分钟时间了解如何理解社交距离，并弄清楚为什么它对帮助阻止 COVID-19 如此重要。如果你需要帮助向孩子解释社交距离，可以使用下面的信息，让社交距离更容易被孩子们理解。}
+\ptesub{题目 Question}
+\begin{notebox}The passage is an excerpt from a longer essay. According to the last sentence, what may the remaining part of the essay be about?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) More detailed professional information on the mechanisms of social distancing.\\
+{\color{cFix}\textbf{B) A more simplified and interesting description about social distancing.}}\\
+C) Experimental evidence about the effectiveness of social distancing.\\
+D) The latest news about COVID-19 cases worldwide.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries B}\qquad\textbf{你的答案}\ \textcolor{cFix}{\bfseries B}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 1}\quad{\footnotesize\color{gray}（用时 01:00，正确）}
+\end{qblock}
+
+% ---------------- Q16 ----------------
+% ---------------- Q16 ----------------
+\begin{qblock}{Q16\quad MCS-R \#156\ \ Dual-Mode Vehicle}{单选 · 评分 \textcolor{cAccent}{\bfseries 0 / 1}}
+\ptesub{文章 Passage}
+\begin{promptbox}
+Japan recently unveiled the world's first Dual-Mode Vehicle (DMV), a contraption that runs both on roads, like a bus, and on rails, like a train. The mini-bus-like contraption didn't win anyone over with its looks, but it definitely made an impression in terms of practicality. It runs with normal rubber tires on the road, but when it needs to switch to train mode, a pair of metal wheels drop down from the vehicle's underbelly. The front tires are lifted off of the track, while the rear wheels stay down to propel the vehicle. Switching between road and train modes takes only about 15 seconds.
+\end{promptbox}
+\zh{日本近日推出了世界上首辆双模式车辆（DMV），这是一种既能像公交车一样在公路上行驶、又能像火车一样在铁轨上行驶的奇特装置。这个迷你巴士般的装置在外观上并未打动任何人，但在实用性方面确实令人印象深刻。它在公路上行驶时使用普通的橡胶轮胎，但当需要切换到火车模式时，一对金属车轮会从车辆底部降下。前轮胎会被抬离轨道，而后轮则留在下方以推动车辆前行。在公路模式和火车模式之间切换只需大约15秒。}
+\ptesub{题目 Question}
+\begin{notebox}According to this passage, we can know that \_\_\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) People think DMV is pragmatic.}}\\
+B) People like DMV's appearance.\\
+C) DMV can work as a plane.\\
+D) DMV needs 15 seconds to start the engine.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 1}\quad{\footnotesize\color{gray}（用时 00:50；选了 D，正确为 A——文中"made an impression in terms of practicality"即人们认为 DMV 很实用）}
+\end{qblock}
+
+\end{document}

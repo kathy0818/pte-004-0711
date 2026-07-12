@@ -1,0 +1,496 @@
+% PTE Core 模考 4B —— 听力 错题与详解·整理卷  版本 000（自包含）
+% 编译: xelatex 本文件.tex   （需 Noto CJK + TeX Gyre Heros 字体）
+% 本版本无外部图片，单文件即可复现。
+\documentclass[11pt]{article}
+
+% --------- 样式（原 ptestyle.sty，已内联）---------
+% ============================================================
+%  ptestyle.sty  —  PTE 模考错题整理卷 共享样式
+%  编译引擎: XeLaTeX  (中英混排, 需要 Noto CJK 字体)
+% ============================================================
+
+\usepackage[a4paper,margin=2cm,headsep=4mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}        % \sout 删除线
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{pifont}                % \ding{51}=✓ \ding{55}=✗（阅读对错标注）
+\usepackage{needspace}
+\usepackage{tikz}
+
+% ---------- 字体 ----------
+\setmainfont{TeX Gyre Heros}            % 拉丁: Helvetica 风格(纤细清晰)
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\newfontfamily\cjkserif{Noto Serif CJK SC}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------- 配色 ----------
+\definecolor{cWrong}{HTML}{D32F2F}     % 红  = 修改 / 错误
+\definecolor{cFix}{HTML}{1B7F3B}       % 绿  = 正确建议
+\definecolor{cDelete}{HTML}{1565C0}    % 蓝  = 删除
+\definecolor{cInsert}{HTML}{7B1FA2}    % 紫  = 插入
+\definecolor{cPartial}{HTML}{E07B00}   % 橙  = 部分得分
+\definecolor{cNote}{HTML}{0277BD}      % 蓝  = 注解
+\definecolor{cAccent}{HTML}{16A085}    % 主题青绿(平台主色)
+\definecolor{cWrongBg}{HTML}{FBE0E0}
+\definecolor{cDelBg}{HTML}{DCE8FB}
+\definecolor{cInsBg}{HTML}{EEE0F5}
+\definecolor{cHead}{HTML}{20303A}
+\definecolor{cGrayBox}{HTML}{F4F6F7}
+\definecolor{cModelBg}{HTML}{EAF7EF}
+\definecolor{cYouBg}{HTML}{FFF7F5}
+\definecolor{cNoteBg}{HTML}{EAF3FA}
+\definecolor{cRule}{HTML}{D7DEE2}
+
+% ---------- 行内批改宏 (复刻平台标注) ----------
+% \fix{原词}{正确}  红色删除线 + 绿色上标改正  (修改/拼写/空格)
+\newcommand{\fix}[2]{%
+  \colorbox{cWrongBg}{\textcolor{cWrong}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cFix}{\footnotesize #2}}}
+% \del{原词}  蓝色删除线  (应删除)
+\newcommand{\del}[1]{%
+  \colorbox{cDelBg}{\textcolor{cDelete}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cDelete}{\footnotesize 删}}}
+% \ins{词}  紫色下划线  (应插入)
+\newcommand{\ins}[1]{%
+  \textsuperscript{\textcolor{cInsert}{\footnotesize $\wedge$}}%
+  \colorbox{cInsBg}{\textcolor{cInsert}{#1}}}
+% \miss{词}  灰色删除线  (口语漏读 / 未作答)
+\newcommand{\miss}[1]{\textcolor{gray}{\sout{#1}}}
+% \add{原词}{改正}  橙色波浪线 + "补"标签  (平台漏标、本卷补标的错误)
+\definecolor{cAdd}{HTML}{E65100}
+\newcommand{\add}[2]{%
+  \textcolor{cAdd}{\uwave{#1}}%
+  \,\textsuperscript{\textcolor{cAdd}{\footnotesize 补：#2}}}
+% 高亮(口语发音): 好/中/差
+\newcommand{\spk}[2]{\textcolor{#1}{#2}}
+
+% ---------- 评分单元格着色 ----------
+\newcommand{\sfull}[1]{\textcolor{cFix}{\bfseries #1}}     % 满分
+\newcommand{\spart}[1]{\textcolor{cPartial}{\bfseries #1}} % 部分
+\newcommand{\szero}[1]{\textcolor{cWrong}{\bfseries #1}}   % 零/低分
+
+% ---------- 分数小标签 ----------
+\newtcbox{\chip}[1][cAccent]{on line, boxsep=2pt, left=4pt, right=4pt, top=1pt,
+  bottom=1pt, arc=3pt, colback=#1, colframe=#1, coltext=white, nobeforeafter,
+  fontupper=\bfseries\footnotesize}
+
+% ---------- 题块小标题 ----------
+\newcommand{\ptesub}[1]{%
+  \par\needspace{2\baselineskip}\smallskip
+  {\color{cAccent}\rule[-0.2ex]{3pt}{1.05em}}\hspace{6pt}%
+  {\bfseries\color{cHead}#1}\par\nopagebreak\smallskip}
+
+% ---------- 题块外框 ----------
+% \begin{qblock}{标号·题型}{右上信息(得分/用时)} ... \end{qblock}
+\newtcolorbox{qblock}[2]{
+  breakable, enhanced, arc=2.5pt,
+  colback=white, colframe=cRule, boxrule=0.6pt,
+  left=11pt, right=11pt, top=8pt, bottom=10pt,
+  toptitle=3pt, bottomtitle=3pt, lefttitle=11pt, righttitle=11pt,
+  colbacktitle=cHead, coltitle=white, fonttitle=\bfseries,
+  title={#1\hfill\normalfont\bfseries\small #2}}
+
+% ---------- 文本块: 题干 / 范文 / 你的作答 / 建议 ----------
+\newtcolorbox{promptbox}{enhanced, breakable, colback=cGrayBox, colframe=cGrayBox,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{modelbox}{enhanced, breakable, colback=cModelBg, colframe=cModelBg,
+  borderline west={3pt}{0pt}{cFix}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{youbox}{enhanced, breakable, colback=cYouBg, colframe=cYouBg,
+  borderline west={3pt}{0pt}{cWrong}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{notebox}{enhanced, breakable, colback=cNoteBg, colframe=cNoteBg,
+  borderline west={3pt}{0pt}{cNote}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+
+% ---------- 评分表 ----------
+% 用法见正文; 这里给表头宏
+\newcommand{\scorehead}{%
+  \rowcolors{2}{cGrayBox}{white}
+  \arrayrulecolor{cRule}}
+
+% ---------- 章节大标题 ----------
+\newcommand{\ptesection}[3]{% #1=中文名 #2=英文名 #3=该项分数
+  \addcontentsline{toc}{section}{#1}%
+  \needspace{6\baselineskip}
+  \begin{tcolorbox}[enhanced, colback=cAccent, colframe=cAccent, sharp corners,
+     left=14pt, right=14pt, top=10pt, bottom=10pt, boxrule=0pt]
+    {\fontsize{20}{24}\selectfont\bfseries\color{white} #1\ \ }%
+    {\large\color{white!85} #2}\hfill
+    {\large\color{white}本项得分\ \ }{\fontsize{22}{24}\selectfont\bfseries\color{white} #3}%
+    \ {\color{white!85}/ 90}
+  \end{tcolorbox}}
+
+% ---------- 题型小节分隔 (口语 RA/RS/DI/RTS/ASQ 等) ----------
+\newcommand{\ptetask}[2]{%
+  \addcontentsline{toc}{subsection}{#1\ #2}%
+  \needspace{4\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced, colback=cHead, colframe=cHead, sharp corners,
+     left=12pt, right=12pt, top=5pt, bottom=5pt, boxrule=0pt]
+    {\large\bfseries\color{white} #1}\ \ {\color{white!80} #2}
+  \end{tcolorbox}\smallskip}
+
+% ---------- 口语 AI 语音识别着色 (复刻平台: 优/良/差 + 停顿) ----------
+\definecolor{cSpkGood}{HTML}{2E9E5B}   % 优 绿
+\definecolor{cSpkOk}{HTML}{C77F00}     % 良 黄/琥珀
+\definecolor{cSpkBad}{HTML}{E0352B}    % 差 红
+\newcommand{\sg}[1]{\textcolor{cSpkGood}{#1}}   % 优
+\newcommand{\sy}[1]{\textcolor{cSpkOk}{#1}}     % 良
+\newcommand{\sr}[1]{\textcolor{cSpkBad}{#1}}    % 差
+\newcommand{\smiss}[1]{\textcolor{cSpkBad}{\sout{#1}}}  % 漏读 (红删除线)
+\newcommand{\pse}{{\color{gray}\,/\,}}          % 停顿
+\newcommand{\asrlegend}{{\footnotesize\color{gray}AI 语音识别\quad
+  {\color{cSpkGood}\textbullet}\,优\ \ {\color{cSpkOk}\textbullet}\,良\ \
+  {\color{cSpkBad}\textbullet}\,差\ \ {\color{gray}/}\,停顿\ \
+  {\color{cSpkBad}\sout{词}}\,漏读}}
+\newtcolorbox{asrbox}{enhanced, breakable, colback=white, colframe=cRule,
+  boxrule=0.6pt, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+% ---------- 中文翻译行 ----------
+\newcommand{\zh}[1]{{\footnotesize\textcolor{cNote}{\textbf{译}}\ \textcolor{gray}{#1}}}
+
+% ---------- 阅读填空 / 选择 对错标注 ----------
+\newcommand{\rok}[1]{{\color{cFix}\ding{51}\,#1}}                 % 选对(绿勾 + 词)
+\newcommand{\rno}[2]{{\color{cWrong}\ding{55}\,\sout{#1}}\,{\footnotesize\color{cFix}(答案:\,#2)}}  % 选错: 你的(红删) + (答案:正确)
+\newcommand{\rblank}[1]{{\color{cFix}\underline{\,#1\,}}}         % 直接给空的正确答案(无你的作答时)
+
+% ---------- 听力专用 ----------
+\newcommand{\hiw}[2]{{\color{cWrong}\uline{#1}}\,{\footnotesize\color{cFix}(听:#2)}} % HIW: 屏幕错词(红下划线)+ 实际读音
+\newcommand{\lhit}[1]{{\color{cFix}#1}}                           % WFD: 命中的词(绿)
+\newcommand{\lmiss}[1]{{\color{cWrong}\sout{#1}}}                 % WFD: 多余/错误的词(红删, 1B 配色)
+% ---- WFD 逐词批改 · 本套 2B 平台配色（与 1B 相反）：绿=命中 / 红括号=漏写 / 灰删除线=多写或听错 ----
+% 说明: 2B 平台把"漏写"标红(加括号)、"多写/听错"标灰删除线; 本卷忠于原图按此复刻。
+\newcommand{\womit}[1]{{\color{cWrong}(#1)}}                      % WFD: 漏写(正确答案有、你没写)——红色括号
+\newcommand{\wbad}[1]{{\color{gray}\sout{#1}}}                    % WFD: 多写/听错(你写了但错)——灰删除线
+\newcommand{\wfdlegend}{{\footnotesize\color{gray}WFD 配色：\
+  {\color{cFix}命中}\ \ {\color{cWrong}(漏写)}\ \ {\color{gray}\sout{多写/听错}}}}
+
+% ---------- 颜色图例 ----------
+\newcommand{\ptelegend}{%
+  \begin{tcolorbox}[enhanced, colback=cGrayBox, colframe=cRule, boxrule=0.5pt,
+    arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  {\bfseries\color{cHead}颜色说明\quad}
+  \fix{改}{正}~修改/拼写\quad
+  \del{删}~应删除\quad
+  \ins{插}~应插入\quad
+  \add{补}{改正}~平台漏标(本卷补标)\quad
+  {\color{cFix}\rule{1em}{0.6em}}~范文/正确\quad
+  {\color{cNote}\rule{1em}{0.6em}}~AI 建议
+  \end{tcolorbox}}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{cHead}\bfseries PTE Core 模考 4B}
+\fancyhead[R]{\footnotesize\color{gray} 错题与详解整理卷}
+\fancyfoot[C]{\footnotesize\color{gray}\thepage}
+
+\begin{document}
+
+% --------- 封面（原 cover.tex）---------
+% ---------- 封面 / 成绩总览 ----------
+\definecolor{mListen}{HTML}{1F3A5F}
+\definecolor{mRead}{HTML}{C2D70B}
+\definecolor{mSpeak}{HTML}{4D4D4D}
+\definecolor{mWrite}{HTML}{A01B7D}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.4cm}
+
+{\fontsize{30}{36}\selectfont\bfseries\color{cHead} PTE Core 模考 4B}\\[4mm]
+{\fontsize{17}{20}\selectfont\color{cAccent}\bfseries 错题与详解 · 整理卷}\\[3mm]
+{\color{gray} APEUni / 猩际 PTE 模考　·　提交时间 2026-07-11 20:54}\\[1.2cm]
+
+% ---- 总分 ----
+\begin{tcolorbox}[width=0.62\textwidth, halign=center, enhanced,
+  colback=cAccent, colframe=cAccent, arc=6pt, boxrule=0pt, top=10pt, bottom=10pt]
+  {\color{white}\large 总分 Overall}\\[2pt]
+  {\fontsize{46}{50}\selectfont\bfseries\color{white} 55}
+\end{tcolorbox}
+
+\vspace{1.0cm}
+
+% ---- 四项分数条形图 ----
+\begin{tcolorbox}[width=0.84\textwidth, enhanced, colback=white, colframe=cRule,
+  boxrule=0.8pt, arc=4pt, left=18pt, right=18pt, top=14pt, bottom=14pt]
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.7}
+\sffamily
+\begin{tabular}{@{}r@{\hskip 8pt}l@{\hskip 10pt}l@{}}
+ \bfseries Listening 听力 & {\color{mListen}\rule{6.11cm}{0.42cm}} & {\bfseries\large 55}\\
+ \bfseries Reading 阅读   & {\color{mRead}\rule{5.33cm}{0.42cm}}   & {\bfseries\large 48}\\
+ \bfseries Speaking 口语  & {\color{mSpeak}\rule{4.89cm}{0.42cm}}  & {\bfseries\large 44}\\
+ \bfseries Writing 写作   & {\color{mWrite}\rule{8.11cm}{0.42cm}}  & {\bfseries\large 73}\\
+\end{tabular}\\[2mm]
+{\footnotesize\color{gray} 满分 90　|　刻度: 条长 = 得分 / 90}
+\end{tcolorbox}
+
+\vfill
+\begin{flushleft}\small\color{gray}
+\textbf{说明:}本卷由本次模考的题目与"详解"截图逐题誊写、重新排版而成,完整保留每道题的
+\emph{题干 / 原文、范文、你的作答、逐项评分、彩色批改与 AI 中文建议}。\\
+所有错误按平台标注用颜色标出(见下方图例)。原始"详解"PDF 不可复制、仅截图,本卷内容均为人工对照誊录,若与原图有出入以原图为准。
+\end{flushleft}
+\vspace{4mm}
+\ptelegend
+\end{titlepage}
+
+% --------- 听力正文（原 sec_listening_body.tex）---------
+% ===================== 听力 Listening =====================
+\ptesection{听力}{Listening · 7 题型}{55}
+
+\vspace{1mm}
+{\small\color{gray} 本部分共 \textbf{15 题}：\textbf{SST 概述口语}Q1、\textbf{MCM-L 多选}Q2、\textbf{FIB-L 听力填空（打字）}Q3--5、\textbf{MCS-L 单选}Q6、\textbf{SMW 选词}Q7--8、\textbf{HIW 找错词}Q9--11、\textbf{WFD 听写句子}Q12--15。每题保留\textbf{录音原文}（听力口语稿，含口误照原样誊录）、你的作答与平台评分，并附\textbf{中文翻译}。
+标注约定：FIB-L 空处 \rok{绿勾}=对、{\color{cWrong}\ding{55}}\,红叉=错并给答案；HIW 屏幕错词用{\color{cWrong}\uline{红下划线}}标出并括注\,{\footnotesize\color{cFix}(听:实际读音)}；WFD 逐词批改本套配色为 \wfdlegend 。
+本套听力总分 \textbf{55 / 90}。}
+\vspace{1mm}
+
+{\small\color{gray}\textbf{说明：}SST 的\textbf{录音原文}复盘截图未提供（需在平台「查看原题」复制），本版本（000）暂缺并标注；其余题型的录音 Transcript 复盘页均直接给出，已照抄。}
+\vspace{2mm}
+
+\newcolumntype{Z}{>{\RaggedRight\arraybackslash}X}
+
+% ---------------- Q1 ----------------
+\begin{qblock}{Q1\quad SST (C) \#7\ \ Geographical Landscape}{概述口语 · 评分 \textcolor{cAccent}{\bfseries 8.5 / 10}}
+\ptesub{录音原文 Transcript}
+\begin{promptbox}
+{\color{cWrong}（录音原文：复盘截图未提供，需在平台点本题「查看原题」复制后补入；本版本（000）暂缺。）}
+\end{promptbox}
+\ptesub{你的概述 Your Summary}
+\begin{youbox}
+The lecture mentioned the ecological balance, \del{the} sustainable environment, the impact of the transport systems in some developed cities, ecosystems and the relationship between \del{the} natural \fix{evironment}{environment} and urbanization.
+\end{youbox}
+\zh{这场讲座提到了生态平衡、可持续的环境、一些发达城市中交通系统所带来的影响、生态系统，以及自然环境与城市化之间的关系。}
+{\footnotesize\color{gray}（平台彩色标注：两处 the —— 多余冠词，应删除（蓝色）；evironment —— 拼写错误，应为 environment（红色）。）}
+\ptesub{AI 评分明细（满分 10）}
+\begin{notebox}
+{\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l c Z@{}}
+\textbf{单项} & \textbf{得分} & \textbf{AI 建议}\\[2pt]
+Content（内容）& \sfull{2 / 2} & 内容很棒。\\
+Form（形式）& \sfull{2 / 2} & Form 很棒，这是必拿分数。\\
+Grammar（语法）& \spart{1 / 2} & 点击有颜色标注的文字查看语法错误细节哦~\\
+Spelling（拼写）& \sfull{2 / 2} & 虽然你拼写拿了满分，但是你还是犯了 1 个拼写错误。下次注意避免哦。\\
+Vocabulary（词汇）& \spart{1.53 / 2} & PTE 对词汇不要求很难，但需要恰当。\\
+\end{tabularx}}
+\smallskip
+\textbf{本题分值}\ 10 分\qquad\textbf{你的总得分}\ \textcolor{cAccent}{\bfseries 8.5 / 10}
+\end{notebox}
+\smallskip
+{\footnotesize\color{gray}（答题用时 08:00；失分主要在 Grammar 与 Vocabulary。）}
+\end{qblock}
+
+% ---------------- Q02 ----------------
+\begin{qblock}{Q2\quad MCM-L \#120\ \ Self-rescue}{多选 · 评分 \textcolor{cAccent}{\bfseries 1 / 2}}
+\ptesub{录音原文 Transcript}
+\begin{promptbox}
+Paper mills had the worst of it for years as newspapers reduced pagination, went wholly digital or shut for good. The papers were able to hammer down the cost of newsprint from firms fighting for business as demand declined. Price-taking paper mills suffered in silence. Many hesitated to shut massive machines costing hundreds of millions of dollars. That hesitance has disappeared; mills are taking out newsprint capacity and diversifying. Norske Skog, a Norwegian pulp and paper firm, said in June it would close its 66-year-old Tasman Mill in New Zealand, for example. Many mills are converting machines to make packaging for e-commerce. UPM, a Finnish firm, announced this year the sale of its Shotton newsprint mill in Wales to a Turkish maker of containerboard and packaging. For JCS Volga, a Russian mill, newsprint used to account for 70\% of production; now half of what it makes is packaging.
+\end{promptbox}
+\zh{造纸厂多年来处境最为艰难，因为报纸削减版面、全面转向数字化或彻底停刊。随着需求下降，报社得以从争抢业务的厂商那里压低新闻纸的成本。作为价格接受者的造纸厂只能默默承受。许多厂家迟迟不愿关停那些造价数亿美元的大型机器。如今这种犹豫已经消失；造纸厂正在削减新闻纸产能并转向多元化经营。举例来说，挪威纸浆造纸公司 Norske Skog 在六月表示，将关闭其位于新西兰、已有66年历史的 Tasman 工厂。许多造纸厂正在改造机器，以生产电子商务用的包装材料。芬兰公司 UPM 今年宣布，将其位于威尔士的 Shotton 新闻纸厂出售给一家土耳其的箱板纸和包装制造商。对俄罗斯的 JCS Volga 造纸厂而言，新闻纸过去占其产量的70\%，如今其产品中有一半是包装材料。}
+\ptesub{题目 Question}
+\begin{notebox}According to the speaker, which of the options below are right?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) The lower paper price brings higher sales volumes to paper mills.\\
+B) Many paper mill bosses are still hesitant about turning the machines off.\\
+{\color{cFix}\textbf{C) Paper mills are now reducing the newsprint production.}}\\
+{\color{cFix}\textbf{D) Many paper mills have started to use machines to make packaging.}}\\
+E) Governments will take over the paper mills that have gone bankrupt.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries C, D}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 2}\quad{\footnotesize\color{gray}（用时 01:15；只选中 D，漏选 C）}
+\end{qblock}
+
+% ---------------- Q03 ----------------
+\begin{qblock}{Q3\quad FIB-L \#195\ \ Political Violence}{听力填空（打字）· 评分 \textcolor{cAccent}{\bfseries 1 / 4}}
+\ptesub{录音原文 Transcript（含填空作答）}
+\begin{promptbox}
+On August 4, \rno{exploresive}{explosives} aboard two drones flying near Venezuelan President Nicolás Maduro as he spoke in Caracas were detonated. Seven people were injured. Maduro has used the \rno{ensident}{incident} as a pretext to crack down on Venezuela's opposition by unleashing the regime's secret police. State Department Spokesperson Heather Nauert said, ``The United States \rno{condensed}{condemns} the political violence that occurred on August 4 and urges the Maduro regime to respect the rule of law, exercise restraint, and safeguard the presumption of innocence for all \rok{accused} .''
+\end{promptbox}
+\zh{8月4日，装载在两架无人机上、于委内瑞拉总统尼古拉斯·马杜罗在加拉加斯发表讲话时在其附近飞行的爆炸物被引爆。七人受伤。马杜罗以此次事件为借口，出动政权的秘密警察，对委内瑞拉的反对派进行镇压。美国国务院发言人希瑟·诺尔特表示：“美国谴责8月4日发生的政治暴力，并敦促马杜罗政权尊重法治、保持克制，并为所有被指控者维护无罪推定原则。”}
+\par\smallskip
+\textbf{你的作答：}\ {\color{cWrong}exploresive, ensident, condensed}, accused\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 4}\quad{\footnotesize\color{gray}（用时 02:21；仅第 4 空 accused 正确，正确应为 explosives / incident / condemns / accused）}
+\end{qblock}
+
+% ---------------- Q04 ----------------
+\begin{qblock}{Q4\quad FIB-L \#168\ \ Hungry Money}{听力填空（打字）· 评分 \textcolor{cAccent}{\bfseries 1 / 4}}
+\ptesub{录音原文 Transcript（含填空作答）}
+\begin{promptbox}
+Millions of people in North Korea are short of food, perpetually hungry children and \rno{pregnent}{pregnant} and nursing mothers are suffering the most. The World Food Program reports, South Korea's landmarked \rok{donation}, the biggest in more than a decade, will help ease the {\color{cWrong}\ding{55}\,\rule[0.3ex]{1.2cm}{0.4pt}}\,{\footnotesize\color{cFix}(答案:\,nutritional)} crisis faced by 2 million of this particularly \rno{vounerable}{vulnerable} group of people. Under an agreement worked out by WFP between both countries, South Korea will donate 50,000 metric tons of rice and \$4.5 million in cash for food needs in North Korea.
+\end{promptbox}
+\zh{朝鲜有数百万人食物短缺，长期挨饿的儿童以及孕妇和哺乳期母亲受害最深。世界粮食计划署报告称，韩国这笔十多年来规模最大的捐赠，将有助于缓解这一由 200 万这类格外脆弱的人群所面临的营养危机。根据世界粮食计划署在两国之间促成的一项协议，韩国将捐赠 5 万公吨大米和 450 万美元现金，用于满足朝鲜的粮食需求。}
+\par\smallskip
+\textbf{你的作答：}\ {\color{cWrong}pregnent}, donation, {\color{cWrong}\rule[0.3ex]{1cm}{0.4pt}\,（未作答）}, {\color{cWrong}vounerable}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 4}\quad{\footnotesize\color{gray}（用时 01:44；仅 donation 正确，pregnent→pregnant、第 3 空未作答→nutritional、vounerable→vulnerable 错）}
+\end{qblock}
+
+% ---------------- Q05 ----------------
+\begin{qblock}{Q5\quad FIB-L \#174\ \ Rival Silicon Valley}{听力填空（打字）· 评分 \textcolor{cAccent}{\bfseries 4 / 5}}
+\ptesub{录音原文 Transcript（含填空作答）}
+\begin{promptbox}
+China is stepping up its efforts, so \rok{announcing} a long-awaited plan to link up its southern Pearl River Delta into a massive hub of technology, research finance and \rok{innovation}. The possibilities and challenges of the project are both equally challenging and promising, according to \rno{enolate}{analysts}. Some describe the plan as an attempt to create a mega-city to rival Silicon Valley, the U.S. technology powerhouse that is home to \rok{companies} such as Google, Facebook, and Apple. But while Silicon Valley has a population of 3.1 million, the Greater Bay Area will link up nine cities together with Hong Kong and Macau with a total population of about 70 million, and the \rok{economic} heft, state media argues, to drive the Chinese economy, let alone the world.
+\end{promptbox}
+\zh{中国正加大力度，宣布了一项酝酿已久的计划，将其南部的珠江三角洲连接成一个庞大的科技、研究金融与创新枢纽。据分析人士称，该项目的机遇与挑战同样巨大，既充满挑战又前景可期。有人将这一计划描述为打造一座超级城市、以与硅谷抗衡的尝试——硅谷是美国的科技重镇，谷歌、脸书、苹果等公司都坐落于此。但硅谷人口仅为310万，而大湾区将把九座城市连同香港和澳门连接起来，总人口约7000万；官方媒体称，其经济体量足以驱动中国经济，更遑论整个世界。}
+\par\smallskip
+\textbf{你的作答：}\ announcing, innovation, {\color{cWrong}enolate}, companies, economic\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 5}\quad{\footnotesize\color{gray}（用时 01:56；announcing、innovation、companies、economic 正确，enolate→analysts 错）}
+\end{qblock}
+
+% ---------------- Q06 ----------------
+\begin{qblock}{Q6\quad MCS-L \#128\ \ Insects and Streetlights}{单选 · 评分 \textcolor{cAccent}{\bfseries 1 / 1}}
+\ptesub{录音原文 Transcript}
+\begin{promptbox}
+There's growing alarm over plunging insect populations with climate change, habitat destruction and pesticides all thought to play a role. But now, scientists say there's another culprit: artificial streetlights. Researchers from the charity Butterfly Conservation counted caterpillars at the sides of brightly lit roads. Compared with similar stretches of unlit roads, caterpillar numbers were reduced by half, suggesting streetlights can affect the abundance of insects -- at least on a local scale. The scientists say with insects in trouble, we should be doing all we can to reduce negative influences. But there are practical solutions such as dimming streetlights in the early hours, installing motion sensors, or using color filters to modify the light.
+\end{promptbox}
+\zh{人们越来越担忧昆虫数量的锐减，气候变化、栖息地破坏和杀虫剂都被认为难辞其咎。但如今，科学家指出还有另一个元凶：人造路灯。来自慈善组织「蝴蝶保护协会」的研究人员，在灯光明亮的道路两侧清点了毛毛虫的数量。与相似的无灯路段相比，毛毛虫的数量减少了一半，这表明路灯会影响昆虫的丰度——至少在局部范围内如此。科学家表示，既然昆虫已陷入困境，我们就应尽一切努力减少负面影响。不过也有一些切实可行的办法，例如在凌晨时段调暗路灯、安装运动感应器，或使用滤色片来改变灯光。}
+\ptesub{题目 Question}
+\begin{notebox}According to the speaker, what is the result of the research into insect population near streetlights?\end{notebox}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) The number of insects doubles near the streetlights.\\
+B) Most insects are killed by the strong lights.\\
+{\color{cFix}\textbf{C) Insect population drops 50\% near streetlights.}}\\
+D) Insects are in trouble if they fly near streetlights.}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries C}\qquad\textbf{你的答案}\ \textcolor{cFix}{\bfseries C}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 1 / 1}\quad{\footnotesize\color{gray}（用时 00:55，正确）}
+\end{qblock}
+
+% ---------------- Q07 ----------------
+\begin{qblock}{Q7\quad SMW \#119\ \ Forgiving}{选词（结尾被哔替换）· 评分 \textcolor{cAccent}{\bfseries 0 / 1}}
+\ptesub{录音原文 Transcript（结尾词被「哔」替换）}
+\begin{promptbox}
+Nature's instruments for survival can be a Godsent until they begin to affect us in destructive ways. Someone's negative characteristics can cloud their favorable traits to such an extent that we cannot see the positive anymore. In our biased minds, this person has become purely evil. It's pretty difficult not to feel repulsed by someone who doesn't have any positive traits -- let alone forgive them. So, we might want to look beyond the vast specter of negativity and see that the people we resent are also carrying good within them and that it's human to possess both evil and \rule[0.3ex]{1.2cm}{0.4pt}\ \textit{[beep]}.
+\end{promptbox}
+\zh{大自然赋予的生存本能可以是一种恩赐，直到它们开始以破坏性的方式影响我们。一个人的负面特质有时会掩盖其优点，以至于我们再也看不到其积极的一面。在我们带有偏见的认知里，这个人变成了纯粹的恶。很难不对一个毫无优点的人感到厌恶——更别说原谅他们了。所以，我们或许应该越过那片巨大的消极阴影，看到我们所怨恨的人身上也存有善意，认识到人性本就兼具恶与＿＿＿（善）。}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+A) negativity\\
+{\color{cFix}\textbf{B) good}}\\
+C) positivity\\
+D) purity}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries B}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 1}\quad{\footnotesize\color{gray}（用时 00:52；句末应为 good）}
+\end{qblock}
+
+% ---------------- Q08 ----------------
+\begin{qblock}{Q8\quad SMW \#115\ \ Marshmallow Test}{选词（结尾被哔替换）· 评分 \textcolor{cAccent}{\bfseries 0 / 1}}
+\ptesub{录音原文 Transcript（结尾词被「哔」替换）}
+\begin{promptbox}
+By now a lot has been said about the marshmallow test. You guys probably know about this where children are asked you can eat this one marshmallow now or if you wait until I come back you can get two marshmallows. People talk about this in terms of the resolution that little kids have and how good they are at resisting temptation and stuff but there's something that's often overlooked here which is that one of the most common strategies that kids use was simply covering their eyes. Just clapping their hands over their eyes so they're not looking at the marshmallow. And it turns out that's a very effective strategy. And so when we think about minimizing temptations whatever your temptations are in life just think about the ways that you can actually contractually minimize that temptation so it's not there, not a fake thing or anything. Oh yeah, if it's in the back of the cabinet I won't do it but like actually get rid of the \rule[0.3ex]{1.2cm}{0.4pt}\ \textit{[beep]}.
+\end{promptbox}
+\zh{到现在为止，关于棉花糖实验已经有很多讨论了。你们大概都知道这个实验——研究人员告诉孩子：你现在可以吃掉这一颗棉花糖，或者，如果你等到我回来，你就能得到两颗。人们谈论这个实验时，往往着眼于小孩子所具备的决心，以及他们抵抗诱惑的能力有多强。但这里有个常被忽视的地方，那就是孩子们最常用的策略之一其实就是简单地把眼睛遮住——他们只是用双手捂住眼睛，这样就看不到棉花糖了。结果证明，这是一种非常有效的策略。所以，当我们思考如何把诱惑降到最低时——无论你生活中面对的是什么诱惑——不妨想想有哪些办法可以真正地、切实地把那个诱惑消除掉，让它根本不出现，而不是搞成假的或别的什么样子。是啊，如果它在柜子最里面，我确实不会去动它，但更好的做法是干脆彻底摆脱那份＿＿＿（诱惑）。}
+\ptesub{选项 Choices（正确项绿色加粗）}
+{\small
+{\color{cFix}\textbf{A) temptation}}\\
+B) marshmallow\\
+C) kids\\
+D) test}
+\par\smallskip
+\textbf{正确答案}\ \textcolor{cFix}{\bfseries A}\qquad\textbf{你的答案}\ {\color{cWrong}\bfseries D}\qquad\textbf{本题得分：}\ {\color{cAccent}\bfseries 0 / 1}\quad{\footnotesize\color{gray}（用时 01:00；句末应为 temptation）}
+\end{qblock}
+
+% ---------------- Q09 ----------------
+\begin{qblock}{Q9\quad HIW \#322\ \ American Indian}{找错词 · 评分 \textcolor{cAccent}{\bfseries 5 / 6}}
+\ptesub{录音原文 Transcript（屏幕错词\,{\color{cWrong}\uline{红下划线}}\,，括注实际读音）}
+\begin{promptbox}
+Although the original American Indian cultures were highly diverse, they were similar in many of their \hiw{conventions}{traditions} . Religious beliefs and rituals permeated every \hiw{respect}{aspect} of Indian life. \hiw{Northeast}{Southwest} tribes such as the Hopi and the Apaches had a rich and elaborate year-round sequence of \hiw{celebrations}{ceremonials} including songs, dances, and \hiw{pottery}{poetry} . The Hopi performed dances to bring rain. The Apaches engaged in special dances and ceremonies to gain support of the spirits before undertaking raids or going into war. The plains tribes often \hiw{searched}{sought} contact with the spirits by going on a vision quest.
+\end{promptbox}
+\zh{尽管最初的美洲印第安各族文化差异极大，但他们在许多传统上颇为相似。宗教信仰与仪式渗透到印第安人生活的方方面面。西南部的部落，如霍皮人和阿帕奇人，拥有丰富而精致、贯穿全年的祭礼系列，包括歌曲、舞蹈和诗歌。霍皮人通过舞蹈来祈雨；阿帕奇人在发动突袭或投入战争之前，会举行特殊的舞蹈与仪式，以求得神灵的庇佑。平原部落则常常通过"灵境追寻"（vision quest）来寻求与神灵的沟通。}
+\par\smallskip
+\textbf{答案：}\ 实际读音（Pronounced words）\ {\color{cFix}traditions, aspect, Southwest, ceremonials, poetry, sought}\\
+\textbf{应点错词}\ 共 \textbf{6} 个（已红下划线标出）\qquad\textbf{你点中}\ \textbf{5} 个：conventions, respect, Northeast, celebrations, searched（均正确）\\[2pt]\textbf{本题得分：}\ {\color{cAccent}\bfseries 5 / 6}\quad{\footnotesize\color{gray}（用时 00:50；漏点 pottery）}
+\end{qblock}
+
+% ---------------- Q10 ----------------
+\begin{qblock}{Q10\quad HIW \#312\ \ Human and Chimp}{找错词 · 评分 \textcolor{cAccent}{\bfseries 4 / 5}}
+\ptesub{录音原文 Transcript（屏幕错词\,{\color{cWrong}\uline{红下划线}}\,，括注实际读音）}
+\begin{promptbox}
+When you hear things like: human DNA differs from chimp DNA by only a couple percent, you can't help but wonder, how can that be? How can so few changes make such a big difference? \hiw{freelances}{Researchers} working with fruit bats and mice think they have an answer. And it lies less in the animals' genes than in the short snippets of DNA that control when and where and how \hiw{inveteracy}{vigorously} genes are turned on. If you've ever thought that a bat is basically just a rodent with wings, you're not too far from the mark. One of the most obvious \hiw{alliterative}{differences} between bats and mice is their forearms. Mice have these stubby little legs, and bats have these large leathery wings. But even those differences are not as major as you might imagine. Mice and bats both have a gene called Prx1, which regulates limb development. But the gene is more active in the budding wings of bats. So the researchers took the piece of DNA that \hiw{coasts}{controls} Prx1 activity from a bat and stuck it into a mouse. The result \hiw{rewarmed}{pictured} in the January 15 issue of Genes and Development: mice that have longer front legs. Ok, they didn't sprout wings, but the study shows that even small changes can have big consequences.
+\end{promptbox}
+\zh{当你听到"人类DNA与黑猩猩DNA只相差百分之几"这样的说法时，你不禁会想：这怎么可能？这么小的变化怎么会造成这么大的差异？研究水果蝙蝠和老鼠的研究人员认为他们找到了答案：关键不在于动物的基因本身，而在于那些控制基因"何时、何地、以多大力度"被激活的一小段DNA。如果你曾以为蝙蝠基本上就是长了翅膀的啮齿动物，那你的想法离真相并不远。蝙蝠和老鼠之间最明显的区别之一就是它们的前肢：老鼠有短小的腿，蝙蝠则有巨大的革质翅膀。但即便是这些差异，也没有你想象得那么大。老鼠和蝙蝠都有一个叫Prx1的基因，负责调控肢体发育，但这个基因在蝙蝠正在发育的翅膀中更为活跃。于是研究人员把控制蝙蝠Prx1活性的那段DNA取出，植入了一只老鼠体内。结果发表在1月15日的《基因与发育》期刊上：老鼠长出了更长的前腿。虽然它们没有长出翅膀，但这项研究表明，即便是微小的变化也可能带来巨大的后果。}
+\par\smallskip
+\textbf{答案：}\ 实际读音（Pronounced words）\ {\color{cFix}Researchers, vigorously, differences, controls, pictured}\\
+\textbf{应点错词}\ 共 \textbf{5} 个（已红下划线标出）\qquad\textbf{你点中}\ \textbf{5} 个：freelances, inveteracy, alliterative, coasts, rewarmed（均正确）；另\textbf{误点}\ \textbf{1} 个：snippets（该词正确，非错词，扣 1 分）\\[2pt]\textbf{本题得分：}\ {\color{cAccent}\bfseries 4 / 5}\quad{\footnotesize\color{gray}（用时 01:19；因误点 snippets 扣 1 分）}
+\end{qblock}
+
+% ---------------- Q11 ----------------
+\begin{qblock}{Q11\quad HIW \#311\ \ Animal Sounds}{找错词 · 评分 \textcolor{cAccent}{\bfseries 6 / 6}}
+\ptesub{录音原文 Transcript（屏幕错词\,{\color{cWrong}\uline{红下划线}}\,，括注实际读音）}
+\begin{promptbox}
+Many animals use sounds to convey information. Humans use vocal labels for objects and for people. We call these words, and names. A few creatures, such as dolphins and parrots, can learn \hiw{ontogenetic}{specific} vocal labels. And wild \hiw{husbands}{dolphins} are known to have particular, \hiw{drinkable}{individual} signature whistles. Scientists at Scotland's St. Andrews University wanted to know: can these \hiw{propositions}{whistles} be used as labels? The researchers \hiw{right}{analyzed} sounds from dolphins off Scotland's east coast, and extracted these signature whistles. Then they altered the sounds so the calls wouldn't sound exactly like the originating dolphin. They played those sounds back to the dolphins, along with whistles from dolphins familiar to the animals and whistles from strangers. When the dolphins heard their own signature whistle they \hiw{needy}{routinely} responded with that same sound. That reaction only happened twice when they heard sounds from their pals and not at all when they heard the alien dolphin. The research is in the Proceedings of the National Academy of Sciences. The researchers think dolphin signature whistles serve as self-identification, and maybe even as a label for addressing each other---just like a name.
+\end{promptbox}
+\zh{许多动物利用声音来传递信息。人类则用发声的"标签"来指代物体和人——我们称之为词语和名字。有少数动物，比如海豚和鹦鹉，能够学会特定的发声标签。而人们已经知道，野生海豚各自拥有独特的、专属的"签名哨声"。苏格兰圣安德鲁斯大学的科学家们想弄清楚：这些哨声能否被当作标签来使用？研究人员分析了苏格兰东海岸海豚发出的声音，提取出这些签名哨声，然后对声音加以改动，使这些叫声听起来不完全像发出它的那头海豚。他们把这些声音回放给海豚听，同时还播放了海豚熟悉的同伴的哨声，以及陌生海豚的哨声。当海豚听到自己的签名哨声时，它们通常会用同样的声音作出回应；而当它们听到同伴发出的声音时，这种反应只出现了两次，听到陌生海豚的声音时则完全没有回应。这项研究发表在《美国国家科学院院刊》上。研究人员认为，海豚的签名哨声起着自我标识的作用，甚至可能被用作彼此称呼对方的标签——就像名字一样。}
+\par\smallskip
+\textbf{答案：}\ 实际读音（Pronounced words）\ {\color{cFix}specific, dolphins, individual, whistles, analyzed, routinely}\\
+\textbf{应点错词}\ 共 \textbf{6} 个（已红下划线标出）\qquad\textbf{你点中}\ \textbf{6} 个：ontogenetic, husbands, drinkable, propositions, right, needy（均正确）\\[2pt]\textbf{本题得分：}\ {\color{cAccent}\bfseries 6 / 6}\quad{\footnotesize\color{gray}（用时 01:29，全部点中）}
+\end{qblock}
+
+% ---------------- Q12 ----------------
+\begin{qblock}{Q12\quad WFD \#1929}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 8 / 9}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Several major companies and organizations are supporting this project.
+\end{promptbox}
+\zh{有几家大型企业和机构正在支持这个项目。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Several} \womit{major} \lhit{companies and organizations are supporting this project}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 8 / 9}\quad{\footnotesize\color{gray}（用时 01:11；命中 Several、companies and organizations are supporting this project，仅漏写 major）}
+\end{qblock}
+
+% ---------------- Q13 ----------------
+\begin{qblock}{Q13\quad WFD \#1926\ \ WFD}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 9 / 11}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Graduates have to fight for jobs in the highly competitive market.
+\end{promptbox}
+\zh{毕业生们必须在竞争激烈的市场中争抢工作岗位。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Graduates} \wbad{Graduate} \lhit{have} \wbad{need} \lhit{to fight for the} \womit{highly competitive} \wbad{their job} \lhit{jobs in} \wbad{at the competive} \lhit{market}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 9 / 11}\quad{\footnotesize\color{gray}（用时 01:55；漏写 highly、competitive，多写 Graduate、need、their job、at the competive）}
+\end{qblock}
+
+% ---------------- Q14 ----------------
+\begin{qblock}{Q14\quad WFD \#1856\ \ WFD}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 2 / 11}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Some of the farmland has been devastated by floods and droughts.
+\end{promptbox}
+\zh{部分农田已被洪水和干旱摧毁。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Some} \womit{of} \wbad{farms farm farmers had have to flought for} \lhit{the} \womit{farmland has been devastated by floods and droughts} \wbad{their drops drop}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 2 / 11}\quad{\footnotesize\color{gray}（用时 01:25；命中 Some、the，漏写 of、farmland has been devastated by floods and droughts，多写 farms farm farmers had have to flought for、their drops drop）}
+\end{qblock}
+
+% ---------------- Q15 ----------------
+\begin{qblock}{Q15\quad WFD \#1831\ \ WFD}{听写句子 · 评分 \textcolor{cAccent}{\bfseries 7 / 12}}
+\ptesub{正确句子 Sentence}
+\begin{promptbox}
+Over the years the university has acquired an international reputation for excellence.
+\end{promptbox}
+\zh{多年来，这所大学赢得了卓越的国际声誉。}
+\ptesub{你的作答（逐词批改）\quad{\normalfont\wfdlegend}}
+\begin{youbox}
+\lhit{Over the} \wbad{year} \lhit{years the university} \womit{has acquired an international} \wbad{universities need global reputations} \lhit{reputation for} \womit{excellence} \wbad{attract attracting more the their assets asset}
+\end{youbox}
+\smallskip
+\textbf{本题得分：}\ {\color{cAccent}\bfseries 7 / 12}\quad{\footnotesize\color{gray}（用时 02:53；命中 Over the years the university、reputation for，漏写 has acquired an international、excellence，多写 year、universities need global reputations、attract attracting more the their assets asset）}
+\end{qblock}
+
+\end{document}

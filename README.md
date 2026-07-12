@@ -1,8 +1,22 @@
 # PTE Core 备考素材整理 · 模考 4B / PTE Core Prep Materials · Mock 4B
 
-本仓库把 PTE **学术类**模考（**PTE Core 模考 4B**）的整页长截图，按题**逐一**裁剪成单独图片（每张都**带答案/评分**），方便刷题复习。
+本仓库把 PTE **学术类**模考（**PTE Core 模考 4B**）的整页长截图，按题**逐一**裁剪成单独图片（每张都**带答案/评分**），并在此基础上把每道题**逐题誊录、重新排版**成干净可打印的 **错题与详解 · 整理卷 PDF**。
 
-This repo slices the full-page PTE **Academic** mock-exam screenshots (**PTE Core Mock 4B**) into **one image per question** (each **includes the answer / feedback**), for exam-prep review.
+This repo slices the full-page PTE **Academic** mock-exam screenshots (**PTE Core Mock 4B**) into **one image per question** (each **includes the answer / feedback**), and then **manually transcribes & re-typesets** every question into clean, printable **"错题与详解 · 整理卷" (mistakes & explanations) PDFs**.
+
+> ## 📕 最终成品 · 整理卷 PDF / Final deliverable — the typeset booklets
+> 在 **[`整理卷/`](整理卷/)** 根目录，共 5 个 PDF（[`build/`](build/) 是 LaTeX 排版源码，[`交接文档/`](交接文档/) 是制作流程）：
+> In **[`整理卷/`](整理卷/)** — five PDFs (LaTeX sources in [`build/`](build/), method docs in [`交接文档/`](交接文档/)):
+>
+> | 文件 / File | 内容 / Content | 页数 |
+> |---|---|---|
+> | **`PTE模考4B_总整理卷.pdf`** ⭐ | 合订本：封面 + 目录 + 听·说·读·写全部 65 题 / the full book | 44 |
+> | `PTE模考4B_听力_整理卷.pdf` | 听力 Listening 15 题 | 11 |
+> | `PTE模考4B_阅读_整理卷.pdf` | 阅读 Reading 16 题 | 13 |
+> | `PTE模考4B_口语_整理卷.pdf` | 口语 Speaking 30 题（含 DI 配图、AI 逐词配色）| 15 |
+> | `PTE模考4B_写作_整理卷.pdf` | 写作 Writing 4 题 | 7 |
+>
+> 每题**忠于原图**逐字誊录：题干/原文/录音原文、范文/正确答案、你的作答、逐项评分、**彩色批改**（红=改/蓝=删/紫=插/橙=补）、口语 **AI 语音识别逐词配色**（优绿/良橙/差红），并为每题加**中文翻译**。逐题渲染后与原截图并排比对核校。/ Every question is transcribed **faithfully** from the screenshot — passage/transcript, model answer, your response, per-dimension scores, **color-coded corrections**, speaking **word-level AI-recognition colors**, plus a **Chinese translation** — then each rendered page was diffed against its source screenshot.
 
 > **本次范围 / Scope of this round：** 这是**完整一套模考**（Listening + Reading + Speaking + Writing 全部题目），**每一道题都裁剪了**（口语是**全题型**：RA/RS/DI/RTS/ASQ 都裁，不再只留 DI；写作 SWT/WE 也全部裁）。共 **65 道主题图**，另加 **29 张「AI 评分详情」弹窗图**（`xxb`），合计 **94 张**。
 > This round covers a **complete** mock exam — **every question** in Listening, Reading, Speaking, and Writing was cropped (Speaking is **all types**: RA/RS/DI/RTS/ASQ, no longer DI-only; Writing SWT/WE is fully included). **65 main crops** plus **29 "AI-scoring detail" popup crops** (`xxb`) = **94 images**.

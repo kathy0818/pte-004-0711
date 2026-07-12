@@ -1,0 +1,711 @@
+% PTE Core 模考 4B —— 口语 错题与详解·整理卷  版本 000（自包含）
+% 编译: xelatex 本文件.tex   （需 Noto CJK + TeX Gyre Heros 字体）
+% 本版本含图片，依赖同目录的 img/ 子目录。
+\documentclass[11pt]{article}
+
+% --------- 样式（原 ptestyle.sty，已内联）---------
+% ============================================================
+%  ptestyle.sty  —  PTE 模考错题整理卷 共享样式
+%  编译引擎: XeLaTeX  (中英混排, 需要 Noto CJK 字体)
+% ============================================================
+
+\usepackage[a4paper,margin=2cm,headsep=4mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}        % \sout 删除线
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{pifont}                % \ding{51}=✓ \ding{55}=✗（阅读对错标注）
+\usepackage{needspace}
+\usepackage{tikz}
+
+% ---------- 字体 ----------
+\setmainfont{TeX Gyre Heros}            % 拉丁: Helvetica 风格(纤细清晰)
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\newfontfamily\cjkserif{Noto Serif CJK SC}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------- 配色 ----------
+\definecolor{cWrong}{HTML}{D32F2F}     % 红  = 修改 / 错误
+\definecolor{cFix}{HTML}{1B7F3B}       % 绿  = 正确建议
+\definecolor{cDelete}{HTML}{1565C0}    % 蓝  = 删除
+\definecolor{cInsert}{HTML}{7B1FA2}    % 紫  = 插入
+\definecolor{cPartial}{HTML}{E07B00}   % 橙  = 部分得分
+\definecolor{cNote}{HTML}{0277BD}      % 蓝  = 注解
+\definecolor{cAccent}{HTML}{16A085}    % 主题青绿(平台主色)
+\definecolor{cWrongBg}{HTML}{FBE0E0}
+\definecolor{cDelBg}{HTML}{DCE8FB}
+\definecolor{cInsBg}{HTML}{EEE0F5}
+\definecolor{cHead}{HTML}{20303A}
+\definecolor{cGrayBox}{HTML}{F4F6F7}
+\definecolor{cModelBg}{HTML}{EAF7EF}
+\definecolor{cYouBg}{HTML}{FFF7F5}
+\definecolor{cNoteBg}{HTML}{EAF3FA}
+\definecolor{cRule}{HTML}{D7DEE2}
+
+% ---------- 行内批改宏 (复刻平台标注) ----------
+% \fix{原词}{正确}  红色删除线 + 绿色上标改正  (修改/拼写/空格)
+\newcommand{\fix}[2]{%
+  \colorbox{cWrongBg}{\textcolor{cWrong}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cFix}{\footnotesize #2}}}
+% \del{原词}  蓝色删除线  (应删除)
+\newcommand{\del}[1]{%
+  \colorbox{cDelBg}{\textcolor{cDelete}{\sout{#1}}}%
+  \,\textsuperscript{\textcolor{cDelete}{\footnotesize 删}}}
+% \ins{词}  紫色下划线  (应插入)
+\newcommand{\ins}[1]{%
+  \textsuperscript{\textcolor{cInsert}{\footnotesize $\wedge$}}%
+  \colorbox{cInsBg}{\textcolor{cInsert}{#1}}}
+% \miss{词}  灰色删除线  (口语漏读 / 未作答)
+\newcommand{\miss}[1]{\textcolor{gray}{\sout{#1}}}
+% \add{原词}{改正}  橙色波浪线 + "补"标签  (平台漏标、本卷补标的错误)
+\definecolor{cAdd}{HTML}{E65100}
+\newcommand{\add}[2]{%
+  \textcolor{cAdd}{\uwave{#1}}%
+  \,\textsuperscript{\textcolor{cAdd}{\footnotesize 补：#2}}}
+% 高亮(口语发音): 好/中/差
+\newcommand{\spk}[2]{\textcolor{#1}{#2}}
+
+% ---------- 评分单元格着色 ----------
+\newcommand{\sfull}[1]{\textcolor{cFix}{\bfseries #1}}     % 满分
+\newcommand{\spart}[1]{\textcolor{cPartial}{\bfseries #1}} % 部分
+\newcommand{\szero}[1]{\textcolor{cWrong}{\bfseries #1}}   % 零/低分
+
+% ---------- 分数小标签 ----------
+\newtcbox{\chip}[1][cAccent]{on line, boxsep=2pt, left=4pt, right=4pt, top=1pt,
+  bottom=1pt, arc=3pt, colback=#1, colframe=#1, coltext=white, nobeforeafter,
+  fontupper=\bfseries\footnotesize}
+
+% ---------- 题块小标题 ----------
+\newcommand{\ptesub}[1]{%
+  \par\needspace{2\baselineskip}\smallskip
+  {\color{cAccent}\rule[-0.2ex]{3pt}{1.05em}}\hspace{6pt}%
+  {\bfseries\color{cHead}#1}\par\nopagebreak\smallskip}
+
+% ---------- 题块外框 ----------
+% \begin{qblock}{标号·题型}{右上信息(得分/用时)} ... \end{qblock}
+\newtcolorbox{qblock}[2]{
+  breakable, enhanced, arc=2.5pt,
+  colback=white, colframe=cRule, boxrule=0.6pt,
+  left=11pt, right=11pt, top=8pt, bottom=10pt,
+  toptitle=3pt, bottomtitle=3pt, lefttitle=11pt, righttitle=11pt,
+  colbacktitle=cHead, coltitle=white, fonttitle=\bfseries,
+  title={#1\hfill\normalfont\bfseries\small #2}}
+
+% ---------- 文本块: 题干 / 范文 / 你的作答 / 建议 ----------
+\newtcolorbox{promptbox}{enhanced, breakable, colback=cGrayBox, colframe=cGrayBox,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{modelbox}{enhanced, breakable, colback=cModelBg, colframe=cModelBg,
+  borderline west={3pt}{0pt}{cFix}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{youbox}{enhanced, breakable, colback=cYouBg, colframe=cYouBg,
+  borderline west={3pt}{0pt}{cWrong}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+\newtcolorbox{notebox}{enhanced, breakable, colback=cNoteBg, colframe=cNoteBg,
+  borderline west={3pt}{0pt}{cNote}, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt, boxrule=0pt}
+
+% ---------- 评分表 ----------
+% 用法见正文; 这里给表头宏
+\newcommand{\scorehead}{%
+  \rowcolors{2}{cGrayBox}{white}
+  \arrayrulecolor{cRule}}
+
+% ---------- 章节大标题 ----------
+\newcommand{\ptesection}[3]{% #1=中文名 #2=英文名 #3=该项分数
+  \addcontentsline{toc}{section}{#1}%
+  \needspace{6\baselineskip}
+  \begin{tcolorbox}[enhanced, colback=cAccent, colframe=cAccent, sharp corners,
+     left=14pt, right=14pt, top=10pt, bottom=10pt, boxrule=0pt]
+    {\fontsize{20}{24}\selectfont\bfseries\color{white} #1\ \ }%
+    {\large\color{white!85} #2}\hfill
+    {\large\color{white}本项得分\ \ }{\fontsize{22}{24}\selectfont\bfseries\color{white} #3}%
+    \ {\color{white!85}/ 90}
+  \end{tcolorbox}}
+
+% ---------- 题型小节分隔 (口语 RA/RS/DI/RTS/ASQ 等) ----------
+\newcommand{\ptetask}[2]{%
+  \addcontentsline{toc}{subsection}{#1\ #2}%
+  \needspace{4\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced, colback=cHead, colframe=cHead, sharp corners,
+     left=12pt, right=12pt, top=5pt, bottom=5pt, boxrule=0pt]
+    {\large\bfseries\color{white} #1}\ \ {\color{white!80} #2}
+  \end{tcolorbox}\smallskip}
+
+% ---------- 口语 AI 语音识别着色 (复刻平台: 优/良/差 + 停顿) ----------
+\definecolor{cSpkGood}{HTML}{2E9E5B}   % 优 绿
+\definecolor{cSpkOk}{HTML}{C77F00}     % 良 黄/琥珀
+\definecolor{cSpkBad}{HTML}{E0352B}    % 差 红
+\newcommand{\sg}[1]{\textcolor{cSpkGood}{#1}}   % 优
+\newcommand{\sy}[1]{\textcolor{cSpkOk}{#1}}     % 良
+\newcommand{\sr}[1]{\textcolor{cSpkBad}{#1}}    % 差
+\newcommand{\smiss}[1]{\textcolor{cSpkBad}{\sout{#1}}}  % 漏读 (红删除线)
+\newcommand{\pse}{{\color{gray}\,/\,}}          % 停顿
+\newcommand{\asrlegend}{{\footnotesize\color{gray}AI 语音识别\quad
+  {\color{cSpkGood}\textbullet}\,优\ \ {\color{cSpkOk}\textbullet}\,良\ \
+  {\color{cSpkBad}\textbullet}\,差\ \ {\color{gray}/}\,停顿\ \
+  {\color{cSpkBad}\sout{词}}\,漏读}}
+\newtcolorbox{asrbox}{enhanced, breakable, colback=white, colframe=cRule,
+  boxrule=0.6pt, arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt}
+
+% ---------- 中文翻译行 ----------
+\newcommand{\zh}[1]{{\footnotesize\textcolor{cNote}{\textbf{译}}\ \textcolor{gray}{#1}}}
+
+% ---------- 阅读填空 / 选择 对错标注 ----------
+\newcommand{\rok}[1]{{\color{cFix}\ding{51}\,#1}}                 % 选对(绿勾 + 词)
+\newcommand{\rno}[2]{{\color{cWrong}\ding{55}\,\sout{#1}}\,{\footnotesize\color{cFix}(答案:\,#2)}}  % 选错: 你的(红删) + (答案:正确)
+\newcommand{\rblank}[1]{{\color{cFix}\underline{\,#1\,}}}         % 直接给空的正确答案(无你的作答时)
+
+% ---------- 听力专用 ----------
+\newcommand{\hiw}[2]{{\color{cWrong}\uline{#1}}\,{\footnotesize\color{cFix}(听:#2)}} % HIW: 屏幕错词(红下划线)+ 实际读音
+\newcommand{\lhit}[1]{{\color{cFix}#1}}                           % WFD: 命中的词(绿)
+\newcommand{\lmiss}[1]{{\color{cWrong}\sout{#1}}}                 % WFD: 多余/错误的词(红删, 1B 配色)
+% ---- WFD 逐词批改 · 本套 2B 平台配色（与 1B 相反）：绿=命中 / 红括号=漏写 / 灰删除线=多写或听错 ----
+% 说明: 2B 平台把"漏写"标红(加括号)、"多写/听错"标灰删除线; 本卷忠于原图按此复刻。
+\newcommand{\womit}[1]{{\color{cWrong}(#1)}}                      % WFD: 漏写(正确答案有、你没写)——红色括号
+\newcommand{\wbad}[1]{{\color{gray}\sout{#1}}}                    % WFD: 多写/听错(你写了但错)——灰删除线
+\newcommand{\wfdlegend}{{\footnotesize\color{gray}WFD 配色：\
+  {\color{cFix}命中}\ \ {\color{cWrong}(漏写)}\ \ {\color{gray}\sout{多写/听错}}}}
+
+% ---------- 颜色图例 ----------
+\newcommand{\ptelegend}{%
+  \begin{tcolorbox}[enhanced, colback=cGrayBox, colframe=cRule, boxrule=0.5pt,
+    arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt]
+  {\bfseries\color{cHead}颜色说明\quad}
+  \fix{改}{正}~修改/拼写\quad
+  \del{删}~应删除\quad
+  \ins{插}~应插入\quad
+  \add{补}{改正}~平台漏标(本卷补标)\quad
+  {\color{cFix}\rule{1em}{0.6em}}~范文/正确\quad
+  {\color{cNote}\rule{1em}{0.6em}}~AI 建议
+  \end{tcolorbox}}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{cHead}\bfseries PTE Core 模考 4B}
+\fancyhead[R]{\footnotesize\color{gray} 错题与详解整理卷}
+\fancyfoot[C]{\footnotesize\color{gray}\thepage}
+
+\begin{document}
+
+% --------- 封面（原 cover.tex）---------
+% ---------- 封面 / 成绩总览 ----------
+\definecolor{mListen}{HTML}{1F3A5F}
+\definecolor{mRead}{HTML}{C2D70B}
+\definecolor{mSpeak}{HTML}{4D4D4D}
+\definecolor{mWrite}{HTML}{A01B7D}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{1.4cm}
+
+{\fontsize{30}{36}\selectfont\bfseries\color{cHead} PTE Core 模考 4B}\\[4mm]
+{\fontsize{17}{20}\selectfont\color{cAccent}\bfseries 错题与详解 · 整理卷}\\[3mm]
+{\color{gray} APEUni / 猩际 PTE 模考　·　提交时间 2026-07-11 20:54}\\[1.2cm]
+
+% ---- 总分 ----
+\begin{tcolorbox}[width=0.62\textwidth, halign=center, enhanced,
+  colback=cAccent, colframe=cAccent, arc=6pt, boxrule=0pt, top=10pt, bottom=10pt]
+  {\color{white}\large 总分 Overall}\\[2pt]
+  {\fontsize{46}{50}\selectfont\bfseries\color{white} 55}
+\end{tcolorbox}
+
+\vspace{1.0cm}
+
+% ---- 四项分数条形图 ----
+\begin{tcolorbox}[width=0.84\textwidth, enhanced, colback=white, colframe=cRule,
+  boxrule=0.8pt, arc=4pt, left=18pt, right=18pt, top=14pt, bottom=14pt]
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.7}
+\sffamily
+\begin{tabular}{@{}r@{\hskip 8pt}l@{\hskip 10pt}l@{}}
+ \bfseries Listening 听力 & {\color{mListen}\rule{6.11cm}{0.42cm}} & {\bfseries\large 55}\\
+ \bfseries Reading 阅读   & {\color{mRead}\rule{5.33cm}{0.42cm}}   & {\bfseries\large 48}\\
+ \bfseries Speaking 口语  & {\color{mSpeak}\rule{4.89cm}{0.42cm}}  & {\bfseries\large 44}\\
+ \bfseries Writing 写作   & {\color{mWrite}\rule{8.11cm}{0.42cm}}  & {\bfseries\large 73}\\
+\end{tabular}\\[2mm]
+{\footnotesize\color{gray} 满分 90　|　刻度: 条长 = 得分 / 90}
+\end{tcolorbox}
+
+\vfill
+\begin{flushleft}\small\color{gray}
+\textbf{说明:}本卷由本次模考的题目与"详解"截图逐题誊写、重新排版而成,完整保留每道题的
+\emph{题干 / 原文、范文、你的作答、逐项评分、彩色批改与 AI 中文建议}。\\
+所有错误按平台标注用颜色标出(见下方图例)。原始"详解"PDF 不可复制、仅截图,本卷内容均为人工对照誊录,若与原图有出入以原图为准。
+\end{flushleft}
+\vspace{4mm}
+\ptelegend
+\end{titlepage}
+
+% --------- 口语正文（原 sec_speaking_body.tex）---------
+% ===================== 口语 Speaking =====================
+\ptesection{口语}{Speaking · 5 题型}{44}
+
+\vspace{1mm}
+{\small\color{gray} 本部分共 \textbf{30 题}：\textbf{RA 朗读}Q1--7、\textbf{RS 复述句子}Q8--18、\textbf{DI 描述图}Q19--21、\textbf{RTS 情景应答}Q22--24、\textbf{ASQ 简短回答}Q25--30。每题保留\textbf{正确文本／范文}、\textbf{你的作答（AI 语音识别逐词配色）}与平台\textbf{逐项评分}，并附\textbf{中文翻译}。平台「AI 语音识别」按发音质量\textbf{逐词上色}，本卷逐词复刻。RA／RS 的上色对象是\textbf{原文／原句}；DI／RTS 的上色对象是\textbf{你说出的话（语音识别原文，含口误照原样保留）}；RS 额外用\textbf{红色删除线}标记漏读/未读出的词。
+本套口语总分 \textbf{44 / 90}。}
+
+\vspace{1mm}
+{\small\color{gray}\textbf{配色图例：}\asrlegend}
+\vspace{2mm}
+\ptetask{朗读}{Read Aloud · RA　Q1--7}
+% -------- Q01 --------
+\begin{qblock}{Q1\quad RA \#771\ \ Venture Capitals}{朗读 · 总分 \textcolor{cAccent}{\bfseries 25}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Venture capitals and public funding authorities need to carefully consider the incentive issues of entrepreneurs when providing support. In allocating resources to potentially competing innovators, there is a trade-off between the risk of innovation failure and rent dissipation: diverse investment lowers the risk of having no successful innovation but also reduces the expected profit from the post-innovation market.
+\end{promptbox}
+\zh{风险投资机构和公共资助机构在提供支持时，需要认真考虑创业者的激励问题。在向可能相互竞争的创新者分配资源时，存在创新失败风险与租金耗散之间的权衡：分散投资降低了完全没有成功创新的风险，但也降低了创新后市场的预期利润。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sr{Venture} \sg{capitals} \sg{and} \sg{public} \sg{funding} \pse \sg{authorities} \sg{need} \sy{to} \sr{carefully} \sr{consider} \sg{the} \sr{incentive} \sg{issues} \sg{of} \sr{entrepreneurs} \sg{when} \sr{providing} \sy{support} \sg{In} \sr{allocating} \sg{resources} \sg{to} \sg{potentially} \sr{competing} \sr{innovators} \pse \sg{there} \sg{is} \sg{a} \sg{trade} \sg{off} \sg{between} \sg{the} \sg{risk} \sg{of} \sr{innovation} \sr{failure} \sg{and} \sy{rent} \sg{dissipation} \pse \sr{diverse} \sr{investment} \pse \sg{lowers} \sg{the} \sy{risk} \sg{of} \sg{having} \sg{no} \sr{successful} \sr{innovation} \pse \sg{but} \sg{also} \sg{reduces} \sg{the} \sr{expected} \sr{profit} \sy{from} \sg{the} \sg{post} \pse \sr{innovation} \sg{market}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{28/90} \quad\textperiodcentered\quad 流利度 \spart{22/90}}\quad{\footnotesize\color{gray}（用时 01:16）}
+\end{qblock}
+
+% -------- Q02 --------
+\begin{qblock}{Q2\quad RA \#761\ \ Films}{朗读 · 总分 \textcolor{cAccent}{\bfseries 40}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Films can be compelling when used well. They have the power to change people's perspectives and outlook on life. When we consider it in education, it has become one of the ideal teaching methods for various reasons. It helps to motivate learners to be more productive and look on a positive side of life.
+\end{promptbox}
+\zh{电影用得好时可以很有感染力。它们有力量改变人们的观念和对生活的看法。当我们把它放到教育中考虑时，出于种种原因，它已经成为理想的教学方法之一。它有助于激励学习者更加高效，并以积极的一面看待生活。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sy{Films} \sg{can} \sg{be} \sy{compelling} \sg{when} \sg{used} \sg{well} \sg{They} \sg{have} \sg{the} \sg{power} \sg{to} \sg{change} \sg{people} \sy{s} \sy{perspectives} \sg{and} \sg{outlook} \sg{on} \sg{life} \sg{When} \sg{we} \sg{consider} \sg{it} \sg{in} \sg{education} \pse \sg{it} \sg{has} \sg{become} \sg{one} \sg{of} \sg{the} \sg{ideal} \sg{teaching} \sy{methods} \sy{for} \sy{various} \sg{reasons} \sg{It} \sg{helps} \sg{to} \sy{motivate} \sy{learners} \sg{to} \sg{be} \sg{more} \sg{productive} \sg{and} \sg{look} \sg{on} \sg{a} \sg{positive} \sg{side} \sg{of} \sg{life}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{42/90} \quad\textperiodcentered\quad 流利度 \spart{37/90}}\quad{\footnotesize\color{gray}（录音 0:29 · 用时 01:06）}
+\end{qblock}
+
+% -------- Q03 --------
+\begin{qblock}{Q3\quad RA \#758\ \ Biodiversity Decline}{朗读 · 总分 \textcolor{cAccent}{\bfseries 35}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Climate change and biodiversity decline are major challenges of our time. Both are predominantly caused by human activities, with profound consequences for people and the ecosystems on which we depend. Some actions we can undertake are beneficial in both areas, helping to mitigate and adapt to climate change as well as conserve and restore biodiversity.
+\end{promptbox}
+\zh{气候变化和生物多样性衰退是我们这个时代的重大挑战。两者主要都是由人类活动造成的，给人类以及我们所依赖的生态系统带来深远影响。我们可以采取的一些行动在这两个方面都有益处，既有助于减缓和适应气候变化，也有助于保护和恢复生物多样性。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{Climate} \sg{change} \sg{and} \sg{biodiversity} \sg{decline} \sg{are} \sg{major} \sy{challenges} \sg{of} \sg{our} \sg{time} \sg{Both} \sg{are} \sy{predominantly} \sy{caused} \sy{by} \sg{human} \sy{activities} \pse \sg{with} \sg{profound} \sy{consequences} \sg{for} \sg{people} \sg{and} \sg{the} \sy{ecosystems} \sg{on} \sg{which} \sg{we} \sy{depend} \sg{Some} \sy{actions} \sg{we} \sg{can} \sg{undertake} \sg{are} \sg{beneficial} \sg{in} \sg{both} \sg{areas} \pse \sg{helping} \sg{to} \pse \sy{mitigate} \sg{and} \sy{adapt} \sy{to} \pse \sy{climate} \sg{change} \sg{as} \sg{well} \sg{as} \sy{conserve} \sg{and} \sg{restore} \sg{biodiversity}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{39/90} \quad\textperiodcentered\quad 流利度 \spart{32/90}}\quad{\footnotesize\color{gray}（用时 01:16）}
+\end{qblock}
+
+% -------- Q04 --------
+\begin{qblock}{Q4\quad RA \#738\ \ Alien Life}{朗读 · 总分 \textcolor{cAccent}{\bfseries 19}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+No planet will have a complex form of life that popped into existence all on its own. Whatever life is like on an alien planet, it must have begun simply. But if life is to achieve any kind of complexity, the only way that complexity can accumulate is if favorable changes and innovations are retained and unfavorable ones are lost.
+\end{promptbox}
+\zh{没有哪颗行星会凭空自行产生出复杂的生命形态。无论外星行星上的生命是什么样子，它最初必定是简单的。但如果生命要达到任何程度的复杂性，复杂性得以积累的唯一途径，就是有利的变化与创新被保留下来，而不利的则被淘汰。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{No} \sg{planet} \sg{will} \sg{have} \sg{a} \sr{complex} \sg{form} \sg{of} \sg{life} \sg{that} \sr{popped} \sg{into} \sr{existence} \pse \sy{all} \sg{on} \sy{its} \sg{own} \sr{Whatever} \sg{life} \sg{is} \sg{like} \sg{on} \sg{an} \sg{an} \sy{alien} \sg{planet} \pse \sg{it} \sg{must} \sg{have} \sg{begun} \sg{simply} \sg{But} \sy{if} \sg{life} \sg{is} \sg{to} \sg{achieve} \pse \sg{any} \sg{kind} \sg{of} \sr{complexity} \pse \sg{the} \sg{only} \sg{way} \sy{that} \sr{complexity} \sg{can} \sr{accumulate} \sg{is} \sy{if} \sg{favorable} \sr{changes} \sg{and} \sr{innovations} \sg{are} \pse \sr{retained} \sg{and} \sg{unfavorable} \sr{ones} \sg{are} \sy{lost}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{24/90} \quad\textperiodcentered\quad 流利度 \szero{14/90}}\quad{\footnotesize\color{gray}（用时 01:11）}
+\end{qblock}
+
+% -------- Q05 --------
+\begin{qblock}{Q5\quad RA \#722\ \ Hydrogen Technology}{朗读 · 总分 \textcolor{cAccent}{\bfseries 31}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Hydrogen will play several roles in our future. For transport, we now see several manufacturers launching cars powered by electricity produced in a hydrogen fuel cell, and this will happen even more in the near future. Fuel cell buses are also an attractive solution for public transport. Also engineers are now even starting to consider using fuel cells and hydrogen to power trains.
+\end{promptbox}
+\zh{氢能将在我们的未来中扮演多种角色。在交通运输方面，我们如今已看到多家制造商推出由氢燃料电池所产电力驱动的汽车，而且这种情况在不久的将来会更加普遍。燃料电池公交车也是公共交通颇具吸引力的一种解决方案。此外，工程师们如今甚至开始考虑使用燃料电池和氢来驱动火车。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{Hydrogen} \sg{will} \sg{play} \sy{several} \sy{roles} \sg{in} \sg{our} \sg{future} \sg{For} \sg{transport} \sg{we} \sy{now} \sg{see} \sy{several} \sg{manufacturers} \sg{launching} \sg{cars} \sg{powered} \sg{by} \sg{electricity} \sy{produced} \sg{in} \sr{a} \sy{hydrogen} \sg{fuel} \sg{cell} \pse \sg{and} \sg{this} \sg{will} \sg{happen} \sg{even} \sg{more} \sg{in} \pse \sy{the} \sy{near} \pse \sy{future} \sy{Fuel} \sy{cell} \sg{buses} \sg{are} \sg{also} \sg{an} \sg{attractive} \sy{solution} \sg{for} \sg{public} \sy{transport} \sg{Also} \sr{engineers} \sg{are} \pse \sg{now} \sg{even} \sg{starting} \sg{to} \sy{consider} \sg{using} \sg{fuel} \sg{cells} \sg{and} \sg{hydrogen} \sy{to} \sg{power} \sy{trains}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{34/90} \quad\textperiodcentered\quad 流利度 \spart{28/90}}\quad{\footnotesize\color{gray}（用时 01:11）}
+\end{qblock}
+
+% -------- Q06 --------
+\begin{qblock}{Q6\quad RA \#717\ \ Train Noise}{朗读 · 总分 \textcolor{cAccent}{\bfseries 14}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+There are other components, aside from the wheels and rails, that add to the noise a train makes when it passes. Older trains had their air conditioning units underneath the carriage, but modern trains have been lowered to allow people with less mobility to enter the carriage more easily. As a result, air conditioning units are now on top of the carriage, where they add to the train noise.
+\end{promptbox}
+\zh{除了车轮和铁轨之外，还有其他部件会增加列车经过时发出的噪音。老式列车把空调机组安装在车厢下方，而现代列车则被降低了车身高度，以便行动不便的人更容易上车。因此，空调机组如今被安装在车厢顶部，从而也增加了列车的噪音。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{There} \sg{are} \sg{other} \sr{components} \pse \sg{aside} \sg{from} \sg{the} \sg{wheels} \sg{and} \sy{rails} \pse \sg{that} \sg{add} \sg{add} \sy{to} \sg{the} \sg{noise} \pse \sg{a} \sg{train} \sr{makes} \sg{when} \sr{it} \sy{passes} \sg{Older} \sg{trains} \sg{had} \sg{their} \pse \sg{air} \sr{conditioning} \sg{units} \sr{underneath} \sg{the} \sg{carriage} \pse \sg{but} \sg{modern} \sg{trains} \sg{have} \pse \sg{been} \pse \sy{lowered} \sg{to} \sg{allow} \sg{people} \sg{with} \sy{less} \sr{mobility} \pse \sy{to} \sy{enter} \sg{the} \sg{carriage} \sg{more} \sg{easily} \sg{As} \sg{a} \sg{result} \pse \sg{air} \sr{conditioning} \sg{units} \sg{are} \sy{now} \pse \sg{on} \sr{top} \sy{of} \sy{the} \sg{carriage} \pse \sg{where} \sr{they} \sg{add} \pse \sg{to} \sg{the} \sg{train} \sg{noise}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \szero{17/90} \quad\textperiodcentered\quad 流利度 \szero{11/90}}\quad{\footnotesize\color{gray}（用时 01:16）}
+\end{qblock}
+
+% -------- Q07 --------
+\begin{qblock}{Q7\quad RA \#711\ \ Lecture Beginning}{朗读 · 总分 \textcolor{cAccent}{\bfseries 31}/90}
+\ptesub{原文 Text（朗读对象）}
+\begin{promptbox}
+Don't miss the beginning of the lecture since it is very often most valuable part, for instance, because it reviews previous lectures or outlines objects and lecture structure. If you easily get distracted by other students, sit near the front.
+\end{promptbox}
+\zh{不要错过讲座的开头，因为它往往是最有价值的部分。比如说，因为开头会回顾之前的讲座，或勾勒出讲座的要点与结构。如果你容易被其他同学分散注意力，就坐在靠前的位置。}
+\ptesub{你的朗读（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{Don't} \sg{miss} \sg{the} \sg{beginning} \sg{of} \sg{the} \sg{lecture} \sg{since} \sg{it} \sg{is} \sg{very} \sg{often} \sg{most} \sg{valuable} \sy{part} \pse \sg{for} \sg{instance} \pse \sg{because} \sg{it} \sg{reviews} \sy{previous} \sy{lectures} \sg{or} \sy{outlines} \sg{objects} \sg{and} \sg{lecture} \sy{structure} \sg{If} \sg{you} \sy{easily} \sg{get} \sy{distracted} \sg{by} \sg{other} \sg{students} \pse \sg{sit} \sg{near} \sg{the} \sy{front}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{5/5} \quad\textperiodcentered\quad 发音 \spart{36/90} \quad\textperiodcentered\quad 流利度 \spart{26/90}}\quad{\footnotesize\color{gray}（用时 01:00）}
+\end{qblock}
+
+\ptetask{复述句子}{Repeat Sentence · RS　Q8--18}
+% -------- Q08 --------
+\begin{qblock}{Q8\quad RS \#1636}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 57}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The students have been asked to comment on their peers' work.
+\end{promptbox}
+\zh{学生们被要求对同伴的作业进行点评。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \sg{students} \smiss{have} \smiss{been} \sg{asked} \smiss{to} \sg{comment} \smiss{on} \sy{their} \smiss{peers} \sg{work}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.3/3} \quad\textperiodcentered\quad 发音 \sfull{75/90} \quad\textperiodcentered\quad 流利度 \spart{59/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:23）}
+\end{qblock}
+
+% -------- Q09 --------
+\begin{qblock}{Q9\quad RS \#1632}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 10}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The unemployment rate has been projected to fall in the future.
+\end{promptbox}
+\zh{预计未来失业率将会下降。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \smiss{unemployment} \smiss{rate} \smiss{has} \smiss{been} \smiss{projected} \smiss{to} \smiss{fall} \smiss{in} \sg{the} \smiss{future}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{0.4/3} \quad\textperiodcentered\quad 发音 \spart{57/90} \quad\textperiodcentered\quad 流利度 \spart{49/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q10 --------
+\begin{qblock}{Q10\quad RS \#1629}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 60}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+He has tried to persuade his children and parents to change their minds.
+\end{promptbox}
+\zh{他一直试图说服他的孩子和父母改变主意。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\smiss{he} \smiss{has} \sg{tried} \sg{to} \sg{persuade} \sg{his} \smiss{children} \sg{and} \smiss{parents} \sg{to} \sg{change} \sg{their} \sg{minds}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.4/3} \quad\textperiodcentered\quad 发音 \sfull{67/90} \quad\textperiodcentered\quad 流利度 \sfull{67/90}}\quad{\footnotesize\color{gray}（录音 0:14，用时 00:24）}
+\end{qblock}
+
+% -------- Q11 --------
+\begin{qblock}{Q11\quad RS \#1623}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 36}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+Services need to be organized more efficiently than they are at present.
+\end{promptbox}
+\zh{各项服务需要比现在组织得更有效率。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sr{services} \smiss{need} \smiss{to} \sg{be} \smiss{organized} \sg{more} \smiss{efficiently} \smiss{than} \sg{they} \smiss{are} \smiss{at} \sg{present}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{1.8/3} \quad\textperiodcentered\quad 发音 \sfull{70/90} \quad\textperiodcentered\quad 流利度 \spart{36/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q12 --------
+\begin{qblock}{Q12\quad RS \#1614}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 25}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The brain requires a constant supply of oxygen to keep it alive.
+\end{promptbox}
+\zh{大脑需要持续不断地供应氧气才能维持存活。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \smiss{brain} \smiss{requires} \smiss{a} \smiss{constant} \smiss{supply} \smiss{of} \sg{oxygen} \sg{to} \smiss{keep} \smiss{it} \sg{alive}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{1.2/3} \quad\textperiodcentered\quad 发音 \sfull{67/90} \quad\textperiodcentered\quad 流利度 \spart{47/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:25）}
+\end{qblock}
+
+% -------- Q13 --------
+\begin{qblock}{Q13\quad RS \#1611}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 39}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+He refused to comment before he had reviewed all the relevant information.
+\end{promptbox}
+\zh{在审阅完所有相关信息之前，他拒绝发表评论。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sr{he} \sr{refused} \smiss{to} \sr{comment} \smiss{before} \sr{he} \smiss{had} \smiss{reviewed} \sg{all} \sr{the} \smiss{relevant} \smiss{information}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.1/3} \quad\textperiodcentered\quad 发音 \sfull{64/90} \quad\textperiodcentered\quad 流利度 \spart{38/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q14 --------
+\begin{qblock}{Q14\quad RS \#1591}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 51}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+This school has provided its teachers with ten more days of sick leave.
+\end{promptbox}
+\zh{这所学校为其教师额外提供了十天的病假。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\smiss{this} \sg{school} \sg{has} \sg{provided} \smiss{its} \sg{teachers} \smiss{with} \sg{ten} \sy{more} \sg{days} \smiss{of} \smiss{sick} \sg{leave}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.3/3} \quad\textperiodcentered\quad 发音 \sfull{68/90} \quad\textperiodcentered\quad 流利度 \spart{50/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:25）}
+\end{qblock}
+
+% -------- Q15 --------
+\begin{qblock}{Q15\quad RS \#1545}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 45}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+He failed to satisfy all the requirements for entry to the college.
+\end{promptbox}
+\zh{他未能满足入读该学院的所有条件。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{he} \smiss{failed} \smiss{to} \sg{satisfy} \smiss{all} \sg{the} \smiss{requirements} \smiss{for} \sy{entry} \sg{to} \sy{the} \smiss{college}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{1.9/3} \quad\textperiodcentered\quad 发音 \sfull{71/90} \quad\textperiodcentered\quad 流利度 \spart{59/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:24）}
+\end{qblock}
+
+% -------- Q16 --------
+\begin{qblock}{Q16\quad RS \#1541}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 62}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+The company's new product has attracted a lot of public attention.
+\end{promptbox}
+\zh{该公司的新产品吸引了大量公众关注。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \sr{company's} \sg{new} \sg{product} \sy{has} \sg{attracted} \smiss{a} \smiss{lot} \smiss{of} \sg{public} \sg{attention}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.6/3} \quad\textperiodcentered\quad 发音 \sfull{74/90} \quad\textperiodcentered\quad 流利度 \spart{54/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:23）}
+\end{qblock}
+
+% -------- Q17 --------
+\begin{qblock}{Q17\quad RS \#1523}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 43}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+We were all disappointed to learn that the picnic had been cancelled.
+\end{promptbox}
+\zh{得知野餐被取消，我们都很失望。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{we} \sg{were} \sg{all} \sr{disappointed} \smiss{to} \smiss{learn} \smiss{that} \sg{the} \smiss{picnic} \smiss{had} \smiss{been} \sg{cancelled}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2/3} \quad\textperiodcentered\quad 发音 \sfull{73/90} \quad\textperiodcentered\quad 流利度 \spart{43/90}}\quad{\footnotesize\color{gray}（录音 0:15，用时 00:23）}
+\end{qblock}
+
+% -------- Q18 --------
+\begin{qblock}{Q18\quad RS \#1520}{复述句子 · 总分 \textcolor{cAccent}{\bfseries 66}/90}
+\ptesub{原句 Sentence（复述对象）}
+\begin{promptbox}
+Over time, you will get a far better understanding of the job.
+\end{promptbox}
+\zh{随着时间推移，你会对这份工作有更透彻的理解。}
+\ptesub{你的复述（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{over} \sg{time} \sg{you} \sg{will} \sg{get} \sg{a} \sg{far} \smiss{better} \sg{understanding} \smiss{of} \smiss{the} \sg{job}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{2.6/3} \quad\textperiodcentered\quad 发音 \sfull{71/90} \quad\textperiodcentered\quad 流利度 \sfull{63/90}}\quad{\footnotesize\color{gray}（录音 0:14，用时 00:23）}
+\end{qblock}
+
+\ptetask{描述图}{Describe Image · DI　Q19--21（含配图）}
+% -------- Q19 --------
+\begin{qblock}{Q19\quad DI \#687\ \ Death Rates}{描述图 · 总分 \textcolor{cAccent}{\bfseries 60}/90}
+\ptesub{配图 Image}
+\begin{center}\includegraphics[width=0.85\linewidth]{img/di_death_rates.png}\end{center}
+\ptesub{范文 Model Answer}
+\begin{modelbox}
+The following graph gives information about deaths and death rates. In nineteen forty-one, the value of deaths is around sixty thousand. And that of the death rate is around seven. The highest number of deaths is one hundred and eighty thousand, which is in twenty eleven. Finally, the second highest death rate is around eight point five, in nineteen seventy-one. In conclusion, death increases.
+\end{modelbox}
+\zh{下图给出的是死亡人数与死亡率的信息。1941 年，死亡人数约为 6 万，而死亡率约为 7。死亡人数的最高值为 18 万，出现在 2011 年。最后，第二高的死亡率约为 8.5，出现在 1971 年。总之，死亡人数呈上升趋势。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{okay} \sg{this} \sy{graph} \sg{gives} \sg{informations} \sy{about} \sy{this} \sy{and} \sy{this} \sy{rate} \sy{from} \sg{nineteen} \sg{forty} \sg{one} \sy{to} \sg{the} \sy{two} \sg{thousand} \sy{and} \sg{eleven} \sg{we} \sg{can} \sg{see} \sg{the} \sy{lowest} \sg{one} \sg{is} \sr{a} \sg{ins} \sg{a} \sg{nineteen} \sg{fifty} \sg{one} \sg{which} \sg{is} \sy{eight} \sg{percentage} \sg{and} \sg{we} \sg{can} \sg{see} \sg{the} \sg{highest} \sg{one} \sy{is} \sy{in} \sy{the} \sy{um} \sr{two} \sg{thousand} \sg{and} \sg{one} \sg{which} \sr{is} \sy{located} \sy{in} \sg{eleven} \sy{percentages} \sg{for} \sy{the} \sr{os} \sy{x} \sg{billions} \sr{of} \sr{oil} \sy{is} \sy{about} \sy{this} \sy{and} \sy{this} \sy{rate} \sy{in} \sy{this} \sg{graph}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{4.4/5} \quad\textperiodcentered\quad 发音 \sfull{71/90} \quad\textperiodcentered\quad 流利度 \spart{52/90}}\quad{\footnotesize\color{gray}（录音 0:40，用时 01:06）}
+\end{qblock}
+
+% -------- Q20 --------
+\begin{qblock}{Q20\quad DI \#666\ \ Lake}{描述图 · 总分 \textcolor{cAccent}{\bfseries 47}/90}
+\ptesub{配图 Image}
+\begin{center}\includegraphics[width=0.85\linewidth]{img/di_lake.png}\end{center}
+\ptesub{范文 Model Answer}
+\begin{modelbox}
+The following picture gives information about a lake in the park. You can see from this picture that in the middle, there is a bench which is brown. And on the left side, it is a lake which is clean. What's more, on the right side, the lawn and trees are found. Finally, the sky overhead is blue. To sum up, the graph tells about a lake in the park.
+\end{modelbox}
+\zh{下面这张图片给出的是公园里一个湖的信息。从图中可以看到，中间有一张棕色的长椅；左侧是一片清澈的湖水。此外，右侧可以看到草坪和树木。最后，头顶上方的天空是蓝色的。总之，这张图讲述的是公园里的一个湖。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{the} \sg{graph} \sg{gives} \sg{information} \sg{about} \sr{a} \sg{beautiful} \sg{landscape} \sg{we} \sg{can} \sg{see} \sy{in} \sy{the} \sy{central} \sg{area} \sg{we} \sg{can} \sy{see} \sy{a} \sg{chairs} \sy{and} \sr{on} \sr{the} \sg{left} \sg{side} \sg{we} \sg{can} \sg{see} \sg{a} \sg{beautiful} \sg{river} \sg{and} \sg{we} \sg{can} \sg{see} \sy{the} \sg{a} \sg{right} \sg{side} \sg{we} \sg{can} \sg{see} \sg{many} \sg{trees} \sg{and} \sg{ins} \sg{um} \sy{um} \sg{in} \sg{the} \sg{whole} \sg{landscape} \sr{a} \sg{beautiful} \sg{car} \sg{and} \sg{beautiful} \sg{people} \sy{is} \sg{situated} \sy{on} \sy{the} \sg{right} \sg{side} \sy{or} \sy{in} \sr{a} \sr{it's} \sr{a} \sr{it's} \sr{a} \sg{beautiful} \sy{landscape}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \spart{3.4/5} \quad\textperiodcentered\quad 发音 \spart{56/90} \quad\textperiodcentered\quad 流利度 \szero{40/90}}\quad{\footnotesize\color{gray}（录音 0:40，用时 01:06）}
+\end{qblock}
+
+% -------- Q21 --------
+\begin{qblock}{Q21\quad DI \#708\ \ Rock Cycle}{描述图 · 总分 \textcolor{cAccent}{\bfseries 54}/90}
+\ptesub{配图 Image}
+\begin{center}\includegraphics[width=0.6\linewidth]{img/di_rock_cycle.png}\end{center}
+\ptesub{范文 Model Answer}
+\begin{modelbox}
+The following graph gives information about a rock cycle. The steps include igneous rock, sediment, sedimentary rock, metamorphic rock, and magma. According to this graph, the fist step is weathering and lithification. Following that, the second step is compaction. You can see the third step is heat and pressure. Next, it is melting, followed by the final step, cooling. To sum up, the graph tells about a rock cycle.
+\end{modelbox}
+\zh{下图给出的是岩石循环的信息。这些阶段包括火成岩、沉积物、沉积岩、变质岩和岩浆。根据该图，第一步是风化与成岩作用。接着，第二步是压实作用。可以看到第三步是受热与受压。接下来是熔融，最后一步是冷却。总之，该图讲述的是一个岩石循环。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{we} \sg{can} \sy{see} \sy{the} \sg{whole} \sy{graph} \sy{gives} \sg{information} \sg{about} \sy{rock} \sg{cycle} \sr{i'm} \sy{from} \sy{the} \sg{first} \sy{step} \sy{it's} \sg{become} \sg{a} \sy{rock} \sg{and} \sg{when} \sy{weathering} \sg{and} \sy{live} \sy{katie} \sg{is} \sg{become} \sy{a} \sy{sad} \sy{moment} \sy{and} \sy{when} \sy{it} \sg{compacting} \sg{and} \sy{cementing} \sg{it} \sg{become} \sg{a} \sr{rock} \sy{when} \sg{after} \sy{a} \sr{the} \sr{haiti} \sg{and} \sy{pressure} \sg{is} \sg{become} \sy{a} \sy{metal} \sr{rock} \sr{a} \sg{finally} \sy{it} \sr{began} \sr{on} \sy{a} \sy{mega} \sr{a} \sg{finally} \sr{all} \sr{in} \sr{all} \sy{is} \sy{about} \sg{a} \sy{rocha} \sg{cycle}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}内容 \sfull{4.5/5} \quad\textperiodcentered\quad 发音 \sfull{63/90} \quad\textperiodcentered\quad 流利度 \spart{48/90}}\quad{\footnotesize\color{gray}（录音 0:40，用时 01:06）}
+\end{qblock}
+
+\ptetask{情景应答}{Respond to a Situation · RTS　Q22--24（评分含恰当性）}
+% -------- Q22 --------
+\begin{qblock}{Q22\quad RTS (C) \#35\ \ Destination Choice}{情景应答 · 总分 \textcolor{cAccent}{\bfseries 55}/90}
+\ptesub{情景 Situation}
+\begin{promptbox}
+You and your friends are planning a vacation. Someone suggests going to a faraway foreign country, but you realize one friend might have a fear of flying and some of them have a relatively tight budget. You need to carefully propose an alternative suggestion to ensure everyone can enjoy the trip. What would you say to your friends?
+\end{promptbox}
+\zh{你和朋友们正在计划一次度假。有人提议去一个遥远的外国，但你意识到有一位朋友可能害怕坐飞机，而且他们中有些人的预算相对紧张。你需要谨慎地提出一个替代建议，确保每个人都能享受这次旅行。你会对朋友们说什么？}
+\ptesub{参考答案 Model Answer}
+\begin{modelbox}
+As we plan our vacation, let's consider everyone's preferences and needs. While a faraway foreign country sounds intriguing, we should also think about alternative destinations that accommodate different budget levels and travel preferences. How about exploring a nearby city or taking a road trip to a neighboring state? This way, we can still have an exciting adventure while ensuring everyone feels comfortable and included in the trip.
+\end{modelbox}
+\zh{在计划这次度假时，让我们考虑一下每个人的偏好和需求。虽然去遥远的外国听起来很吸引人，但我们也应该想想那些能兼顾不同预算水平和出行偏好的替代目的地。不如去探访附近的城市，或者来一场开往邻州的自驾游？这样一来，我们仍然能拥有一场刺激的冒险，同时确保每个人在旅途中都感到舒适、有参与感。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sy{hi} \sy{how} \sg{are} \sg{you} \sg{today} \sg{this} \sg{is} \sg{jack} \sg{are} \sg{you} \sg{a} \sg{member} \sg{of} \sg{my} \sg{friends} \sg{my} \sy{problem} \sg{is} \sg{that} \sg{i} \sg{realize} \sg{one} \sg{friends} \sg{might} \sg{have} \sg{a} \sy{fear} \sg{of} \sg{flying} \sg{and} \sg{some} \sg{of} \sg{you} \sg{have} \sr{relatively} \sy{tight} \sy{budget} \sg{so} \sg{could} \sg{you} \sg{please} \sr{propose} \sy{alternative} \sg{suggestion} \sg{to} \sg{ensure} \sg{everyone} \sg{can} \sg{enjoy} \sg{the} \sg{trip} \sy{sank} \sg{for} \sg{your} \sg{help} \sy{and} \sg{understanding}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}恰当性 \sfull{70/90} \quad\textperiodcentered\quad 发音 \spart{47/90} \quad\textperiodcentered\quad 流利度 \spart{55/90}}\quad{\footnotesize\color{gray}（录音 0:30，用时 01:20）}
+\end{qblock}
+
+% -------- Q23 --------
+\begin{qblock}{Q23\quad RTS (C) \#36\ \ Choosing a Place}{情景应答 · 总分 \textcolor{cAccent}{\bfseries 56}/90}
+\ptesub{情景 Situation}
+\begin{promptbox}
+You're planning a birthday celebration for a friend, and the group is discussing potential venues. One suggestion is to go to a loud and crowded nightclub, but you know that some friends prefer quieter and more intimate settings. What would you say to the group?
+\end{promptbox}
+\zh{你正在为一位朋友筹划生日庆祝活动，大家正在讨论可能的场地。有人建议去一家喧闹拥挤的夜店，但你知道有些朋友更喜欢安静、私密的环境。你会对大家说什么？}
+\ptesub{参考答案 Model Answer}
+\begin{modelbox}
+Hi! I would like to discuss an issue we have encountered with choosing the right venue for our friend's birthday celebration.
+
+The background is that while some of us enjoy loud and crowded nightclubs, others prefer quieter and more intimate settings.
+
+In the situation, what I can think of is to pick a compromise location.
+
+Besides, another thing that comes to my mind is to take a quick vote.
+\end{modelbox}
+\zh{嗨！我想和大家讨论一下我们在为朋友的生日庆祝挑选合适场地时遇到的一个问题。背景是：我们当中有些人喜欢喧闹拥挤的夜店，而另一些人则更偏爱安静、私密的环境。就目前的情况，我能想到的是选一个折中的地点。此外，我想到的另一个办法是快速投个票。}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{hi} \sg{how} \sg{are} \sg{you} \sg{today} \sg{this} \sg{is} \sg{jack} \sy{are} \sg{you} \sy{a} \sg{member} \sg{of} \sg{my} \sg{friend} \sg{my} \sg{problem} \sg{is} \sg{that} \sg{one} \sg{suggestion} \sg{is} \sg{to} \sg{go} \sg{to} \sy{a} \sy{loud} \sy{and} \sy{crowded} \sy{nightclub} \sg{but} \sy{i} \sg{know} \sg{that} \sg{some} \sg{friends} \sg{of} \sg{your} \sy{prefer} \sy{quieter} \sg{and} \sy{more} \sg{intimate} \sg{settings} \sg{so} \sg{could} \sg{you} \sg{please} \sg{go} \sg{to} \sg{the} \sr{quieter} \sg{cities} \sr{asap} \sy{two} \sg{for} \sy{your} \sg{help} \sy{and} \sg{understanding}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}恰当性 \sfull{71/90} \quad\textperiodcentered\quad 发音 \spart{49/90} \quad\textperiodcentered\quad 流利度 \spart{55/90}}\quad{\footnotesize\color{gray}（录音 0:32，用时 01:18）}
+\end{qblock}
+
+% -------- Q24 --------
+\begin{qblock}{Q24\quad RTS (C) \#37\ \ Activity Preference}{情景应答 · 总分 \textcolor{cAccent}{\bfseries 59}/90}
+\ptesub{情景 Situation}
+\begin{promptbox}
+You're organizing a team-building event for your colleagues, and one suggestion is to participate in an escape room activity. However, you realize that some team members may feel uncomfortable or anxious in enclosed spaces. What would you say to your colleagues?
+\end{promptbox}
+\zh{你正在为同事们组织一场团队建设活动，其中一个建议是去参加密室逃脱项目。然而你意识到，有些团队成员在封闭空间里可能会感到不适或焦虑。你会对同事们说什么？}
+\ptesub{参考答案 Model Answer}
+\begin{modelbox}
+While the escape room idea sounds fun, let's consider everyone's comfort. How about we explore outdoor activities like a team picnic in the park, a friendly sports match, or even a creative workshop where everyone can express themselves freely? By offering a variety of options, we ensure that everyone can participate comfortably and enjoyably, fostering stronger team bonds without leaving anyone out. Let's brainstorm more ideas together to find the perfect fit for our team!
+\end{modelbox}
+\zh{虽然密室逃脱这个主意听起来很有趣，但让我们也考虑一下每个人的舒适感。不如我们去尝试一些户外活动，比如在公园来一次团队野餐、进行一场友好的体育比赛，甚至办一个人人都能自由表达自我的创意工作坊？通过提供多种选择，我们可以确保每个人都能舒适而愉快地参与，在不让任何人被冷落的同时增进团队凝聚力。让我们一起头脑风暴更多点子，为团队找到最合适的方案吧！}
+\ptesub{你的作答（AI 语音识别逐词配色）}
+\asrlegend
+\begin{asrbox}
+\sg{hi} \sg{how} \sg{are} \sg{you} \sg{today} \sg{this} \sg{is} \sg{jack} \sg{are} \sg{you} \sy{a} \sy{member} \sg{of} \sg{my} \sg{colleagues} \sg{my} \sg{problem} \sg{is} \sg{that} \sg{one} \sy{suggestion} \sg{is} \sg{to} \sg{participate} \sy{in} \sy{an} \sy{escape} \sy{room} \sg{activities} \sg{however} \sg{i} \sg{realize} \sg{that} \sy{some} \sy{team} \sg{members} \sg{may} \sg{feel} \sg{uncomfortable} \sg{or} \sy{anxious} \sg{in} \sr{index} \sy{cosa} \sg{spaces} \sg{so} \sg{could} \sg{you} \sg{please} \sg{change} \sr{it} \sg{t's} \sy{thank} \sg{you} \sg{for} \sy{your} \sg{help} \sg{and} \sg{understanding}
+\end{asrbox}
+\smallskip
+{\small\textbf{评分：}恰当性 \sfull{75/90} \quad\textperiodcentered\quad 发音 \spart{51/90} \quad\textperiodcentered\quad 流利度 \spart{59/90}}\quad{\footnotesize\color{gray}（录音 0:32，用时 01:19）}
+\end{qblock}
+
+% -------- Q25-30 ASQ --------
+\ptetask{简短回答}{Answer Short Question · ASQ　Q25--30（单题 0/1）}
+\begin{notebox}
+{\footnotesize\color{gray}ASQ 考查听问答词，单题 0/1。你的录音不收；下表为题目、中文翻译与参考答案（绿）。}
+\smallskip\par
+\textbf{Q25\quad ASQ \#1409}\quad{\footnotesize\color{gray}（用时 00:20，得分 \szero{0/1}）}\\
+What do we call the series of pages showing the days, weeks and months of a particular year?\\
+\zh{我们把显示某一年日期、周次和月份的一系列页面叫做什么？}\\
+参考答案：{\color{cFix}\textbf{Calendar}}（日历）
+\par\smallskip
+\textbf{Q26\quad ASQ \#1397}\quad{\footnotesize\color{gray}（用时 00:17，得分 \szero{0/1}）}\\
+What is the layer of tissue that covers our body?\\
+\zh{覆盖我们身体的那层组织是什么？}\\
+参考答案：{\color{cFix}\textbf{Skin}}（皮肤）
+\par\smallskip
+\textbf{Q27\quad ASQ \#1385}\quad{\footnotesize\color{gray}（用时 00:19，得分 \szero{0/1}）}\\
+What do we usually call a person who is receiving medical treatment in a hospital?\\
+\zh{我们通常把在医院接受治疗的人叫做什么？}\\
+参考答案：{\color{cFix}\textbf{Patient / patients}}（病人）
+\par\smallskip
+\textbf{Q28\quad ASQ \#1369}\quad{\footnotesize\color{gray}（用时 00:18，得分 \szero{0/1}）}\\
+How do we describe a person who is not guilty of a crime?\\
+\zh{我们如何形容一个没有犯罪、无罪的人？}\\
+参考答案：{\color{cFix}\textbf{Innocent}}（无罪的 / 清白的）
+\par\smallskip
+\textbf{Q29\quad ASQ \#1354}\quad{\footnotesize\color{gray}（用时 00:17，得分 \sfull{1/1}）}\\
+Which one is relating to our mind, mental or physical?\\
+\zh{哪一个与我们的心智有关，mental（心理的）还是 physical（身体的）？}\\
+参考答案：{\color{cFix}\textbf{Mental}}（心理的 / 精神的）
+\par\smallskip
+\textbf{Q30\quad ASQ \#1351}\quad{\footnotesize\color{gray}（用时 00:17，得分 \szero{0/1}）}\\
+What do we call a child whose parents are dead?\\
+\zh{我们把父母都已去世的孩子叫做什么？}\\
+参考答案：{\color{cFix}\textbf{Orphan}}（孤儿）
+\end{notebox}
+
+\end{document}
