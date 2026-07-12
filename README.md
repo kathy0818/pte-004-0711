@@ -4,36 +4,42 @@
 
 This repo slices the full-page PTE **Academic** mock-exam screenshots (**PTE Core Mock 4B**) into **one image per question** (each **includes the answer / feedback**), for exam-prep review.
 
-> **本次范围 / Scope of this round：** 这是**完整一套模考**（Listening + Reading + Speaking + Writing 全部题目），**听力、阅读、口语、写作的每一道题都裁剪了**（口语是**全题型**：RA/RS/DI/RTS/ASQ 都裁，不再只留 DI；写作 SWT/WE 也全部裁）。共 **65 道题**。
-> This round covers a **complete** mock exam — **every question** in Listening, Reading, Speaking, and Writing was cropped (Speaking is **all types**: RA/RS/DI/RTS/ASQ, no longer DI-only; Writing SWT/WE is fully included). **65 questions** total.
+> **本次范围 / Scope of this round：** 这是**完整一套模考**（Listening + Reading + Speaking + Writing 全部题目），**每一道题都裁剪了**（口语是**全题型**：RA/RS/DI/RTS/ASQ 都裁，不再只留 DI；写作 SWT/WE 也全部裁）。共 **65 道主题图**，另加 **29 张「AI 评分详情」弹窗图**（`xxb`），合计 **94 张**。
+> This round covers a **complete** mock exam — **every question** in Listening, Reading, Speaking, and Writing was cropped (Speaking is **all types**: RA/RS/DI/RTS/ASQ, no longer DI-only; Writing SWT/WE is fully included). **65 main crops** plus **29 "AI-scoring detail" popup crops** (`xxb`) = **94 images**.
 
-> **⚠️ 关于「AI 评分详情」弹窗 / About the "AI-scoring detail" popups：** 本轮**只处理了长截图**。口语/写作里那些需要点开才显示的**详细评分弹窗**（Content/Pronunciation/Fluency 细项、逐词颜色标注、语法批改等，通常来自 `word/docx` 文件，在参考仓库里是 `xxb` 文件）**这次还没做**——等你把 word 文件整理好后再补。所以本仓库目前**没有 `xxb` 弹窗图**，只有每题的主截图。
-> This round **only processes the long screenshots.** The **detailed AI-scoring popups** for Speaking/Writing (Content/Pronunciation/Fluency breakdown, word-level color coding, grammar corrections — usually from the `word/docx` files, shown as `xxb` files in the reference repo) are **not done yet** — they'll be added once the Word files are ready. So there are **no `xxb` popup images** here yet, only each question's main crop.
+> **关于「AI 评分详情」弹窗 / About the "AI-scoring detail" popups：** 口语/写作/听力 SST 里那些需要点开才显示的**详细评分弹窗**（Content/Pronunciation/Fluency 细项、逐词颜色标注、语法批改等）来自你提供的 `听力.docx / 口语.docx / 写作.docx`（弹窗截图打包在里面）。本轮已从 docx 解出、裁掉灰色蒙层只留白色弹窗，**按题库编号 `#xxx`/答案内容逐张对应到题**，以 `xxb` 命名紧跟在对应主图之后。**ASQ 没有弹窗**（对/错简单判分），**阅读也没有**（答案主图已完整）。
+> The **detailed AI-scoring popups** for Speaking/Writing/Listening-SST (Content/Pronunciation/Fluency breakdown, word-level color coding, grammar corrections) come from the `听力.docx / 口语.docx / 写作.docx` files you provided (popup screenshots bundled inside). This round they were extracted from the docx, the gray backdrop trimmed off to keep only the white modal, **each matched to its question by bank ID `#xxx` / answer content**, and saved as the `xxb` file right after its main crop. **ASQ has no popup** (simple right/wrong score); **Reading has none** (the main crop is already complete).
 
 ---
 
 ## 📁 目录结构 / Folder structure
 
 ```
-original_screenshots/          原始整页长截图（未改动）/ untouched original long screenshots
+original_screenshots/          原始整页长截图 + 弹窗 docx（未改动）/ untouched originals
     听力1.jpeg 听力2.jpeg          Listening pages 1–2  (15 题/questions)
     阅读1.jpeg 阅读2.jpeg          Reading   pages 1–2  (16 题/questions)
     口语1.jpeg 口语2.jpeg 口语3.jpeg  Speaking  pages 1–3  (30 题/questions)
     写作1.jpeg                    Writing   page 1     (4 题/questions)
+    listening.docx / speaking.docx / writing.docx
+        — 平台里额外截的「AI 评分详情」弹窗（每题详细评分/带色标改错），
+          逐题裁剪时已拆出白色弹窗挂到对应题目，见下方 xxb 文件。
+        — Supplementary "AI-scoring" popup screenshots; the white modal was
+          cropped out of each and attached to its question as the xxb file.
 
 cropped_questions/             逐题裁剪成品（要交付的）/ per-question crops (the deliverable)
-    listening/   L01 … L15   (15 files)
-    reading/     R01 … R16   (16 files)
-    speaking/    S01 … S30   (30 files)
-    writing/     W01 … W04   (4 files)
+    listening/   L01 … L15  + L01b(SST 弹窗)            = 16 files
+    reading/     R01 … R16                              = 16 files
+    speaking/    S01 … S30  + 24 张弹窗(RA/RS/DI/RTS)    = 54 files
+    writing/     W01 … W04  + 4 张弹窗(SWT/WE)           = 8 files
 ```
 
-**命名规则 / Naming:** `前缀+序号_题型_题库编号[_标题].png`
+**命名规则 / Naming:** `前缀+序号[b]_题型_题库编号[_标题].png`
 `L`=Listening, `R`=Reading, `S`=Speaking, `W`=Writing；序号两位补零，**跨图连续编号**；
 题型里的 `(C)` 写成 `-C`（`RTS (C)`→`RTS-C`、`SWT (C)`→`SWT-C`、`WE (C)`→`WE-C`）；`FIBD&D`→`FIBDD`；
 标题里空格→`_`、撇号删掉、只保留 `A-Za-z0-9-_`；没有独立标题的（WFD/RS/ASQ）省略标题。
+`b` 后缀 = 该题的「AI 评分详情」弹窗图，紧跟在主图之后（文件名排序自然相邻）。
 
-例 / e.g.: `L06_MCS-L_128_Insects_and_Streetlights.png`、`S19_DI_687_Death_Rates.png`、`L12_WFD_1929.png`、`W03_WE-C_17_Enhancing_Inclusivity_for_Newcomers.png`。
+例 / e.g.: `L06_MCS-L_128_Insects_and_Streetlights.png`、`S19_DI_687_Death_Rates.png` + `S19b_DI_687_Death_Rates.png`（弹窗）、`W03_WE-C_17_Enhancing_Inclusivity_for_Newcomers.png` + `W03b_…`。
 
 ---
 
@@ -41,7 +47,7 @@ cropped_questions/             逐题裁剪成品（要交付的）/ per-questio
 
 | # | 题型 Type | 编号 ID | 标题 Title |
 |---|---|---|---|
-| 01 | SST (C) | 7 | Geographical Landscape |
+| 01 | SST (C) | 7 | Geographical Landscape （+ L01b 评分弹窗 / popup） |
 | 02 | MCM-L | 120 | Self-rescue |
 | 03 | FIB-L | 195 | Political Violence |
 | 04 | FIB-L | 168 | Hungry Money |
@@ -113,7 +119,9 @@ cropped_questions/             逐题裁剪成品（要交付的）/ per-questio
 | 29 | ASQ | 1354 | — |
 | 30 | ASQ | 1351 | — |
 
-## ✍️ Writing（写作，4 题）
+> **弹窗 / Popups：** RA/RS/DI/RTS（S01–S24）每题都补了 `xxb` 评分弹窗（共 24 张）；**ASQ（S25–S30）没有弹窗**（对/错简单判分，主图已完整）。/ RA/RS/DI/RTS (S01–S24) each have an `xxb` popup (24 total); **ASQ (S25–S30) has none** (simple right/wrong, already complete in the main crop).
+
+## ✍️ Writing（写作，4 题，每题都带 `xxb` 评分弹窗 / each with an `xxb` popup）
 
 | # | 题型 Type | 编号 ID | 标题 Title |
 |---|---|---|---|
@@ -130,7 +138,8 @@ cropped_questions/             逐题裁剪成品（要交付的）/ per-questio
 ## ✅ 完整性核查结果 / Completeness check
 
 - **总计 65 道题，全部裁剪完成**：听力 15 + 阅读 16 + 口语 30 + 写作 4。/ **65 questions total, all cropped**: 15 Listening + 16 Reading + 30 Speaking + 4 Writing.
-- 已用脚本核对**题号连续性**（每部分序号 01…N 无缺号无重复）。/ Verified **sequence-number continuity** programmatically (no gaps/dupes per section).
+- 另有 **29 张「AI 评分详情」弹窗**（听力 SST 1 + 口语 24 + 写作 4）已从 docx 裁出并挂到对应题目（`xxb` 文件）；**每张都逐一核对了弹窗里的 `#题库编号` 或答案内容与主图一致**（部分弹窗是 `AI 评分` 版式没有编号，则读转写文本/作文内容比对确认）。合计 **94 张图**。/ Plus **29 "AI-scoring detail" popups** (1 Listening SST + 24 Speaking + 4 Writing) extracted from the docx and attached to their questions (`xxb` files); **each was verified against its `#bank-ID` or answer content** (some popups use the `AI 评分` skin without an ID — those were matched by reading the transcript/essay text). **94 images** in total.
+- 已用脚本核对**题号连续性**（每部分序号 01…N 无缺号无重复），弹窗数量与题型对得上（RA/RS/DI/RTS/SST/SWT/WE 共 29 张，ASQ 与阅读无弹窗）。/ Verified **sequence-number continuity** programmatically (no gaps/dupes per section); popup counts reconcile with question types (29 for RA/RS/DI/RTS/SST/SWT/WE; none for ASQ or Reading).
 - 生成 contact sheet **逐张目检边界**：每张都从题号标题开始、到该题**评分行**（`评分详情 x/x分 … 答题用时`）结束；标题没被切、没混进下一题、**没有页脚 / 翻页条 / 站点导航条 / 右侧浮动按钮残留**。/ Eyeballed every crop's boundaries via a generated contact sheet: each runs from the numbered title down to that question's **score row**, with no clipped titles, no bleed from the next question, and **no footer / pagination-bar / site-nav-bar / floating-button leftovers**.
 - **DI 图表/图片、WE 作文**这类特别高的题，已单独核对图表/图片和答案区**完整无缺**。/ Extra-tall items (DI charts/photos, WE essays) were separately checked — the chart/image and answer area are **fully captured**.
 - **本次没有发现「站点导航条压住真实内容」的情况**（逐张排查了每张源图的左边距，导航条只出现在每张图最顶端、第 1 题之前，不落在任何裁剪范围里）。/ **No "site nav-bar occluding real content" cases were found** (each source's left margin was scanned; the nav bar appears only at the very top of each image, before Q1, and falls outside every crop).
@@ -140,5 +149,5 @@ cropped_questions/             逐题裁剪成品（要交付的）/ per-questio
 
 ## 🛠️ 处理说明 / Processing notes
 - 每张裁剪图都从**题号标题**开始，到该题的**评分/答案行**结束；已去掉页脚、翻页条、站点导航条、右侧浮动按钮。/ Each crop runs from the numbered title down to that question's score/answer line; footers, pagination bars, the site nav bar, and the right-side floating button are all excluded.
-- 口语/写作类题目主截图里只有精简评分胶囊（`RA V6.0 / 评分详情 x/90分`），**详细评分弹窗本轮未处理**（见开头 ⚠️），等 word 文件到位后再补 `xxb` 图。/ For Speaking/Writing, the main screenshot only shows a compact score pill; the **detailed-rubric popups are not processed this round** (see the ⚠️ note above) and will be added as `xxb` files once the Word files arrive.
-- 原始长截图完整保留在 `original_screenshots/`，未做任何修改。/ Originals are kept untouched in `original_screenshots/`.
+- 口语/写作/听力 SST 主截图里只有精简评分胶囊（`RA V6.0 / 评分详情 x/90分`），**详细评分（Content/Pronunciation/Fluency 细项、逐词颜色标注、语法批改等）来自 docx 里的弹窗截图**，已裁出白色弹窗部分（去掉灰色蒙层和背景里露出的浮动按钮/导航条），以 `xxb` 命名紧跟主图。/ The main screenshot only shows a compact score pill; the **detailed rubric (Content/Pronunciation/Fluency breakdown, word-level color coding, grammar corrections) comes from the popup screenshots in the docx** — the white modal was cropped out (dropping the gray backdrop and any nav-bar/floating-button showing through) and saved as the `xxb` file after its main crop.
+- 原始长截图与弹窗 docx 完整保留在 `original_screenshots/`，未做任何修改。/ Originals (long screenshots + popup docx) are kept untouched in `original_screenshots/`.
