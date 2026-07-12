@@ -1,0 +1,144 @@
+# PTE Core 备考素材整理 · 模考 4B / PTE Core Prep Materials · Mock 4B
+
+本仓库把 PTE **学术类**模考（**PTE Core 模考 4B**）的整页长截图，按题**逐一**裁剪成单独图片（每张都**带答案/评分**），方便刷题复习。
+
+This repo slices the full-page PTE **Academic** mock-exam screenshots (**PTE Core Mock 4B**) into **one image per question** (each **includes the answer / feedback**), for exam-prep review.
+
+> **本次范围 / Scope of this round：** 这是**完整一套模考**（Listening + Reading + Speaking + Writing 全部题目），**听力、阅读、口语、写作的每一道题都裁剪了**（口语是**全题型**：RA/RS/DI/RTS/ASQ 都裁，不再只留 DI；写作 SWT/WE 也全部裁）。共 **65 道题**。
+> This round covers a **complete** mock exam — **every question** in Listening, Reading, Speaking, and Writing was cropped (Speaking is **all types**: RA/RS/DI/RTS/ASQ, no longer DI-only; Writing SWT/WE is fully included). **65 questions** total.
+
+> **⚠️ 关于「AI 评分详情」弹窗 / About the "AI-scoring detail" popups：** 本轮**只处理了长截图**。口语/写作里那些需要点开才显示的**详细评分弹窗**（Content/Pronunciation/Fluency 细项、逐词颜色标注、语法批改等，通常来自 `word/docx` 文件，在参考仓库里是 `xxb` 文件）**这次还没做**——等你把 word 文件整理好后再补。所以本仓库目前**没有 `xxb` 弹窗图**，只有每题的主截图。
+> This round **only processes the long screenshots.** The **detailed AI-scoring popups** for Speaking/Writing (Content/Pronunciation/Fluency breakdown, word-level color coding, grammar corrections — usually from the `word/docx` files, shown as `xxb` files in the reference repo) are **not done yet** — they'll be added once the Word files are ready. So there are **no `xxb` popup images** here yet, only each question's main crop.
+
+---
+
+## 📁 目录结构 / Folder structure
+
+```
+original_screenshots/          原始整页长截图（未改动）/ untouched original long screenshots
+    听力1.jpeg 听力2.jpeg          Listening pages 1–2  (15 题/questions)
+    阅读1.jpeg 阅读2.jpeg          Reading   pages 1–2  (16 题/questions)
+    口语1.jpeg 口语2.jpeg 口语3.jpeg  Speaking  pages 1–3  (30 题/questions)
+    写作1.jpeg                    Writing   page 1     (4 题/questions)
+
+cropped_questions/             逐题裁剪成品（要交付的）/ per-question crops (the deliverable)
+    listening/   L01 … L15   (15 files)
+    reading/     R01 … R16   (16 files)
+    speaking/    S01 … S30   (30 files)
+    writing/     W01 … W04   (4 files)
+```
+
+**命名规则 / Naming:** `前缀+序号_题型_题库编号[_标题].png`
+`L`=Listening, `R`=Reading, `S`=Speaking, `W`=Writing；序号两位补零，**跨图连续编号**；
+题型里的 `(C)` 写成 `-C`（`RTS (C)`→`RTS-C`、`SWT (C)`→`SWT-C`、`WE (C)`→`WE-C`）；`FIBD&D`→`FIBDD`；
+标题里空格→`_`、撇号删掉、只保留 `A-Za-z0-9-_`；没有独立标题的（WFD/RS/ASQ）省略标题。
+
+例 / e.g.: `L06_MCS-L_128_Insects_and_Streetlights.png`、`S19_DI_687_Death_Rates.png`、`L12_WFD_1929.png`、`W03_WE-C_17_Enhancing_Inclusivity_for_Newcomers.png`。
+
+---
+
+## 🎧 Listening（听力，15 题）
+
+| # | 题型 Type | 编号 ID | 标题 Title |
+|---|---|---|---|
+| 01 | SST (C) | 7 | Geographical Landscape |
+| 02 | MCM-L | 120 | Self-rescue |
+| 03 | FIB-L | 195 | Political Violence |
+| 04 | FIB-L | 168 | Hungry Money |
+| 05 | FIB-L | 174 | Rival Silicon Valley |
+| 06 | MCS-L | 128 | Insects and Streetlights |
+| 07 | SMW | 119 | Forgiving |
+| 08 | SMW | 115 | Marshmallow Test |
+| 09 | HIW | 322 | American Indian |
+| 10 | HIW | 312 | Human and Chimp |
+| 11 | HIW | 311 | Animal Sounds |
+| 12 | WFD | 1929 | — |
+| 13 | WFD | 1926 | — |
+| 14 | WFD | 1856 | — |
+| 15 | WFD | 1831 | — |
+
+## 📖 Reading（阅读，16 题）
+
+| # | 题型 Type | 编号 ID | 标题 Title |
+|---|---|---|---|
+| 01 | FIB (R&W) | 384 | Starvation |
+| 02 | FIB (R&W) | 373 | Information Revolution |
+| 03 | FIB (R&W) | 361 | Idea of Beauty |
+| 04 | FIB (R&W) | 337 | Dropouts for Ph. D. s |
+| 05 | FIB (R&W) | 323 | Cyberbullying |
+| 06 | MCM-R | 116 | Wound Healing |
+| 07 | MCM-R | 114 | Persistent Back Pain |
+| 08 | RO | 367 | Quantum Behavior |
+| 09 | RO | 358 | Valley Fever |
+| 10 | FIBD&D | 554 | Vegetative Propagation |
+| 11 | FIBD&D | 551 | Social Norms |
+| 12 | FIBD&D | 534 | Nigerian Libraries |
+| 13 | FIBD&D | 525 | Cargo Ship Munchen |
+| 14 | FIBD&D | 524 | Lightning |
+| 15 | MCS-R | 162 | Social Distancing |
+| 16 | MCS-R | 156 | Dual-Mode Vehicle |
+
+## 🗣️ Speaking（口语，30 题，本次**全题型**裁剪）
+
+| # | 题型 Type | 编号 ID | 标题 Title |
+|---|---|---|---|
+| 01 | RA | 771 | Venture Capitals |
+| 02 | RA | 761 | Films |
+| 03 | RA | 758 | Biodiversity Decline |
+| 04 | RA | 738 | Alien Life |
+| 05 | RA | 722 | Hydrogen Technology |
+| 06 | RA | 717 | Train Noise |
+| 07 | RA | 711 | Lecture Beginning |
+| 08 | RS | 1636 | — |
+| 09 | RS | 1632 | — |
+| 10 | RS | 1629 | — |
+| 11 | RS | 1623 | — |
+| 12 | RS | 1614 | — |
+| 13 | RS | 1611 | — |
+| 14 | RS | 1591 | — |
+| 15 | RS | 1545 | — |
+| 16 | RS | 1541 | — |
+| 17 | RS | 1523 | — |
+| 18 | RS | 1520 | — |
+| 19 | DI | 687 | Death Rates（折线图 / line chart） |
+| 20 | DI | 666 | Lake（照片 / photo） |
+| 21 | DI | 708 | Rock Cycle（示意图 / diagram） |
+| 22 | RTS (C) | 35 | Destination Choice |
+| 23 | RTS (C) | 36 | Choosing a Place |
+| 24 | RTS (C) | 37 | Activity Preference |
+| 25 | ASQ | 1409 | — |
+| 26 | ASQ | 1397 | — |
+| 27 | ASQ | 1385 | — |
+| 28 | ASQ | 1369 | — |
+| 29 | ASQ | 1354 | — |
+| 30 | ASQ | 1351 | — |
+
+## ✍️ Writing（写作，4 题）
+
+| # | 题型 Type | 编号 ID | 标题 Title |
+|---|---|---|---|
+| 01 | SWT (C) | 66 | Melanin |
+| 02 | SWT (C) | 55 | Bridges in Digital Age |
+| 03 | WE (C) | 17 | Enhancing Inclusivity for Newcomers |
+| 04 | WE (C) | 18 | Improving Employee Satisfaction and Engagement |
+
+> `(C)` 是平台自己标的，代表这题按 **PTE Core** 版本的题型/评分规则出的（Academic 模考里混入的 Core 专项题），正常裁剪即可。
+> The `(C)` tag comes from the platform itself, marking a question that uses the **PTE Core** variant of that type/rubric (a Core-specific item mixed into this Academic mock).
+
+---
+
+## ✅ 完整性核查结果 / Completeness check
+
+- **总计 65 道题，全部裁剪完成**：听力 15 + 阅读 16 + 口语 30 + 写作 4。/ **65 questions total, all cropped**: 15 Listening + 16 Reading + 30 Speaking + 4 Writing.
+- 已用脚本核对**题号连续性**（每部分序号 01…N 无缺号无重复）。/ Verified **sequence-number continuity** programmatically (no gaps/dupes per section).
+- 生成 contact sheet **逐张目检边界**：每张都从题号标题开始、到该题**评分行**（`评分详情 x/x分 … 答题用时`）结束；标题没被切、没混进下一题、**没有页脚 / 翻页条 / 站点导航条 / 右侧浮动按钮残留**。/ Eyeballed every crop's boundaries via a generated contact sheet: each runs from the numbered title down to that question's **score row**, with no clipped titles, no bleed from the next question, and **no footer / pagination-bar / site-nav-bar / floating-button leftovers**.
+- **DI 图表/图片、WE 作文**这类特别高的题，已单独核对图表/图片和答案区**完整无缺**。/ Extra-tall items (DI charts/photos, WE essays) were separately checked — the chart/image and answer area are **fully captured**.
+- **本次没有发现「站点导航条压住真实内容」的情况**（逐张排查了每张源图的左边距，导航条只出现在每张图最顶端、第 1 题之前，不落在任何裁剪范围里）。/ **No "site nav-bar occluding real content" cases were found** (each source's left margin was scanned; the nav bar appears only at the very top of each image, before Q1, and falls outside every crop).
+- **已知缺口 / Known gaps： 无。** 没有任何题目因为截图缺失/遮挡而裁不全。如果你在核对时发现某题内容不全，告诉我，我再回平台补截图。/ **None.** No question was left incomplete due to missing/obscured source. If you spot anything incomplete while reviewing, tell me and I'll re-capture it.
+
+---
+
+## 🛠️ 处理说明 / Processing notes
+- 每张裁剪图都从**题号标题**开始，到该题的**评分/答案行**结束；已去掉页脚、翻页条、站点导航条、右侧浮动按钮。/ Each crop runs from the numbered title down to that question's score/answer line; footers, pagination bars, the site nav bar, and the right-side floating button are all excluded.
+- 口语/写作类题目主截图里只有精简评分胶囊（`RA V6.0 / 评分详情 x/90分`），**详细评分弹窗本轮未处理**（见开头 ⚠️），等 word 文件到位后再补 `xxb` 图。/ For Speaking/Writing, the main screenshot only shows a compact score pill; the **detailed-rubric popups are not processed this round** (see the ⚠️ note above) and will be added as `xxb` files once the Word files arrive.
+- 原始长截图完整保留在 `original_screenshots/`，未做任何修改。/ Originals are kept untouched in `original_screenshots/`.
