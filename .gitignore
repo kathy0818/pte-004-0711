@@ -1,0 +1,8 @@
+# LaTeX 编译中间产物 / LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+build/paper/preview_*.pdf
+build/zoom/
