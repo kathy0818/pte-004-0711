@@ -5,7 +5,326 @@
 > 纵向对比：已积累三套卷（2B 总分 50 / 3B 总分 53 / 4B 总分 55），逐题型做 **2B→3B→4B** 三套纵向对比（顽固点点名、进步表扬、退步警告）。
 > 配套交接：方法学抽成 `交接文档/逐题精讲_{听力,阅读,口语,写作}.md`，供逐套卷复用。
 >
-> **📌 施工进度**：本卷**先完成「二、阅读」（16 题）**。「一、听力」（15 题）、「三、口语」（30 题）、「四、写作」（4 题）与「0. 全卷大复盘」（跨 part 病根 + 提分路线图，需四部分讲完后回填）**待续作**——续作方法与参考链接见 `交接文档/逐题精讲_续作交接_4B.md`。
+> **📌 施工进度**：已完成「一、听力」（15 题）+「二、阅读」（16 题）。「三、口语」（30 题）、「四、写作」（4 题）与「0. 全卷大复盘」（跨 part 病根 + 提分路线图，需四部分讲完后回填）**待续作**。
+
+---
+
+# 一、听力 Listening（15 题，55/90）
+
+题型：SST 概述(Q1) · MCM-L 多选(Q2) · FIB-L 听力填空(Q3–5) · MCS-L 单选(Q6) · SMW 选词(Q7–8) · HIW 找错词(Q9–11) · WFD 听写句子(Q12–15)。
+
+## 0. 听力大复盘（先看这张，三套纵向比 2B→3B→4B）
+
+### 逐题型对比（进步✅ / 退步❌ / 顽固点⚠️）
+
+| 题型 | 2B | 3B | 4B | 走向 | 一句话 |
+|---|---|---|---|---|---|
+| **SST 概述** | 8.9/10 | 7.9/10 | **8.5/10** | ✅↑ | 拼写救回（Spelling 1→2）；但这次血流在 **Grammar 1/2**（两个多余的 the）|
+| **MCM-L 多选** | 2/2 | 0/3 | **1/2** | ✅↑（未回满）| 从 0 分回血：**这次没选错项**（不像 3B 选了错的 E），但**还是只勾一个、漏了 C** |
+| **FIB-L 填空** | 1/11 | 7/13 | **6/13** | ⚠️微降 | Q5 稳 4/5；但 **Q3/Q4 拼写崩回来了**（exploresive/ensident/pregnent/vounerable）+ 一空**空着没填** |
+| **MCS-L 单选** | 0/1 | 1/1 | **1/1** | ✅保持 | 抓住"reduced by half"→50%，三套里两次满分 |
+| **SMW 选词** | 1/2 | 0/2 | **0/2** | ❌仍全错 | **Q7 #119 和 3B 同一道题、同一个错（又选 purity）**；Q8 被"test"带跑 |
+| **HIW 找错词** | 9/15 | 12/16 | **15/17** | ✅↑↑ | **三套最好**：大胆多点见效，"真词不敢点"基本治好；但 Q10 **首次误点**（多点了 snippets）|
+| **WFD 听写** | 26/38 | 30/41 | **26/43** | ❌↓ | **崩题回归**：Q14 只 2/11；"一词堆几个变体"更凶（farms farm farmers…）|
+
+> **一句话总账**：听力 **47→55→55**，**这套和 3B 打平、没再涨**。进步的是 **HIW（三套最好，大胆多点终于见效）、MCM 从 0 分回血、SST 拼写救回**；退步的是 **WFD（崩题回归 Q14 2/11、堆变体更凶）**；顽固的是 **SMW（Q7 同题同错 purity）、FIB-L 拼写崩（Q3/Q4）**。**结论**：你"敢点、会判词性"的题在进步（HIW/MCM/SST 拼写），栽在"拼写 + 不顺主旨 + 堆变体"这三个老根上——和阅读一样，**同一道题（SMW Q7 = 阅读 MCM Q7）你连着两套栽在同一个坑。**
+
+### 听力四条病根（跨套复现，优先补）
+
+| 病根 | 表现（2B→3B→4B）| 一招通治 |
+|---|---|---|
+| **① 拼写崩** 🔥 | strenthen/diliver → foundamental/goverments → **4B: exploresive/ensident/condensed/pregnent/vounerable** | 学术高频词天天默到全对；写完留 20 秒专查拼写 |
+| **② SMW 不顺主旨 / 被局部词带跑** 🔥 | 2B important → 3B purity/exploration → **4B 又选 purity（#119 同题同错）+ test** | 先定**全段主旨词**；`both A and ___`＝对举、结尾＝首尾呼应；别被 purely→purity、test→test 这种同形词勾走 |
+| **③ WFD 一词堆多个变体 + 崩题回归** | 3B 新习惯（concentrated concentrating…）→ **4B 更凶**（farms farm farmers、universities…reputations、attract attracting、assets asset）+ Q14 崩到 2/11 | **每个位置只写一个词**；拿不准留白，别堆一串蒙 |
+| **④ MCM 只勾一个、漏选** | 2B 满分 → 3B 只勾 1 个（还错）→ **4B 又只勾 1 个（漏 C）** | 逐项定位、**至少勾 2–3 个**；"how…"概括问法默认先假设 2–3 个对 |
+
+### 听力防错总表（错因 → 对策）
+
+| 反复出现的错因 | 出现题 | 下次怎么防 |
+|---|---|---|
+| 拼写崩 / 音近误听 | FIB-L Q3（exploresive/condensed）、Q4（pregnent/vounerable）、Q5（enolate）| 长词拆音节、写完顺语义回读；高频词默到全对 |
+| 没听清就**空着不填** | FIB-L Q4（nutritional 空着）| 再没把握也**填一个最接近的音**，空着必 0 分 |
+| SMW 被同形词带跑、不顺主旨 | SMW Q7（purely→purity）、Q8（test→test）| 先定主旨词，`both evil and ___`＝填 evil 的反义 good |
+| MCM 只勾一个 | MCM Q2（漏 C）| 至少勾 2–3 个、逐项回原文核 |
+| WFD 堆变体 + 崩题 | WFD Q14（farms farm farmers）、Q15 | 每位置一个词；守首尾+主干动词 |
+| HIW 音近真词 + 句尾/list 末尾失焦 | HIW Q9（pottery→poetry）| 盯到最后一词，list 末项也核音 |
+| HIW **误点**（新问题）| HIW Q10（多点 snippets）| 大胆多点，但只点"读着不通/音对不上"的，读着通的别点 |
+
+### 听力提分路线图（性价比从高到低）
+
+1. **WFD 戒变体、守崩题**（跌最狠、最好补）：每位置只写一个词、把 Q14 那种"堆一串"的时间用来抓主干（farmland has been devastated…）→ 把白丢的 5–8 分抢回。
+2. **SMW 先定主旨词**（连三套白丢 4 分）：`both evil and ___`＝good、结尾填回开头主题词——Q7 你连着两套栽在同一题，这条最该背下来。
+3. **FIB-L 拼写 + 绝不空着**：pregnent/vounerable 默到全对；再没把握也填个音。
+4. **HIW 保持大胆多点**（已见效）：只是别误点读着通的词。**听力目标 55→65+。**
+
+---
+
+## Q1 · SST(C) #7 Geographical Landscape —— 8.5/10 ✅（拼写救回，这次栽在 Grammar）
+
+- **题目/材料**：SST（概述口语）——听约 60–90 秒学术讲座，**打字**写一段 **50–70 词**概述，五维评分（Content/Form/Grammar/Spelling/Vocabulary 各 2 分，满分 10）。本题主题 **Geographical Landscape（地理景观）**。
+  - ⚠️ **原文暂缺，如实说明**：本版本（000）录音原文复盘截图未提供（`.tex` 第 19 行红字占位），所以**没法判你 Content 抓没抓全主旨**——只能基于你的概述本身 + 五维评分复盘。**下次去平台把原文补进 001 版**（回想教训：Content 给 2/2 不等于真抓住主旨，原文补回来前先别得意）。
+  - 从你概述反推，讲座关键词围绕：**ecological balance（生态平衡）、sustainable environment（可持续环境）、transport systems in developed cities（发达城市交通系统的影响）、ecosystems（生态系统）、natural environment and urbanization（自然环境与城市化的关系）**——都是环境/城市化话题的高频词。
+- **你的概述（约 35 词，原样引 `.tex` 第 23 行）**：
+  > "The lecture mentioned the ecological balance, ~~the~~ sustainable environment, the impact of the transport systems in some developed cities, ecosystems and the relationship between ~~the~~ natural **evironment→environment** and urbanization."
+  - 平台彩色标注：两处 **the**＝多余冠词应删（蓝色）；**evironment→environment**＝拼写错误（红色）。
+- **五维评分明细（复盘核心）**：
+
+  | 单项 | 得分 | 讲评 |
+  |---|---|---|
+  | Content 内容 | **2 / 2** ✅ | 关键词够（**但原文暂缺，2/2 待核**）|
+  | Form 形式 | **2 / 2** ✅ | 一段、词数够——SST 送分维，稳拿 |
+  | **Grammar 语法** | **1 / 2** 🔴 | **这次失分大头**：两个多余的 `the`（the sustainable environment / the natural environment）|
+  | **Spelling 拼写** | **2 / 2** ✅ | **救回来了**！虽然还错一个 evironment，但平台给了满分（和 2B 一样宽容）|
+  | Vocabulary 词汇 | **1.53 / 2** ⚠️ | 用词恰当性一般 |
+  | **合计** | **8.5 / 10** | 用时 08:00 |
+
+- **精讲——逐个错处讲透**：
+  - ❌ **Grammar：两个多余的 `the`**。"the ecological balance, ~~the~~ sustainable environment…the relationship between ~~the~~ natural environment and urbanization"——**抽象名词泛指时不加 the**。ecological balance、sustainable environment、natural environment 这些是"泛指概念"，前面**不该加 the**（你第一个 ecological balance 后面几个就顺手都加了 the）。这是你这题唯一实打实丢分的地方（Grammar 2→1）。
+  - ❌ **拼写：`evironment` → `environment`**（环境）。漏了一个 **n**：**en-viron-ment**（en + viron + ment）。⚠️ **点名**：**2B 你也把 environment 拼成了 environmet**——**同一个词、两套卷都拼错**，两次都靠平台宽容没扣分，但这是个警report，别老指望平台放你一马。
+- **和 3B 对比 —— 拼写救回、但 Grammar 顶上来了（点名）**：
+  - 3B（#6 Democracy）**7.9**，五维 Content2·Form2·Grammar1.5·**Spelling1**·Vocab1.4——那次血流在 **Spelling（一次错 3 个 foundamental/goverments/desicions）**。
+  - 4B（#7）**8.5**，五维 Content2·Form2·**Grammar1**·**Spelling2**·Vocab1.53——**Spelling 从 1 救回 2**（大进步，说明你拼写在收敛），**但 Grammar 从 1.5 掉到 1**（两个多余 the）。**一句话：你把 3B 丢的拼写分捡回来了，这次改栽在冠词。** 三套 SST 都卡在 8 分上下没满，差的从来不是"会不会说"，是**最后 20 秒回读**——这次回读时如果把两个 the 删掉，8.5 直接 9.5。
+- **SST 通法**：①听时抓骨架（1 主旨+2–3 支撑）②模板开头（The lecture mainly discusses…，你已有模板意识）③50–70 词一段④**⭐写完留 20 秒回读，专查三样：拼写 + 单复数 + 冠词**（这次多了"冠词"这一查）。
+- **★ 错因 + 防错**：①**冠词滥用**（抽象名词泛指不加 the）②environment 拼写（顽固，2B 就错）。防错：回读时删掉泛指抽象名词前的 the；environment 默到全对。
+- 🧠 **拼写救回了，别高兴太早栽冠词——泛指的 ecological balance / sustainable environment 前不加 the；写完 20 秒查"拼写+单复数+冠词"，8.5 就是 9.5。**
+
+## Q2 · MCM-L #120 Self-rescue —— 1/2 ❌（只勾 D，漏 C）
+
+- **题目/材料**：一段讲**造纸业转型**的报道。多年来报纸削减版面/停刊，造纸厂（price-taking，价格接受者）默默承受、迟迟不愿关停数亿美元的机器；**如今这种犹豫已消失**——造纸厂在**削减新闻纸产能、转型多元化**（Norske Skog 关厂、UPM 卖厂、许多厂**改造机器生产电商包装**、俄罗斯 Volga 厂从 70% 新闻纸变成一半做包装）。
+- **题目 Question**：According to the speaker, which options are right?（多选）**正确 C、D；你只选 D**（漏 C）。
+- **逐项讲（5 项全点）**：
+  - **A ❌**：`The lower paper price brings higher sales volumes to paper mills.`（低纸价给造纸厂带来更高销量）——**偷换主体**：原文是"**报社**压低了新闻纸成本（报社受益）"，造纸厂是 price-taking、suffered in silence；根本没说造纸厂"销量提高"。错。
+  - **B ❌**：`Many paper mill bosses are still hesitant about turning the machines off.`（老板们仍犹豫是否关机）——**与原文相反**：原文明说 "That hesitance **has disappeared**"（犹豫**已消失**）。still hesitant 正好反了。错。
+  - **C ✅（你漏了）**：`Paper mills are now reducing the newsprint production.`（造纸厂正削减新闻纸产量）——原文 "mills are **taking out newsprint capacity** and diversifying"（削减新闻纸产能）。**capacity/production 同义、taking out＝reducing**，该选。**你没抓这句，漏了。**
+  - **D ✅（你对了）**：`Many paper mills have started to use machines to make packaging.`（许多厂开始用机器做包装）——原文 "Many mills are **converting machines to make packaging** for e-commerce"，几乎原词照搬。选对。
+  - **E ❌**：`Governments will take over the paper mills that have gone bankrupt.`（政府将接管破产纸厂）——**无中生有**：原文通篇没提政府接管，全是企业自己关厂/卖厂/转型。错。
+- **★ 错因 + 防错**：**只勾一个、漏选 C**。⚠️但**比 3B 有进步**——3B 你**选了错的 E**（倒扣直接 0/3），这次**没碰 A/B/E 任何错项**，只是漏了 C，所以拿到 1/2 而非 0。**"选错倒扣"这个坑你避开了，剩下的问题是"只勾一个"。** 防错：①MCM 这种"which options are right"默认**先假设 2–3 个对**，逐项回原文找定位句②C（taking out＝reducing）这种"换皮同义句"就是答案，别因为"没原词 reducing"就跳过。
+- 🧠 **这次没选错项（避开倒扣，比 3B 强）；就差"只勾一个"——taking out newsprint＝reducing production，MCM 至少勾 2–3 个别单勾。**
+
+## Q3 · FIB-L #195 Political Violence —— 1/4 ❌（4 空只对 accused）
+
+- **题目/材料**：听力填空（打字），国际新闻。8 月 4 日两架无人机上的**爆炸物**在委内瑞拉总统马杜罗附近被引爆；马杜罗以此**事件**为借口镇压反对派；美国国务院发言人称美国**谴责**这次政治暴力，敦促为所有**被指控者**维护无罪推定。
+- **正确答案 / 原句**（4 空）：
+  - ① `explosives aboard two drones`（**explosives** 爆炸物，复数名词）
+  - ② `used the incident as a pretext`（**incident** 事件）
+  - ③ `The United States condemns the political violence`（**condemns** 谴责，主语 US + 单数动词）
+  - ④ `for all accused`（**accused** 被指控者）
+- **逐空讲**：
+  - **① exploresive → explosives ❌**（拼写崩 + 词形）。爆炸物 **explosives**（复数名词，主语）。你写 **exploresive**——**多塞了 -re-、又漏了复数 -s**，词形也不对（该复数名词）。记法：**ex-plo-sives**（explode 的名词，plo 不是 plore）。
+  - **② ensident → incident ❌**（音近 + 拼写）。**incident**（事件），`used the incident as a pretext`。你写 **ensident**——开头 in- 听成 en-、词中拼错。记法：**in-ci-dent**。
+  - **③ condensed → condemns ❌**（音近误听）。**condemns**（谴责），`The United States condemns…`。你写 **condensed**（浓缩/压缩）——只有开头 con- 和你脑补的音撞了，义完全不同。语义定位很强：主语是 US（国家）+ 后面 "the political violence"，**国家对暴力只会"谴责"不会"浓缩"**——顺语义就该排除。记法：**con-demn**（demn 不发音，像 condemn）。
+  - **④ accused ✅**（唯一拿分空）。`for all accused`（被指控者）。你拼对了。说明**常见词你能稳**，崩的都是前三个更长/更专业的名词动词。
+- **★ 错因 + 防错**：**拼写崩（exploresive）+ 音近误听（ensident/incident、condensed/condemns）**——和 3B 的 compacting/curve 同根。防错：①长词拆音节数（ex-plo-sives 3 音节、con-demns）②**写完顺语义回读**——"美国 condensed 政治暴力"读着不通就是听错③explosives/incident/condemn 这类高频新闻词单独默到全对。
+- 🧠 **国家对暴力是 condemn（谴责）不是 condense（浓缩）；explosives 别写成 exploresive——长词拆音节、写完顺语义回读。**
+
+## Q4 · FIB-L #168 Hungry Money —— 1/4 ❌（只对 donation，还有一空空着没填）
+
+- **题目/材料**：听力填空，讲**朝鲜粮食短缺**。挨饿儿童和**孕妇**哺乳期母亲受害最深；世界粮食计划署称韩国这笔十多年最大**捐赠**将缓解 200 万脆弱人群面临的**营养**危机；韩国将捐 5 万吨大米和 450 万美元现金。
+- **正确答案 / 原句**（4 空）：
+  - ① `pregnant and nursing mothers`（**pregnant** 怀孕的）
+  - ② `South Korea's landmarked donation`（**donation** 捐赠）
+  - ③ `ease the nutritional crisis`（**nutritional** 营养的）
+  - ④ `this particularly vulnerable group`（**vulnerable** 脆弱的）
+- **逐空讲**：
+  - **① pregnent → pregnant ❌**（纯拼写）。**pregnant**（怀孕的）。你写 **pregnent**——**该 a 的地方写成 e**。记法：**preg-n-ant**（-ant 结尾）。你听对了词，就是拼错。
+  - **② donation ✅**（唯一拿分空）。`landmarked donation`（捐赠）。拼对了。
+  - **③ （空着没填）→ nutritional ❌**（**空着不填 = 必 0 分**）。`ease the ___ crisis`→**nutritional**（营养的，形容词）——上文讲挨饿/粮食短缺，缓解的是"营养危机"。你**这一空直接空着没作答**。⚠️**这是最亏的一种失分**：哪怕拼不准，也该按听到的音填个 nutrition/nutritional，空着 100% 拿 0；填了还有蒙对/给同情分的机会。
+  - **④ vounerable → vulnerable ❌**（拼写崩）。**vulnerable**（脆弱的）。你写 **vounerable**——**vul- 写成 voun-、漏了 l**。记法：**vul-ner-able**（vul 像 vulture 的 vul）。你听对了词，拼崩了。
+- **★ 错因 + 防错**：**拼写崩（pregnent/vounerable，两个词都听对只拼错）+ 空着不填（nutritional）**。防错：①pregnant、vulnerable、nutritional 这类"高频却总拼错"的词单独默写②**任何空绝不空着**——再没把握也填个最接近的音（这一空空着，等于主动送掉 1 分）。
+- 🧠 **pregnant（-ant）、vulnerable（vul-）默到全对；再听不清也别空着——空着必 0 分，填了还有机会。**
+
+## Q5 · FIB-L #174 Rival Silicon Valley —— 4/5 ✅（本组最好，只错 analysts）
+
+- **题目/材料**：听力填空，财经新闻。中国**宣布**将珠三角连成科技、研究金融与**创新**枢纽；据**分析人士**称机遇与挑战并存；有人称其为对标硅谷（谷歌/脸书/苹果等**公司**所在地）的超级城市；官媒称大湾区**经济**体量足以驱动中国经济。
+- **正确答案 / 原句**（5 空，4 空对）：
+  - ① `so announcing a long-awaited plan`（**announcing** ✅）
+  - ② `research finance and innovation`（**innovation** ✅）
+  - ③ `according to analysts`（**analysts** ❌ 你写 enolate）
+  - ④ `home to companies such as Google`（**companies** ✅）
+  - ⑤ `the economic heft`（**economic** ✅）
+- **逐空讲（对的也讲透）**：
+  - **① announcing ✅**（现在分词）。`so ___ a long-awaited plan`——你填对 announcing，-ing 形式也对。
+  - **② innovation ✅**（名词）。`finance and ___`——并列名词，innovation（创新），拼写对。
+  - **③ enolate → analysts ❌**（完全听错/造词）。**analysts**（分析人士），`according to ___`（据……称）后面接"人/机构"。你写 **enolate**（烯醇盐，一个化学专业词）——**这根本不是这个语境该出现的词**，属于"没听清就照感觉拼一个像样的词"。语义定位很强：`according to ___` 后面几乎一定是"分析人士/专家/报告"，enolate 完全接不上。
+  - **④ companies ✅**（复数名词）。`home to ___ such as Google`——你填对 companies，复数也对。
+  - **⑤ economic ✅**（形容词）。`the ___ heft`——冠词 + 空 + 名词 heft（分量），中间是形容词 economic，你判对词性、拼写也对。
+  - **一句话看穿**：**5 空你对了 announcing(-ing)、innovation、companies(复数)、economic(形容词)——词性全判对、拼写全对**，唯一栽在 analysts（一个你没听清、造了个化学词的空）。这题证明你"先判词性再落笔"是有能力的。
+- **★ 错因 + 防错**：只剩"听不清就造词"（enolate）。防错：`according to ___` 后面锁定"人/机构/报告"（analysts/experts/reports），**别造 enolate 这种明显跑题的专业词**——不确定就填最接近语境的常见词。
+- 🧠 **`according to ___` 后面是分析人士/专家，不是烯醇盐——4 空词性全对，就差"听不清别造词"。**
+
+## Q6 · MCS-L #128 Insects and Streetlights —— 1/1 ✅
+
+- **题目/材料**：单选。人造**路灯**是昆虫锐减的又一元凶；研究人员在灯光明亮的路旁清点毛毛虫，**与无灯路段相比数量减少一半**，说明路灯（至少在局部）会影响昆虫丰度；有调暗路灯/装感应器/滤色片等解决办法。
+- **题目**：research 的结果是什么？**正确 C，你选 C ✅。**
+- **逐项讲**：
+  - **A ❌**：`The number of insects doubles near the streetlights.`（数量翻倍）——**与原文相反**（reduced by half＝减半，不是翻倍）。
+  - **B ❌**：`Most insects are killed by the strong lights.`（被强光杀死）——**无中生有/偷换**：原文说路灯"影响丰度/数量减少"，没说"被强光杀死"。
+  - **C ✅**：`Insect population drops 50% near streetlights.`——原文 "caterpillar numbers were **reduced by half**"，**by half＝drops 50%，同义替换**。选它。
+  - **D ❌**：`Insects are in trouble if they fly near streetlights.`（飞近就有麻烦）——**笼统偷换**：原文"insects in trouble"是泛指昆虫整体困境，不是"飞近路灯就 in trouble"。
+- **解题思路**：MCS-L 抓**研究结果定位句**（reduced by half）+ 同义替换（half→50%）+ 排"相反(A)/无中生有(B)/笼统偷换(D)"。**2B 你 MCS-L 0/1（张冠李戴），3B、4B 连续 1/1——这个题型你稳住了，保持。**
+- 🧠 **reduced by half＝drops 50%；A 翻倍是相反、B 杀死是无中生有——MCS 抓结果句 + 同义替换。**
+
+## Q7 · SMW #119 Forgiving —— 0/1 ❌（又选 purity！和 3B 同题同错）
+
+- **题目/材料**：SMW（选词，结尾词被「哔」替换）。讲**宽恕**：负面特质会掩盖优点，让我们只看到"纯粹的恶（purely evil）"；但该越过消极阴影，看到怨恨的人**身上也存有善（carrying good within them）**，认识到"人性本就兼具恶与＿＿（善）"。
+- **正确答案 / 原句**：**B) good**。`it's human to possess both evil and ___`。
+- **⚠️ 重磅点名**：**这道题（#119 Forgiving）和 3B 的 Q7 是同一道题、正确答案同为 good，你两次都选了 purity——同题同错！** 这和**阅读 Q7（#114 两次都选 not quantifiable）**是一模一样的现象：**做过的原题、错过一次，第二次还错在同一个选项。**
+- **逐项讲**：
+  - **B) good ✅**：句末 `both evil and ___` 是**对举结构**，`both A and B` 里 A=evil，B 必是 evil 的反义——**恶↔善＝evil↔good**。而且前一句刚说 `carrying **good** within them`，**good 原文刚出现过**，句末就是填回它。对举 + 定位双锁死。
+  - **D) purity（你选的，两套都选它）❌**：purity＝纯洁。①**和 evil 不成对举**（evil 的反义是 good，不是 purity）②原文从没铺垫"纯洁"这个概念。你被前面 `**pure**ly evil`（纯粹的恶）里的 **purely** 带跑了，留了 "pur-" 的音影就顺手挑同词根的 purity——**"被局部词形勾走、没顺全段主旨"，连着两套一模一样。**
+  - **A) negativity ❌**：和 evil 同向（都是"坏"），`both evil and negativity`＝同义堆叠、不成对举。
+  - **C) positivity ❌**：方向对（"好"那侧），但原文用的是 **good**（前句刚说过）——SMW 考"原文原话是哪个词"，good 刚点过、复现概率远高于 positivity。
+- **★ 错因 + 防错**：**没抓"句末要填与 evil 对举的主旨词 good"，被 purely 带成 purity——和 3B 同题同错**。防错：①`both A and ___`＝填 A 的反义（evil→good）②**别被同词根近形词勾走**（purely≠purity）③优先选原文刚出现过的词（good）。
+- 🧠 **这道题你做过、错过一样的 purity——`both evil and ___` 填 good（前句刚说过）；purely 不等于 purity，别再被同一个坑绊倒。**
+
+## Q8 · SMW #115 Marshmallow Test —— 0/1 ❌（被"test"带跑，选了 test）
+
+- **题目/材料**：SMW，结尾词被「哔」替换。讲**棉花糖实验**：孩子可现在吃 1 颗、或等等拿 2 颗；常被忽视的是孩子最有效的策略是**遮住眼睛**；所以想**把诱惑降到最低（minimize temptation）**，就该真正**彻底摆脱那份＿＿（诱惑）**，而不是搞成假的。
+- **正确答案 / 原句**：**A) temptation**。`actually get rid of the ___`（彻底摆脱那份诱惑）。
+- **逐项讲**：
+  - **A) temptation ✅**：全段主线就是 **minimize / get rid of temptation**（把诱惑消除）——temptation 在结尾前反复出现（minimize that temptation、your temptations），结尾 `get rid of the ___` 就是填回主题词 temptation。**首尾呼应 + 主旨词**双锁。
+  - **D) test（你选的）❌**：test＝测试。你被开头 "marshmallow **test**" 里的 **test** 带跑了——**又是"被局部同形词勾走"**（和 Q7 的 purely→purity 一模一样的毛病）。但主旨是"摆脱**诱惑**"不是"摆脱**测试**"，`get rid of the test` 逻辑不通。
+  - **B) marshmallow ❌**：具体物（棉花糖），但主旨是泛指的"诱惑"，`get rid of the marshmallow` 太窄、且原文用的是 temptation。
+  - **C) kids ❌**：孩子——`get rid of the kids`（摆脱孩子）完全跑题。
+- **★ 错因 + 防错**：**没抓主旨词 temptation，被"marshmallow test"的 test 勾走**——和 Q7 purely→purity **同一个病根（被局部同形词带跑、不顺主旨）**。防错：①SMW 先定全段主旨词（这段反复出现 temptation）②`get rid of the ___` 结尾＝填回主题词③**别选和某个短语"同形/同词"的词**（test 只是因为"marshmallow test"耳熟）。
+- 🧠 **主旨是"摆脱诱惑（temptation）"，不是"摆脱测试（test）"——SMW 两题你都被局部同形词（purely/test）勾走，先定主旨再选。**
+
+## Q9 · HIW #322 American Indian —— 5/6 ❌（漏 pottery→poetry）
+
+- **题目/材料**：HIW 找错词。讲**美洲印第安文化**：各族虽差异大但**传统（traditions）**相似；宗教渗透生活**方方面面（aspect）**；**西南部（Southwest）**部落如霍皮/阿帕奇有全年**祭礼（ceremonials）**，含歌舞和**诗歌（poetry）**；平原部落常**寻求（sought）**与神灵沟通。屏幕塞了 **6 个障眼词**。
+- **应点错词**（屏幕词→实际读音，共 6 个）：
+  - ① conventions → **traditions**（传统）｜✅点中
+  - ② respect → **aspect**（方面）｜✅点中（respect/aspect 音近，抓得好）
+  - ③ Northeast → **Southwest**（方位词）｜✅点中
+  - ④ celebrations → **ceremonials**（祭礼）｜✅点中
+  - ⑤ pottery → **poetry**（诗歌）｜❌**你漏点**
+  - ⑥ searched → **sought**（寻求）｜✅点中（真词替换，抓得好）
+- **逐词讲（漏点是重头）**：
+  - ①②③④⑥ 都点中，尤其 **respect→aspect（音近真词）、searched→sought（真词替换）** 你都抓住了——**这正是 3B 你的漏区（真词不敢点），这次抓住了，是进步。**
+  - **⑤ pottery → poetry ❌漏点**：句子 "songs, dances, and **poetry**"（歌、舞、诗）。屏幕 **pottery**（陶器）vs 录音 **poetry**（诗歌）——**两个都是真词、音又极近（pot-tery / po-etry），且它在 "songs, dances, and ___" 这个 list 的最末尾**。你漏它有两个诱因叠加：**音近真词 + list 末项失焦**。歌舞诗是文化祭礼的自然并列，poetry 才顺；pottery（陶器）虽也沾边但录音读的是 poetry。
+- **★ 错因 + 防错**：**音近真词 + list 末尾失焦**（pottery/poetry）。防错：①"A, B, and ___" 的 **list 最后一项也要盯音**（末项是失焦高发区）②pottery/poetry 这种一字之差的音近真词，盯**中段音节**（pot-t vs po-e）。
+- 🧠 **"songs, dances, and poetry"——list 末项 pottery/poetry 音近，盯到最后一个词也核音。**
+
+## Q10 · HIW #312 Human and Chimp —— 4/5 ❌（首次误点：多点了 snippets）
+
+- **题目/材料**：HIW 找错词。讲**人类与黑猩猩 DNA**：差异关键不在基因本身，而在控制基因"何时/何地/多大力度"开启的调控 DNA；把控制蝙蝠 Prx1 的 DNA 植入老鼠→老鼠长出更长前腿。屏幕藏 **5 个障眼词**。
+- **⚠️ 点名**：**这道题（#312 Human and Chimp）和 3B 的 Q10 是同一道题**——3B 你 **5/5 满分、零误点**；4B 你**把 5 个错词又全抓住了，却多点了一个正确词 snippets，反而 4/5**。
+- **应点错词**（屏幕词→实际读音，共 5 个，**你全点中**）：
+  - ① freelances → **Researchers**（句首！）｜✅
+  - ② inveteracy → **vigorously**｜✅
+  - ③ alliterative → **differences**｜✅
+  - ④ coasts → **controls**（从句动词位）｜✅
+  - ⑤ rewarmed → **pictured**｜✅
+- **逐词讲**：
+  - ①–⑤ 全点中，包括 **句首 freelances→Researchers**（2B 的漏区）和 **从句动词 coasts→controls**（Q9 basswood 同类位置）——**该抓的位置你都抓了，能力在。**
+  - **❌ 误点 snippets（首次误点，扣 1 分）**：句子 "the short **snippets** of DNA that control…"。**snippets（片段）是正确词、读着完全通顺**，你却把它当错词点了。⚠️**这是三套以来你第一次"误点正确词"**——之前你一直是"零误点、纯输漏点"。**原因大概率是：你听了"大胆多点"的建议，这次点得更积极，结果矫枉过正，把一个读着通的正常词也点了。**
+- **★ 错因 + 防错**：**误点（snippets 读着通却点了）**。防错：**"大胆多点"要有边界**——只点"①怪词/生僻词 ②读着语法/语义不通、音对不上"的词；**snippets（片段）在 "short snippets of DNA" 里读着完全通、音也对，就不该点**。多点是为了不漏"读着不通的真词"，不是"看着眼生就点"。
+- 🧠 **同题 3B 满分、4B 因误点 snippets 丢 1 分——大胆多点没错，但只点"读着不通/音对不上"的，读着通的正常词（snippets＝片段）别手滑点掉。**
+
+## Q11 · HIW #311 Animal Sounds —— 6/6 ✅ 满分（真词全抓，零误点）
+
+- **题目/材料**：HIW 找错词。讲**动物用声音传递信息**：海豚/鹦鹉能学**特定（specific）**发声标签；野生**海豚（dolphins）**有专属签名哨声；科学家分析并**（analyzed）**提取这些哨声，回放测试，海豚听到自己的哨声会**照例（routinely）**回应。屏幕藏 **6 个障眼词，你全点中、零误点**。
+- **应点错词**（屏幕词→实际读音，共 6 个，全对）：
+  - ① ontogenetic → **specific**｜✅
+  - ② husbands → **dolphins**（真词！"wild husbands"语义不通）｜✅
+  - ③ drinkable → **individual**｜✅
+  - ④ propositions → **whistles**｜✅
+  - ⑤ right → **analyzed**（真词！"researchers right sounds"不通）｜✅
+  - ⑥ needy → **routinely**｜✅
+- **逐词讲（对的也讲透，这题是范本）**：
+  - **② husbands→dolphins ✅**：屏幕 husbands（丈夫）是真词，但 "wild **husbands** have signature whistles"（野生的丈夫有签名哨声）**语义完全不通**——该 dolphins。**这种"真词但不通"正是你 3B 的漏区，这次抓住了。**
+  - **⑤ right→analyzed ✅**：屏幕 right 是真词，但 "researchers **right** sounds"（研究人员"对"声音？）**词性/语义不通**——该动词 analyzed（分析）。**又一个真词不通，抓住了。**
+  - ①③④⑥（ontogenetic/drinkable/propositions/needy）都是怪词/词性不通，你也全抓。**六个全中、零误点，这是你三套里最干净的一题 HIW。**
+- **★ 亮点复盘**：**"真词但不通"（husbands、right）你这题全抓住了**——这正是 2B/3B 一直漏的类型，说明"大胆多点 + 做通不通判断"你已经能做到。把这题的状态当模板。
+- 🧠 **"wild husbands / researchers right sounds" 读着不通就点——这题真词全抓、零误点，就是你 HIW 的满分范本。**
+
+### 📌 HIW 三题专属诊断（Q9–Q11：本组 15/17，**三套最高**）
+
+- **总账**：3 题共应点 **17** 个错词（6+5+6），你点中 **16** 个，**外加 1 次误点（snippets）**，净得 **15/17**。**2B 9/15 → 3B 12/16 → 4B 15/17，稳步向上，本组三套最好。**
+- **最大进步（表扬）**：**"真词但不通/音近真词"你这次基本抓住了**——respect→aspect、searched→sought（Q9）、husbands→dolphins、right→analyzed（Q11）、coasts→controls（Q10）**全是你 2B/3B 一直漏的类型，这次全点中**。**"大胆多点"的建议见效了**，这是听力最实的一块进步。
+- **新出现的小问题（提醒，别慌）**：**Q10 首次误点 snippets**——三套以来你一直"零误点、纯输漏点"，这次因为点得积极，把一个读着通的正确词点了。**这不是退步，是"多点"的自然副作用**，微调一下边界就好。
+- **唯一漏点**：**pottery→poetry（Q9，音近真词 + list 末尾）**——一字之差、又在并列末项，是最难的一类。
+- **HIW 五步法（贴墙上）**：①屏幕词≠录音就点，两类都抓（怪词 + 真词不通/音近）②**从第一词盯到最后一词**（句首、句尾、list 末项、专名是漏点高发）③边看边做"通不通"自检④音近词盯词尾/中段音节（pottery/poetry、anything/anyone）⑤**大胆多点，但只点"读着不通/音对不上"的**——读着通的正常词（snippets）别点。
+- 🧠 **真词你终于敢点了（15/17 三套最高）；就差两处微调——list 末项也核音（pottery→poetry）、读着通的词别误点（snippets）。**
+
+## Q12 · WFD #1929 —— 8/9 ❌（只漏 major）
+
+- **正确句**：**Several major companies and organizations are supporting this project.**（有几家大型企业和机构正在支持这个项目。）
+- **⚠️ 点名**：**这句（#1929）和 3B 的 Q15 是同一句**——3B 你 7/9（漏了 "and organizations"、还把 major 写成 majority/majors/majorities 三变体）；**4B 你 8/9，把 "and organizations" 抓住了、也没堆变体，只漏了 major——同句进步（7/9→8/9）。**
+- **逐词讲**：
+  - ✅ **命中 8 词**：`Several` + `companies and organizations are supporting this project`——**3B 漏掉的并列 "and organizations" 这次抓住了**，且没堆变体，很干净。
+  - ❌ **漏写 major（1 词）**：`Several **major** companies`（形容词"大型的"）。你把形容词 major 丢了。**3B 你在这个词上堆了 majority/majors/majorities 三个变体，4B 你干脆没写**——从"堆变体"变成"漏写"，两种极端都要避免：**听到就写一个 major，别派生、也别不写。**
+- **★ 错因 + 防错**：只漏形容词 major。防错：**形容词修饰语（major/highly/international）最易漏**，听 "Several ___ companies" 时留意名词前的形容词。
+- 🧠 **同句从 7/9 到 8/9（并列补上、变体戒了）——就差 "Several **major** companies" 的 major，名词前的形容词别漏。**
+
+## Q13 · WFD #1926 —— 9/11 ❌（漏 highly competitive + 堆变体）
+
+- **正确句**：**Graduates have to fight for jobs in the highly competitive market.**（毕业生必须在竞争激烈的市场中争抢工作。）
+- **⚠️ 点名**：**这句（#1926）和 3B 的 Q15 是同一句**——3B 你 7/11（漏 have/fight/highly/in，用 need/seek 同义脑补顶替，结尾堆 "for from the high"）；**4B 你 9/11，have/fight/in 都抓住了（3B 漏的）——同句进步（7/11→9/11）。**
+- **逐词讲**：
+  - ✅ **命中 9 词**：`Graduates`、`have`、`to fight for`、`jobs in`、`market`——**3B 你漏的 have、fight、in 这次全抓住了**（不再用 need/seek 顶替），是明确进步。
+  - ❌ **漏写 highly、competitive（2 词）**：`the **highly competitive** market`（竞争激烈的）。副词 highly + 形容词 competitive 这一组丢了（和 Q12 漏 major 同类——名词前的修饰语最易漏）。
+  - ❌ **多写 Graduate / need / their job / at the competive（堆变体，仍在）**：`Graduate`（vs 正确 Graduates 单复数都写）、`need`（vs have，同义脑补）、`their job`（vs jobs）、`at the competive`（脑补 + 拼错）——**"一个位置堆几个变体"的老毛病这题还在**，虽然没把分数拉低（正确词也写了），但费时又是"没听准在蒙"的信号。
+- **★ 错因 + 防错**：漏修饰语（highly competitive）+ 堆变体（Graduate/need/their job/at the competive）。防错：①名词前的"副词+形容词"整组要抓（highly competitive）②**每位置只写一个词**——Graduates 就写 Graduates，别再写 Graduate。
+- 🧠 **同句从 7/11 到 9/11（have/fight/in 补上）——就差 "highly competitive" 这组修饰语；Graduate/their job 这种变体别再堆。**
+
+## Q14 · WFD #1856 —— 2/11 ❌（**崩题：堆变体到极致 + 中后段全丢**）
+
+- **正确句**：**Some of the farmland has been devastated by floods and droughts.**（部分农田已被洪水和干旱摧毁。）
+- **逐词讲**：
+  - ✅ **命中仅 2 词**：`Some`、`the`。
+  - ❌ **漏写 9 词**：`of` + 整个 `farmland has been devastated by floods and droughts`——**句子主干（农田被洪水干旱摧毁）整段丢了。**
+  - ❌ **多写一大串变体（本套最夸张）**：`farms farm farmers`（把 farm 写了三个形态）、`had have to flought for`（脑补 + 瞎拼 flought）、`their drops drop`（把 droughts 写成 drops/drop 两个变体）——**听不清就把能想到的形态全堆上去碰运气**，结果一个没蒙对。
+- **⚠️ 崩题回归点名**：**3B 你 WFD 四题最低也有 7/11，没有崩题；4B 这题只有 2/11，是崩题回归**。根子是这句词偏难（devastated/floods/droughts）、你没抓住主干，就退回"堆变体"的老路（farms farm farmers、drops drop）。
+- **解题思路**：这句的命门是主干动词短语 **has been devastated by**（被动语态：被摧毁）+ 并列 **floods and droughts**。听的时候要专门抓"农田——被——摧毁——洪水和干旱"这条主线；抓住主干，整句就撑起来了。**堆 farms/farm/farmers 三个词，不如听准 farmland 一个词。**
+- **★ 错因 + 防错**：**主干整段漏 + 堆变体到极致**。防错：①守"首词 Some + 主干动词 devastated + 尾部 floods and droughts"②**每个位置只写一个词**——farm 只写 farmland，别写 farms/farm/farmers 三连发③拿不准的中段**留白**，别堆一串。
+- 🧠 **崩题就崩在"没抓主干就堆变体"——farms farm farmers 三个不如 farmland 一个；守住"被 devastated by 洪水和干旱"这条主线。**
+
+## Q15 · WFD #1831 —— 7/12 ❌（漏中段主干 + 堆变体）
+
+- **正确句**：**Over the years the university has acquired an international reputation for excellence.**（多年来，这所大学赢得了卓越的国际声誉。）
+- **逐词讲**：
+  - ✅ **命中 7 词**：`Over the years the university` + `reputation for`——句首一长串和 "reputation for" 抓住了。
+  - ❌ **漏写 5 词**：`has acquired an international`（中段动词短语"已获得……国际的"）+ `excellence`（句尾"卓越"）——**中段主干 + 句尾又双双失守。**
+  - ❌ **多写一串变体**：`year`（vs years）、`universities need global reputations`（把 university→universities、reputation→reputations，还脑补 need/global）、`attract attracting more the their assets asset`（attract/attracting 两变体 + assets/asset 两变体 + 脑补 more/the/their）——**又是"没听清就堆一串"**，中后段基本是蒙的。
+- **解题思路**：命门是中段 **has acquired an international**（现在完成时"已获得……国际的"）+ 句尾 **excellence**。你句首记得很全（Over the years the university），说明首段记忆好；问题在**中段动词短语（has acquired）没守住**，一慌就堆 universities/reputations/attract/assets 一堆变体。
+- **★ 错因 + 防错**：中段主干漏（has acquired an international）+ 句尾漏（excellence）+ 堆变体。防错：①听时给中段的"完成时动词 has acquired"分配注意力②尾词 excellence 单独记③**每位置一个词**——university 不写成 universities、reputation 不写成 reputations。
+- 🧠 **句首你记得全，就丢在中段 "has acquired an international" 和句尾 excellence——中段主干专门记，别用 universities/reputations 一串变体蒙。**
+
+### ★ WFD 小诊断（Q12–Q15 通盘：本组 26/43，命中率跌回 60%）
+
+- **总盘**：4 题共 43 词，命中 26（Q12 8/9、Q13 9/11、**Q14 2/11**、Q15 7/12）。**2B 26/38 → 3B 30/41（73%）→ 4B 26/43（60%），命中率跌回来了**，主因是 **Q14 崩题（2/11）+ Q15 堆变体（7/12）**。
+- **两面性（要看清）**：
+  - **✅ 重复句在进步**：**#1929（8/9）、#1926（9/11）都是 3B 做过的句子，这次都比 3B 高**（并列补上、have/fight/in 补上、变体也收敛了）——**熟句子你确实在长。**
+  - **❌ 新句子崩得凶**：#1856（devastated/floods/droughts，2/11）、#1831（acquired/international/excellence，7/12）都是**新的、词偏难的句子**，你一遇到就退回"堆变体"老路（farms farm farmers、universities…reputations、attract attracting、assets asset）——**"一词堆多个变体"这个 3B 的新习惯，4B 不但没戒、在难句上更凶了。**
+- **丢分主因**：**漏主干（Q14 整句主干、Q15 中段 has acquired）+ 堆变体分心**。多写虽不直接倒扣，但它占时间、更是"没听准在蒙"的铁证。
+- **WFD 五步法（贴墙上）**：①逐词速记别改写②守**首词 + 尾词 + 主干动词**（本套 supporting / fight / devastated / acquired 就是命门）③**每位置只写一个词**——不写单复数两版、不堆候选串④写完读一遍查语法通顺⑤**尾段/中段拿不准只写最确定的，剩下留白**——堆一串不加分还费时。
+- 🧠 **熟句在进步、新难句就崩——崩的每次都是"没抓主干就堆变体"（farms farm farmers、universities reputations）；守首尾+主干动词，每位置只写一个词。**
+
+---
+
+### 听力小结（15 题讲完）
+
+**这套的账**：听力 **47→55→55，和 3B 打平、没再往上走**。按"进步/退步/顽固"归三堆：
+
+- **✅ 进步（要保持）**：
+  - **HIW（12/16→15/17，三套最高）**：**"真词但不通"你终于敢点了**（husbands/right/aspect/sought/controls 全抓），大胆多点见效——Q11 干净满分。
+  - **MCM-L（0/3→1/2）**：**这次没选错项**（避开倒扣，比 3B 强），只是仍漏选 C。
+  - **SST 拼写救回（Spelling 1→2）**、**FIB-L Q5 稳 4/5**（词性全判对）、**MCS-L 连续 1/1**、**WFD 重复句（#1929/#1926）都比 3B 高**。
+- **❌ 退步（重点纠）**：
+  - **WFD（30/41→26/43）**：**Q14 崩题回归（2/11）**，"一词堆多个变体"在新难句上更凶（farms farm farmers、universities…reputations）。
+  - **SST Grammar（1.5→1）**：拼写救回了，改栽在两个多余的 the。
+- **⚠️ 顽固点（又犯，必须点名）**：
+  - **SMW（连续 0/2）**：**Q7 #119 和 3B 同一道题、又选 purity（同题同错，和阅读 Q7 一样）**；Q8 又被"test"这个局部同形词带跑——**"被局部词形勾走、不顺主旨"跨两套没改。**
+  - **FIB-L 拼写崩**：exploresive/ensident/condensed/pregnent/vounerable——和 2B/3B 同根；外加 Q4 **一空空着没填**（比拼错更亏）。
+
+**四条针对性建议（按性价比）**：
+1. **WFD 戒变体、守崩题**（跌最狠、最好补）：每位置只写一个词，把 Q14 堆 "farms farm farmers" 的时间用来抓主干（farmland has been devastated by floods and droughts）；守首尾+主干动词。**能救 5–8 分。**
+2. **SMW 先定主旨词、别被同形词勾走**（连三套白丢）：`both evil and ___`＝good、结尾填回开头主题词；purely≠purity、marshmallow test 的 test 也别选。**Q7 你连着两套同题同错，这条最该背下来。**
+3. **FIB-L 拼写 + 绝不空着**：pregnant/vulnerable/nutritional 默到全对；再听不清也填个音，**空着必 0 分**。
+4. **HIW 保持大胆多点，只微调边界**：读着通的正常词（snippets）别误点；list 末项（pottery/poetry）也核音。
+
+**听力目标：55 → 65+。** 补分战场很清楚：WFD 戒变体守崩题（救 5–8 分）、SMW 定主旨（救 4 分）、FIB-L 拼写+不空着（救 3–4 分）、HIW 保持（已在高位）。**每天 5 句 WFD 精听 + 20 词拼写默写**这一条，同时喂养 WFD/FIB-L/SST 拼写,是听力最快的补分口。**跨 part 提醒**:SMW Q7 = 阅读 MCM Q7,都是"做过的原题、第二次错在同一个选项"——**错题必须回看到"选项级",不然下次还错同一个。**
 
 ---
 
